@@ -10,14 +10,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { ChevronDownIcon } from '@/components/ui/icons';
 import { topbarChip, useTopbarVariant } from '@/components/ui/topbar';
-import { fillTemplate } from '@/lib/format-message';
-import { useLabels, type Messages } from '@/lib/locale';
 import { cn } from '@/lib/utils';
-
-const messages: Messages<'accountOf'> = {
-  en: { accountOf: 'Account menu for {name}' },
-  ar: { accountOf: 'قائمة حساب {name}' },
-};
 
 interface TopbarAccountProps {
   name: string;
@@ -46,17 +39,18 @@ function TopbarAccount({
   label,
   className,
 }: TopbarAccountProps) {
-  const labels = useLabels(messages);
   const variant = useTopbarVariant();
   const hr = variant === 'hr';
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
         data-slot="topbar-account"
-        aria-label={label ?? fillTemplate(labels.accountOf, { name })}
+        // Named by the visible name and role (WCAG 2.5.3); `label` overrides.
+        aria-label={label}
         className={cn(topbarChip(variant, 'account'), 'min-w-0 text-start', className)}
       >
         <Avatar
+          aria-hidden="true"
           name={name}
           src={avatarSrc}
           size="sm"

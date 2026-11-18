@@ -79,7 +79,7 @@ describe('Shell01', () => {
       </Shell01>,
     );
     const banner = screen.getByRole('banner');
-    await userEvent.click(within(banner).getByRole('button', { name: /Account menu for Layla/ }));
+    await userEvent.click(within(banner).getByRole('button', { name: /^Layla/ }));
     await userEvent.click(await screen.findByRole('menuitem', { name: 'Sign out' }));
     expect(onSignOut).toHaveBeenCalledOnce();
   });

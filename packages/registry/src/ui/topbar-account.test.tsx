@@ -30,7 +30,7 @@ function account(
 describe('TopbarAccount', () => {
   it('is a soft chip with the avatar, name and role; the name hides on phones', () => {
     account('sidebar');
-    const trigger = screen.getByRole('button', { name: 'Account menu for Layla Hassan' });
+    const trigger = screen.getByRole('button', { name: /^Layla Hassan/ });
     expect(trigger).toHaveClass('bg-sidebar-accent', 'min-h-11', 'rounded-lg');
     expect(screen.getByText('Layla Hassan').parentElement).toHaveClass('max-md:sr-only');
     expect(screen.getByText('Operations manager')).toBeInTheDocument();
@@ -57,7 +57,7 @@ describe('TopbarAccount', () => {
 
   it('works in Arabic', async () => {
     account('sidebar', vi.fn(), 'ar');
-    expect(screen.getByRole('button', { name: 'قائمة حساب ليلى حسن' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^ليلى حسن/ })).toBeInTheDocument();
     expect(screen.getByText('ليلى حسن')).toHaveAttribute('dir', 'auto');
   });
 

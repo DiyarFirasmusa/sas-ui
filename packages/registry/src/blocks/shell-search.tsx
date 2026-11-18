@@ -123,7 +123,6 @@ function ShellSearch({
         type="button"
         variant="outline"
         data-slot="shell-search"
-        aria-label={labels.search}
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
         className={cn(
@@ -132,8 +131,12 @@ function ShellSearch({
         )}
       >
         <SearchIcon />
-        <span className="text-b2 flex-1 truncate text-start max-sm:hidden">{labels.search}</span>
-        <Kbd keys={apple ? ['⌘', 'K'] : ['Ctrl', 'K']} className="max-md:hidden" />
+        <span className="text-b2 flex-1 truncate text-start max-sm:sr-only">{labels.search}</span>
+        <Kbd
+          aria-hidden="true"
+          keys={apple ? ['⌘', 'K'] : ['Ctrl', 'K']}
+          className="max-md:hidden"
+        />
       </Button>
       <CommandDialog open={open} onOpenChange={setOpen} title={labels.palette}>
         <CommandInput />
