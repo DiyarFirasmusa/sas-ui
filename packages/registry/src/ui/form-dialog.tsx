@@ -164,6 +164,9 @@ function FormDialog({
         <DialogContent showCloseButton={false} size={size} className={className}>
           <form
             data-slot="form-dialog-form"
+            // The fields show the form's own messages; the browser's bubbles
+            // would pre-empt them in another language.
+            noValidate
             aria-busy={isSubmitting || undefined}
             onSubmit={submit}
             onInput={() => {

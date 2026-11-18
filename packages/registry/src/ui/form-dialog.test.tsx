@@ -43,6 +43,20 @@ describe('FormDialog', () => {
     expect(onSubmit.mock.calls[0]?.[0].defaultPrevented).toBe(true);
   });
 
+  it('lets an empty required field reach the form instead of the browser bubble', async () => {
+    const onSubmit = vi.fn();
+    render(
+      <FormDialog open title="New client" onSubmit={onSubmit}>
+        <label>
+          Name
+          <input name="name" required />
+        </label>
+      </FormDialog>,
+    );
+    await userEvent.click(await screen.findByRole('button', { name: 'Save' }));
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+  });
+
   it('does not close by itself after submit', async () => {
     render(<Harness />);
     await userEvent.click(await screen.findByRole('button', { name: 'Save' }));
