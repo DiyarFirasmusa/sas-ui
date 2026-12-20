@@ -159,7 +159,11 @@ describe('Combobox (static options)', () => {
   it('is a field-height control whose rows use the dashboards option style', async () => {
     render(<Combobox aria-label="Country" options={countries} />);
     const group = document.querySelector('[data-slot="combobox"]');
-    expect(group).toHaveClass('h-control-input', 'rounded-control', 'focus-within:ring-3');
+    expect(group).toHaveClass(
+      'h-control-input',
+      'rounded-md',
+      'focus-within:border-primary-highlight',
+    );
     await userEvent.click(screen.getByRole('button', { name: 'Open options' }));
     const row = await screen.findByRole('option', { name: 'Egypt' });
     expect(row).toHaveClass('min-h-10', 'data-[selected]:bg-primary-light');

@@ -76,14 +76,14 @@ describe('Switch', () => {
     const toggle = screen.getByRole('switch', { name: 'الإشعارات' });
     const thumb = toggle.querySelector('[data-slot="switch-thumb"]');
     expect(thumb).not.toBeNull();
-    expect(thumb?.className).toContain('start-0');
-    expect(thumb?.className).toContain('data-[checked]:start-[calc(100%-1rem)]');
+    expect(thumb?.className).toContain('start-px');
+    expect(thumb?.className).toContain('data-[checked]:start-[calc(100%-1.0625rem)]');
     expect(thumb?.className).not.toMatch(/(?:^|\s)(?:left|right|translate-x)/);
     await userEvent.click(toggle);
     expect(toggle).toBeChecked();
   });
 
-  it('is the dashboards 32x18.4 switch with a 16px thumb, and offers an opt-in sm size', () => {
+  it('is a 36x20 switch with a 16px thumb, and offers an opt-in sm size', () => {
     render(
       <>
         <Switch aria-label="Regular" />
@@ -93,7 +93,7 @@ describe('Switch', () => {
     const regular = screen.getByRole('switch', { name: 'Regular' });
     const small = screen.getByRole('switch', { name: 'Small' });
     expect(regular).toHaveAttribute('data-size', 'default');
-    expect(regular).toHaveClass('h-[18.4px]', 'w-8');
+    expect(regular).toHaveClass('h-5', 'w-9');
     expect(small).toHaveAttribute('data-size', 'sm');
     expect(small.className).toContain('data-[size=sm]:h-3.5');
     expect(small.querySelector('[data-slot="switch-thumb"]')?.className).toContain(
@@ -123,6 +123,14 @@ describe('Switch', () => {
     expect(screen.getByRole('switch', { name: 'Alerts' })).toBeInTheDocument();
     expect(screen.getByText('Sent each morning')).toBeInTheDocument();
     await expectNoA11yViolations(container);
+  });
+
+  it('uses the two-ring focus treatment', () => {
+    render(<Switch aria-label="Accept" />);
+    const control = screen.getByRole('switch');
+    expect(control.className).toContain(
+      'focus-visible:shadow-[0_0_0_2px_var(--surface),0_0_0_4px_var(--primary-highlight)]',
+    );
   });
 
   it('has no axe violations', async () => {

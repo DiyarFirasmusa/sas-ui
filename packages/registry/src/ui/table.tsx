@@ -4,8 +4,8 @@ import { variants, type VariantProps } from '@/lib/variants';
 
 type StickySide = 'start' | 'end';
 
-/** The header strip's tint (3.5% of the text colour over the surface), shared by every header cell. */
-const TABLE_HEADER_TINT = 'bg-[color-mix(in_oklab,var(--text-primary)_3.5%,var(--surface))]';
+/** The header strip's fill (Figma bg/subtle), shared by every header cell. */
+const TABLE_HEADER_TINT = 'bg-surface-dim';
 
 const cellVariants = variants('', {
   variants: {
@@ -28,6 +28,8 @@ const cellVariants = variants('', {
 type CellVariantProps = VariantProps<typeof cellVariants>;
 
 interface TableProps extends ComponentProps<'table'> {
+  /** Row height: 56px by default, 44px compact. */
+  density?: 'default' | 'compact';
   /**
    * Keeps the header row visible while the body scrolls. The scroll happens
    * inside the container, so give it a height via `containerClassName`
@@ -63,6 +65,7 @@ function Table({
   containerFocusable = true,
   containerLabel,
   stickyHeader = false,
+  density = 'default',
   ...props
 }: TableProps) {
   return (
@@ -74,7 +77,7 @@ function Table({
       role={containerFocusable && containerLabel ? 'region' : undefined}
       aria-label={containerFocusable ? containerLabel : undefined}
       className={cn(
-        'relative w-full overflow-auto rounded-xl border border-stroke bg-surface',
+        'relative w-full overflow-auto rounded-lg border border-stroke bg-surface',
         'outline-none focus-visible:ring-2 focus-visible:ring-ring',
         containerClassName,
       )}
@@ -82,8 +85,9 @@ function Table({
       <table
         data-slot="table"
         data-sticky-header={stickyHeader ? '' : undefined}
+        data-density={density}
         className={cn(
-          'group/table w-full caption-bottom border-collapse text-b2 text-text-primary',
+          'group/table w-full caption-bottom border-collapse text-body text-text-primary',
           className,
         )}
         {...props}
@@ -96,7 +100,7 @@ function TableHeader({ className, ...props }: ComponentProps<'thead'>) {
   return (
     <thead
       data-slot="table-header"
-      className={cn('[&_tr]:border-b [&_tr]:border-stroke-subtle', className)}
+      className={cn('[&_tr]:border-b [&_tr]:border-stroke', className)}
       {...props}
     />
   );
@@ -116,7 +120,7 @@ function TableFooter({ className, ...props }: ComponentProps<'tfoot'>) {
   return (
     <tfoot
       data-slot="table-footer"
-      className={cn('border-t border-stroke-subtle', TABLE_HEADER_TINT, 'text-h5', className)}
+      className={cn('border-t border-stroke', TABLE_HEADER_TINT, 'text-body-strong', className)}
       {...props}
     />
   );
@@ -133,7 +137,7 @@ function TableRow({ className, selected = false, ...props }: TableRowProps) {
       data-slot="table-row"
       data-state={selected ? 'selected' : undefined}
       className={cn(
-        'group/row border-b border-stroke-subtle bg-surface transition-colors motion-reduce:transition-none',
+        'group/row border-b border-stroke bg-surface transition-colors motion-reduce:transition-none',
         'hover:bg-hover-row data-[state=selected]:bg-primary-tint',
         className,
       )}
@@ -161,7 +165,7 @@ function TableHead({
       data-slot="table-head"
       scope={scope}
       className={cn(
-        'h-9 whitespace-nowrap px-row align-middle text-table-header text-text-muted',
+        'h-11 whitespace-nowrap px-row align-middle text-caption-strong text-text-secondary',
         TABLE_HEADER_TINT,
         'group-data-[sticky-header]/table:sticky group-data-[sticky-header]/table:top-0 group-data-[sticky-header]/table:z-10',
         cellVariants({ align, numeric, sticky }),
@@ -183,7 +187,7 @@ function TableCell({ className, align = 'start', numeric, sticky, ...props }: Ta
     <td
       data-slot="table-cell"
       className={cn(
-        'px-row py-field align-middle',
+        'h-14 px-row py-0 align-middle group-data-[density=compact]/table:h-11',
         cellVariants({ align, numeric, sticky }),
         className,
       )}

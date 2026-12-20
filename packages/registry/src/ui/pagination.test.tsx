@@ -176,8 +176,23 @@ describe('Pagination look', () => {
   it('draws 29px page boxes with the current page filled', () => {
     render(<Pagination page={2} pageCount={5} onPageChange={() => {}} />);
     const current = screen.getByRole('button', { name: 'Page 2' });
-    expect(current).toHaveClass('h-[29px]', 'min-w-[29px]', 'font-semibold');
+    expect(current).toHaveClass('size-8', 'min-w-8', 'text-label');
     expect(current.className).toContain('aria-[current=page]:bg-primary');
-    expect(screen.getByRole('button', { name: 'Next page' })).toHaveClass('border-stroke');
+    expect(screen.getByRole('button', { name: 'Next page' })).toHaveClass('text-text-secondary');
+  });
+});
+
+describe('Pagination edges', () => {
+  it('shows the first and last page buttons by default', () => {
+    render(<Pagination page={3} pageCount={10} onPageChange={() => {}} />);
+    expect(screen.getByRole('button', { name: 'First page' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Last page' })).toBeInTheDocument();
+  });
+
+  it('hides the first and last page buttons with showEdges={false}', () => {
+    render(<Pagination page={3} pageCount={10} showEdges={false} onPageChange={() => {}} />);
+    expect(screen.queryByRole('button', { name: 'First page' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Last page' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Next page' })).toBeInTheDocument();
   });
 });

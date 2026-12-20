@@ -28,7 +28,7 @@ describe('NotificationsMenu', () => {
   it('names the bell with the unread count and shows it beside the icon', () => {
     menu();
     const bell = screen.getByRole('button', { name: 'Notifications, 1 unread' });
-    expect(bell).toHaveClass('min-h-11', 'rounded-lg');
+    expect(bell).toHaveClass('min-h-10', 'rounded-md');
     expect(within(bell).getByText('1')).toHaveAttribute('data-slot', 'notifications-count');
   });
 
@@ -45,7 +45,7 @@ describe('NotificationsMenu', () => {
     menu({}, 'hr');
     expect(screen.getByRole('button')).toHaveClass('size-9');
     expect(document.querySelector('[data-slot="notifications-count"]')).toHaveClass(
-      'bg-danger',
+      'bg-danger-solid',
       'absolute',
     );
   });

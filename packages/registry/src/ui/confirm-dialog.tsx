@@ -140,7 +140,6 @@ function ConfirmDialog({
       {trigger ? <DialogTrigger render={trigger} /> : null}
       <DialogContent
         data-destructive={destructive ? '' : undefined}
-        showCloseButton={false}
         size="sm"
         initialFocus={destructive ? cancelButton : undefined}
       >
@@ -149,10 +148,12 @@ function ConfirmDialog({
           description={description}
           icon={icon}
           iconTone={iconTone ?? (destructive ? 'danger' : 'success')}
-          iconLayout={iconLayout}
+          iconLayout={iconLayout ?? 'stacked'}
+          reserveClose={!icon}
+          className="pb-0"
         />
         {shownError || children ? (
-          <DialogBody className="gap-row flex flex-col">
+          <DialogBody className="gap-row pt-row flex flex-col">
             {children}
             {shownError ? <Alert variant="danger" description={shownError} /> : null}
           </DialogBody>

@@ -99,7 +99,7 @@ describe('Topbar', () => {
       const bar = screen.getByRole('banner');
       expect(bar).toHaveAttribute('data-variant', 'sidebar');
       expect(bar).toHaveClass(
-        'h-18',
+        'h-16',
         'bg-sidebar',
         'text-sidebar-foreground',
         'border-sidebar-border',
@@ -108,13 +108,13 @@ describe('Topbar', () => {
 
     it('can sit on the page surface like the inventory bar', () => {
       render(<Topbar variant="surface" title="Dashboard" />);
-      expect(screen.getByRole('banner')).toHaveClass('h-18', 'bg-surface', 'text-text-primary');
+      expect(screen.getByRole('banner')).toHaveClass('h-16', 'bg-surface', 'text-text-primary');
     });
 
     it('is the 62px blurred bar with a title accent and no phone view in the hr variant', () => {
       render(<Topbar variant="hr" title="Employees" />);
       const bar = screen.getByRole('banner');
-      expect(bar).toHaveClass('h-15.5', 'bg-surface/92', 'backdrop-blur-sm', 'max-md:hidden');
+      expect(bar).toHaveClass('h-16', 'bg-surface/92', 'backdrop-blur-sm', 'max-md:hidden');
       expect(bar.querySelector('span[aria-hidden="true"]')).toHaveClass('from-gold', 'to-primary');
     });
 
@@ -151,7 +151,7 @@ describe('Topbar', () => {
       expect(topbarChip('sidebar', 'icon')).toContain('bg-sidebar-foreground/8');
       expect(topbarChip('surface', 'account')).toContain('bg-primary-light');
       expect(topbarChip('hr', 'account')).toContain('bg-surface-dim');
-      expect(topbarChip('sidebar', 'text')).toContain('min-h-11');
+      expect(topbarChip('sidebar', 'text')).toContain('min-h-10');
     });
   });
 

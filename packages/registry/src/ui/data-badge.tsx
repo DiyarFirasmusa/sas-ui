@@ -28,7 +28,7 @@ function DataBadge({
   value,
   statusMap,
   emptyLabel = '—',
-  size = 'sm',
+  size = 'default',
   dot = true,
   ...props
 }: DataBadgeProps) {

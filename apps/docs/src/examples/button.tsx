@@ -33,13 +33,13 @@ export const examples: Example[] = [
   {
     title: 'Geometry: compact and comfortable',
     description:
-      'The same component under two presets. Heights, padding, radius and label type come from geometry tokens: 38px / 16px / 10px / 600 13px in the compact system (inventory, tourism), 44px / 20px / 12px / 500 16px in the comfortable one (hr).',
+      'The same component under two presets. Heights, padding, radius and label type come from geometry tokens: at least 40px / 16px / 10px / 600 14px (the Figma ERP Core button) in the compact system (inventory, tourism), 44px / 20px / 12px in the comfortable one (hr).',
     wide: true,
     render: () => (
       <div className="gap-row grid w-full">
         <System
           preset="inventory"
-          title="Compact (inventory, tourism): 38px, lg 44, sm 32, xs 28"
+          title="Compact (inventory, tourism): 40px, lg 44, sm 32, xs 28"
         />
         <System preset="hr" title="Comfortable (hr): 44px, lg 52, sm 40, xs 32" />
       </div>

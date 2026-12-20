@@ -28,6 +28,8 @@ interface SidebarUserProps {
   drawerOnly?: boolean;
   /** Overrides the localised accessible name of the trigger in the rail. */
   label?: string;
+  /** Plain footer: a white round avatar with no initials and no chevron. */
+  plain?: boolean;
   className?: string;
 }
 
@@ -43,6 +45,7 @@ function SidebarUser({
   children,
   drawerOnly = false,
   label,
+  plain = false,
   className,
 }: SidebarUserProps) {
   const labels = useLabels(messages);
@@ -63,7 +66,12 @@ function SidebarUser({
         className,
       )}
     >
-      <Avatar name={name} src={avatarSrc} size="sm" className="rounded-md" />
+      <Avatar
+        name={name}
+        src={avatarSrc}
+        size="sm"
+        className={plain ? 'size-9 *:bg-white! *:text-transparent!' : 'rounded-md'}
+      />
       {collapsed ? null : (
         <>
           <span className="flex min-w-0 flex-1 flex-col leading-tight">
@@ -76,7 +84,7 @@ function SidebarUser({
               </span>
             ) : null}
           </span>
-          <ChevronsUpDownIcon className="text-sidebar-foreground/50" />
+          {plain ? null : <ChevronsUpDownIcon className="text-sidebar-foreground/50" />}
         </>
       )}
     </DropdownMenuTrigger>

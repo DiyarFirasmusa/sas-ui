@@ -74,6 +74,12 @@ describe('DataTable rendering', () => {
     expect(screen.getByRole('cell', { name: 'Amman' })).toBeInTheDocument();
   });
 
+  it('passes the density to the table and leaves row height to the cells', () => {
+    setup({ density: 'compact' });
+    expect(screen.getByRole('table')).toHaveAttribute('data-density', 'compact');
+    expect(bodyRows()[0]?.className).not.toContain('h-[');
+  });
+
   it('end-aligns numeric columns', () => {
     setup();
     expect(screen.getByRole('cell', { name: '31' })).toHaveClass('text-end', 'tabular-nums');

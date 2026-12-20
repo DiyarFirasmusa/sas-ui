@@ -33,13 +33,16 @@ const defaultRenderLink: RenderNavLink = ({ children, ...props }) => <a {...prop
 function FlatSection({ section, context }: { section: NavSection; context: NavContext }) {
   const headingId = useId();
   return (
-    <div className="flex flex-col gap-3">
+    <div className="gap-tight flex flex-col">
       {section.label ? (
         <p id={headingId} dir="auto" className="px-field text-b3 text-sidebar-foreground/70">
           {section.label}
         </p>
       ) : null}
-      <ul aria-labelledby={section.label ? headingId : undefined} className="flex flex-col gap-3">
+      <ul
+        aria-labelledby={section.label ? headingId : undefined}
+        className="gap-tight flex flex-col"
+      >
         {section.items.map((item) => (
           <NavNode key={item.id} item={item} depth={0} context={context} />
         ))}
@@ -188,13 +191,13 @@ function SidebarNav({
 
   return (
     <nav {...navProps} className={cn('flex min-h-full flex-1 flex-col gap-row', className)}>
-      <ul className="gap-row flex flex-col">
+      <ul className="gap-tight flex flex-col">
         {main.map((item) => (
           <NavNode key={item.id} item={item} depth={0} context={context} />
         ))}
       </ul>
       {pinned.length > 0 ? (
-        <ul className="gap-row border-sidebar-border pt-row mt-auto flex flex-col border-t">
+        <ul className="gap-tight border-sidebar-border pt-row mt-auto flex flex-col border-t">
           {pinned.map((item) => (
             <NavNode key={item.id} item={item} depth={0} context={context} />
           ))}

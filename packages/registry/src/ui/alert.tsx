@@ -17,14 +17,17 @@ const messages: Messages<'dismiss'> = {
 };
 
 const alertVariants = variants(
-  'relative flex w-full items-start gap-field rounded-lg p-inline text-start text-text-primary',
+  'relative flex w-full items-start gap-2.5 rounded-md px-row py-inline text-start text-text-primary',
   {
     variants: {
       variant: {
-        info: 'bg-tag-cyan-container [&_[data-slot=alert-icon]]:text-tag-cyan',
-        success: 'bg-tag-green-container [&_[data-slot=alert-icon]]:text-tag-green',
-        warning: 'bg-tag-yellow-container [&_[data-slot=alert-icon]]:text-tag-yellow',
-        danger: 'bg-tag-red-container [&_[data-slot=alert-icon]]:text-tag-red',
+        info: 'bg-info-container [&_[data-slot=alert-icon]]:text-info [&_[data-slot=alert-title]]:text-info',
+        success:
+          'bg-success-container [&_[data-slot=alert-icon]]:text-success [&_[data-slot=alert-title]]:text-success',
+        warning:
+          'bg-warning-container [&_[data-slot=alert-icon]]:text-warning [&_[data-slot=alert-title]]:text-warning',
+        danger:
+          'bg-danger-container [&_[data-slot=alert-icon]]:text-danger [&_[data-slot=alert-title]]:text-danger',
       },
     },
     defaultVariants: { variant: 'info' },
@@ -75,7 +78,7 @@ function Alert({
   const resolved: AlertVariant = variant ?? 'info';
   const Icon = ICONS[resolved];
   const urgent = resolved === 'danger' || resolved === 'warning';
-  const glyph = icon === undefined ? <Icon className="size-4" /> : icon;
+  const glyph = icon === undefined ? <Icon className="size-5" /> : icon;
 
   return (
     <div
@@ -86,13 +89,17 @@ function Alert({
       {...props}
     >
       {glyph === null ? null : (
-        <span data-slot="alert-icon" className="mt-0.5 inline-flex shrink-0">
+        <span data-slot="alert-icon" className="inline-flex shrink-0">
           {glyph}
         </span>
       )}
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
-        {title ? <p className="text-h5 text-text-primary">{title}</p> : null}
-        {description ? <p className="text-b2 text-text-secondary">{description}</p> : null}
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+        {title ? (
+          <p data-slot="alert-title" className="text-label">
+            {title}
+          </p>
+        ) : null}
+        {description ? <p className="text-body-sm text-text-primary">{description}</p> : null}
         {children}
         {action ? <div className="mt-field gap-field flex flex-wrap">{action}</div> : null}
       </div>

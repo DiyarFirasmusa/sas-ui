@@ -16,10 +16,10 @@ describe('DataBadge', () => {
     expect(screen.getByText('Paid')).toHaveClass('text-tag-green');
   });
 
-  it('shows a status dot without a container by default and a tinted chip with dot={false}', () => {
+  it('shows a status dot by default and none with dot={false}', () => {
     const { container, rerender } = render(<DataBadge value="PAID" statusMap={statusMap} />);
     const badge = screen.getByText('Paid');
-    expect(badge).toHaveClass('bg-transparent', 'h-[22px]');
+    expect(badge).toHaveClass('bg-tag-green-container', 'h-6');
     expect(container.querySelector('[data-slot="badge-dot"]')).toBeInTheDocument();
     rerender(<DataBadge value="PAID" statusMap={statusMap} dot={false} />);
     expect(screen.getByText('Paid')).toHaveClass('bg-tag-green-container');

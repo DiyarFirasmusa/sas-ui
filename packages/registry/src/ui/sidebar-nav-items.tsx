@@ -28,16 +28,16 @@ const FOCUS_RING =
 const HOVER = 'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground';
 
 const ROW = `flex min-w-0 items-center border border-transparent transition-colors ${FOCUS_RING}`;
-/** Top-level row of the default layout: 44px, 16px radius, icon + label. */
-const TOP_ROW = `${ROW} h-11 gap-3 rounded-xl px-3 text-start`;
-const TOP_IDLE = `text-b1 text-sidebar-foreground ${HOVER}`;
-const TOP_ACTIVE = 'text-h5 bg-sidebar-selected text-sidebar-selected-foreground';
+/** Top-level row of the default layout: 40px, 10px radius, icon + label. */
+const TOP_ROW = `${ROW} h-10 gap-3 rounded-md px-3 text-start`;
+const TOP_IDLE = `text-body text-sidebar-foreground ${HOVER}`;
+const TOP_ACTIVE = 'text-body-strong bg-sidebar-selected text-sidebar-selected-foreground';
 /** Link inside an expanded group: 36px, a bar marks the current page. */
 const NESTED_ROW = `${ROW} relative h-9 gap-2 rounded-lg ps-4 pe-3 text-start`;
 const NESTED_IDLE = `text-b2 text-sidebar-foreground/70 ${HOVER}`;
 const NESTED_ACTIVE = 'text-button-2 text-sidebar-foreground';
 /** Row of the `hr` layout: 40px, flat, the current page takes the accent. */
-const FLAT_ROW = `${ROW} h-10 gap-field rounded-md p-field text-start`;
+const FLAT_ROW = `${ROW} h-10 gap-3 rounded-md px-3 text-start`;
 const FLAT_IDLE = `text-h5 text-sidebar-foreground ${HOVER}`;
 const FLAT_ACTIVE = 'text-h5 bg-sidebar-accent text-sidebar-accent-foreground';
 const DISABLED = 'pointer-events-none opacity-50';
@@ -164,14 +164,14 @@ function ItemGroup({
       className="flex flex-col gap-1"
     >
       {item.href !== undefined && !item.disabled ? (
-        <div className={cn('flex items-center rounded-xl', tint)}>
+        <div className={cn('flex items-center rounded-md', tint)}>
           <div className="min-w-0 flex-1">
             <ItemLink item={{ ...item, badge: count }} depth={depth} context={context} />
           </div>
           <Collapsible.Trigger
             aria-label={`${context.toggleLabel} ${item.label}`}
             className={cn(
-              'inline-flex h-11 w-10 shrink-0 items-center justify-center rounded-xl transition-colors',
+              'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md transition-colors',
               HOVER,
               FOCUS_RING,
             )}

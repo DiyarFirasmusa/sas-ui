@@ -2,52 +2,59 @@
    from the active preset (see theme-colors, generated). */
 
 @theme inline {
-  --font-sans: 'IBM Plex Sans', 'IBM Plex Sans Arabic', Cairo, system-ui, sans-serif;
+  --font-sans: Cairo, 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --font-heading: Cairo, 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Spacing by role. Never name these xs/sm/md/lg: those keys shadow
-     Tailwind's container scale and break max-w-md and friends.
+  /* Spacing by role (the Figma scale 4 8 12 16 20 24 32 40 48). Never name
+     these xs/sm/md/lg: those keys shadow Tailwind's container scale and break
+     max-w-md and friends.
+       tight   4px  icon→label, dense stacks
        field   8px  label→value, tab→tab, badge/button internal gap
        inline 12px  icon tile→title, nav item→nav item
        row    16px  field-row→field-row, control inline padding
        panel  20px  panel padding
        card   24px  card padding, section blocks
-       page   32px  page gutters */
+       page   32px  page gutters
+       section 40px between page sections
+       region  48px between major regions */
+  --spacing-tight: 4px;
   --spacing-field: 8px;
   --spacing-inline: 12px;
   --spacing-row: 16px;
   --spacing-panel: 20px;
   --spacing-card: 24px;
   --spacing-page: 32px;
+  --spacing-section: 40px;
+  --spacing-region: 48px;
 
   /* Control geometry comes from the preset (compact for inventory/tourism,
      comfortable for HR): h-control, h-control-lg, h-control-sm, h-control-xs
      and h-control-input; px-control-x is the button's inline padding. */
-  --spacing-control: var(--control-h, 38px);
+  --spacing-control: var(--control-h, 40px);
   --spacing-control-lg: var(--control-h-lg, 44px);
   --spacing-control-sm: var(--control-h-sm, 32px);
   --spacing-control-xs: var(--control-h-xs, 28px);
-  --spacing-control-input: var(--control-h-input, 42px);
+  --spacing-control-input: var(--control-h-input, 40px);
   --spacing-control-x: var(--control-px, 16px);
 
-  --radius-sm: calc(var(--radius) - 6px);
-  --radius-md: calc(var(--radius) - 4px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
   --radius-control: var(--control-radius, 10px);
   --radius-modal: 20px;
   --radius-nav: 12px;
   --radius-kpi: 16px;
-  --radius-pagination: 7px;
+  --radius-item: 8px;
   --radius-kbd: 6px;
   --radius-pill: 999px;
 
   --shadow-small: 0 1px 2px 0 rgb(0 0 0 / 0.04);
   --shadow-mid: 0 2px 8px 0 rgb(0 0 0 / 0.06);
   --shadow-large: 0 4px 16px 0 rgb(0 0 0 / 0.08);
-  --shadow-xlarge: 0 18px 44px 0 rgb(0 0 0 / 0.24);
+  --shadow-xlarge: 0 16px 40px 0 rgb(16 24 40 / 0.18), 0 4px 8px 0 rgb(16 24 40 / 0.08);
   --shadow-primary: 0 8px 24px 0 color-mix(in oklab, var(--primary) 28%, transparent);
 
   --animate-accordion-down: accordion-down 200ms ease-out;
@@ -83,54 +90,88 @@
 
 /* Type ramp — one utility per named style; each sets size, line-height,
    weight and family together, so never pair them with font-* or leading-*. */
+@utility text-display {
+  font: 700 30px / 40px var(--font-heading);
+}
+@utility text-heading-lg {
+  font: 700 24px / 32px var(--font-heading);
+}
+@utility text-heading-md {
+  font: 700 20px / 28px var(--font-heading);
+}
+@utility text-heading-sm {
+  font: 700 18px / 26px var(--font-heading);
+}
+@utility text-title {
+  font: 700 16px / 24px var(--font-heading);
+}
+@utility text-body-lg {
+  font: 400 16px / 24px var(--font-sans);
+}
+@utility text-body {
+  font: 400 14px / 22px var(--font-sans);
+}
+@utility text-body-strong {
+  font: 600 14px / 22px var(--font-sans);
+}
+@utility text-body-sm {
+  font: 400 13px / 20px var(--font-sans);
+}
+@utility text-label {
+  font: 600 13px / 20px var(--font-sans);
+}
+@utility text-caption {
+  font: 400 12px / 18px var(--font-sans);
+}
+@utility text-caption-strong {
+  font: 600 12px / 18px var(--font-sans);
+}
+/* Legacy names kept for existing callers; each is one of the styles above. */
 @utility text-h1 {
-  font: 700 28px / 33.6px var(--font-heading);
+  font: 700 30px / 40px var(--font-heading);
 }
 @utility text-h2 {
-  font: 700 24px / 26.4px var(--font-heading);
+  font: 700 24px / 32px var(--font-heading);
 }
 @utility text-h3 {
-  font: 700 20px / 26px var(--font-heading);
+  font: 700 20px / 28px var(--font-heading);
 }
 @utility text-h4 {
   font: 700 16px / 24px var(--font-heading);
 }
 @utility text-h5 {
-  font: 600 14px / 21px var(--font-sans);
+  font: 600 14px / 22px var(--font-sans);
 }
 @utility text-b1 {
-  font: 400 14px / 21px var(--font-sans);
+  font: 400 14px / 22px var(--font-sans);
 }
 @utility text-b2 {
-  font: 400 13px / 19.5px var(--font-sans);
+  font: 400 13px / 20px var(--font-sans);
 }
 @utility text-b3 {
   font: 400 12px / 18px var(--font-sans);
 }
 @utility text-button-1 {
-  font: 600 14px / 21px var(--font-sans);
+  font: 600 14px / 22px var(--font-sans);
 }
 @utility text-button-2 {
-  font: 600 13px / 19.5px var(--font-sans);
+  font: 600 13px / 20px var(--font-sans);
 }
 /* Button labels and typed field text follow the preset's geometry. */
 @utility text-control {
-  font: var(--type-control, 600 13px / 19.5px var(--font-sans));
+  font: var(--type-control, 600 13px / 20px var(--font-sans));
 }
 @utility text-control-input {
-  font: var(--type-control-input, 400 13px / 19.5px var(--font-sans));
-}
-@utility text-label {
-  font: 600 12px / 18px var(--font-sans);
+  font: var(--type-control-input, 400 13px / 20px var(--font-sans));
 }
 @utility text-table-header {
-  font: 500 12px / 18px var(--font-sans);
+  font: 600 12px / 18px var(--font-sans);
 }
 @utility text-kpi {
-  font: 700 30px / 1.1 var(--font-heading);
+  font: 700 30px / 40px var(--font-heading);
 }
 @utility text-metric {
-  font: 700 24px / 36px var(--font-heading);
+  font: 700 24px / 32px var(--font-heading);
 }
 
 /* Elevation helpers that read the preset's primary. */
@@ -148,7 +189,7 @@
     color: var(--foreground);
     font-family: var(--font-sans);
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 22px;
     -webkit-font-smoothing: antialiased;
   }
   * {

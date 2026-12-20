@@ -33,6 +33,14 @@ describe('cn', () => {
     expect(cn('rounded-nav rounded-kpi')).toBe('rounded-kpi');
   });
 
+  it('knows the foundation type ramp and the tight spacing step', () => {
+    expect(cn('text-body-strong text-primary-foreground')).toBe(
+      'text-body-strong text-primary-foreground',
+    );
+    expect(cn('text-body-strong text-label')).toBe('text-label');
+    expect(cn('gap-tight gap-field')).toBe('gap-field');
+  });
+
   it('knows the control geometry tokens', () => {
     expect(cn('h-control h-control-lg')).toBe('h-control-lg');
     expect(cn('text-control text-text-muted')).toBe('text-control text-text-muted');

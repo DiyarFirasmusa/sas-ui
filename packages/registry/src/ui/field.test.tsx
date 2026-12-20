@@ -13,8 +13,11 @@ describe('Field + Input', () => {
       </Field>,
     );
     expect(screen.getByText('Email')).toHaveClass('text-label', 'text-text-primary');
-    expect(screen.getByText('We never share it')).toHaveClass('text-b3', 'text-text-secondary');
-    expect(screen.getByText('Required')).toHaveClass('text-b3', 'text-danger');
+    expect(screen.getByText('We never share it')).toHaveClass(
+      'text-caption',
+      'text-text-secondary',
+    );
+    expect(screen.getByText('Required')).toHaveClass('text-caption', 'text-danger');
   });
 
   it('links label, description and control', async () => {

@@ -52,7 +52,7 @@ function inContext(value: Partial<SidebarContextValue>, children: ReactNode) {
 }
 
 describe('Sidebar', () => {
-  it('is a labelled complementary landmark using the sidebar tokens and the 244px column', () => {
+  it('is a labelled complementary landmark using the sidebar tokens and the 248px column', () => {
     render(<Harness />);
     const sidebar = screen.getByRole('complementary', { name: 'Sidebar' });
     expect(sidebar).toHaveClass(
@@ -60,8 +60,8 @@ describe('Sidebar', () => {
       'text-sidebar-foreground',
       'border-e',
       'border-sidebar-border',
-      'w-61',
-      'px-3',
+      'w-62',
+      'px-row',
     );
     expect(sidebar).toHaveAttribute('data-layout', 'default');
     expect(sidebar).not.toHaveAttribute('data-collapsed');
@@ -136,7 +136,7 @@ describe('Sidebar', () => {
       );
       const sidebar = screen.getByRole('complementary');
       expect(sidebar).toHaveAttribute('data-layout', 'hr');
-      expect(sidebar).toHaveClass('w-61', 'p-row');
+      expect(sidebar).toHaveClass('w-62', 'p-row');
       expect(sidebar).not.toHaveClass('border-e');
       expect(sidebar).not.toHaveAttribute('data-collapsed');
       expect(screen.getByText('HR')).toBeInTheDocument();
@@ -166,6 +166,13 @@ describe('Sidebar', () => {
       render(<Harness initiallyCollapsed />);
       expect(screen.queryByText('All systems operational')).not.toBeInTheDocument();
       expect(screen.getByRole('img', { name: 'All systems operational' })).toBeInTheDocument();
+    });
+
+    it('has no top border', () => {
+      render(<Harness />);
+      const footer = document.querySelector('[data-slot="sidebar-footer"]');
+      expect(footer).toBeInTheDocument();
+      expect(footer?.className).not.toMatch(/border-t|border-b|\bborder\b/);
     });
 
     it('renders only its children when there is no status', () => {

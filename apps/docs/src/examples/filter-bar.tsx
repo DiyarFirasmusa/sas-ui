@@ -80,6 +80,20 @@ function FromUrl() {
   return <FilterBar filters={filters} value={value} onChange={setValue} />;
 }
 
+function Inline({ panel }: { panel?: 'popover' | 'drawer' }) {
+  const [value, setValue] = useState<FilterValues>({ status: 'sent', vip: true });
+  return (
+    <FilterBar
+      filters={filters}
+      value={value}
+      onChange={setValue}
+      inlineFilters={['status', 'channel', 'vip']}
+      panel={panel}
+      searchPlaceholder="Search invoices"
+    />
+  );
+}
+
 export const examples: Example[] = [
   {
     title: 'Default',
@@ -93,6 +107,19 @@ export const examples: Example[] = [
     description: 'Chips remove one value at a time; "Clear all" keeps the search text.',
     wide: true,
     render: () => <FromUrl />,
+  },
+  {
+    title: 'Single row',
+    description:
+      'Search, dropdown chips (40px, menu 280px wide), a toggle chip, the all-filters button and clear all in one row. Choosing in a chip applies at once.',
+    wide: true,
+    render: () => <Inline />,
+  },
+  {
+    title: 'Single row with drawer',
+    description: 'The all-filters button opens the 400px drawer from the end edge.',
+    wide: true,
+    render: () => <Inline panel="drawer" />,
   },
   {
     title: 'Metadata loading',

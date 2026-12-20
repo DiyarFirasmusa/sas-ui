@@ -92,7 +92,7 @@ every swatch, the type ramp, radii, elevation and the live contrast matrix.
 ## Theming
 
 See [`THEMING.md`](THEMING.md). In one paragraph: a preset is a TypeScript object
-with a _light_ and a _dark_ map of ~78 core tokens; the generator derives the
+with a _light_ and a _dark_ map of 85 core tokens; the generator derives the
 shadcn-style aliases (`--card`, `--border`, `--ring` …) as `var()` references and
 emits CSS scoped by `:root[data-preset="…"]`. `theme.css` maps every token to a
 Tailwind utility through `@theme inline`, so utilities such as `bg-surface` or

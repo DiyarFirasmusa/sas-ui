@@ -1,0 +1,8 @@
+{
+  "name": "org-tree-item",
+  "type": "ui",
+  "category": "navigation",
+  "title": "Org tree item",
+  "description": "Row of the org structure tree with a level-coloured dot, toggle chevron, selected state and headcount.",
+  "files": ["ui/org-tree-item.tsx"]
+}

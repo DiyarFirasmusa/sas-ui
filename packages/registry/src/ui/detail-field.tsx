@@ -26,8 +26,8 @@ function DetailField({
 }: DetailFieldProps) {
   const isEmpty = value === undefined || value === null || value === '';
   return (
-    <div data-slot="detail-field" className={cn('flex min-w-0 flex-col gap-field', className)}>
-      <dt className="gap-field text-label text-text-secondary flex items-center">
+    <div data-slot="detail-field" className={cn('flex min-w-0 flex-col gap-0.5', className)}>
+      <dt className="gap-field text-caption text-text-secondary flex items-center">
         {icon ? (
           <span
             aria-hidden="true"
@@ -40,7 +40,7 @@ function DetailField({
       </dt>
       <dd
         className={cn(
-          'min-w-0 text-b1 break-words text-text-primary',
+          'min-w-0 text-body-strong break-words text-text-primary',
           tone === 'boxed' &&
             'flex min-h-11 items-center rounded-control border border-stroke bg-surface-dim px-row py-2',
           valueClassName,

@@ -171,7 +171,7 @@ describe('FormDialog look', () => {
   it('submits from the first footer button and sizes through the dialog scale', async () => {
     renderWithLocale(<Harness size="lg" />);
     const dialog = await screen.findByRole('dialog', { name: 'New client' });
-    expect(dialog).toHaveClass('max-w-[56.25rem]');
+    expect(dialog).toHaveClass('max-w-[45rem]');
     const buttons = screen.getAllByRole('button').map((button) => button.textContent);
     expect(buttons.slice(-2)).toEqual(['Save', 'Cancel']);
     expect(screen.queryByRole('button', { name: 'Close' })).not.toBeInTheDocument();

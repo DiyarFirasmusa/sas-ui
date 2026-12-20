@@ -64,7 +64,7 @@ describe('TopbarLanguageMenu', () => {
     const onLocaleChange = vi.fn();
     inBar('sidebar', <TopbarLanguageMenu locale="en" onLocaleChange={onLocaleChange} />);
     const trigger = screen.getByRole('button', { name: 'Language: English' });
-    expect(trigger).toHaveClass('min-h-11', 'rounded-lg');
+    expect(trigger).toHaveClass('min-h-10', 'rounded-md');
     await userEvent.click(trigger);
     expect(await screen.findByRole('menuitemradio', { name: 'English' })).toHaveAttribute(
       'aria-checked',

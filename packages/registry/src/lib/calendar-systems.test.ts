@@ -349,6 +349,16 @@ describe('formatting', () => {
     expect(formatCalendarDate('2026-03-05', 'gregory', { locale: 'en', dateStyle: 'medium' })).toBe(
       'Mar 5, 2026',
     );
+    expect(
+      formatCalendarDate('2026-03-05', 'gregory', {
+        locale: 'ar',
+        dateStyle: 'numeric',
+        numerals: 'latn',
+      }).replace(/[\u200e\u200f]/g, ''),
+    ).toBe('05/03/2026');
+    expect(formatCalendarDate('2026-03-05', 'gregory', { locale: 'en', dateStyle: 'numeric' })).toBe(
+      '03/05/2026',
+    );
     expect(formatCalendarMonthYear('2026-11-16', 'gregory', { locale: 'en' })).toBe(
       'November 2026',
     );

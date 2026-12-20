@@ -43,12 +43,12 @@ function Field({
       ) : null}
       {children}
       {description ? (
-        <FieldPrimitive.Description className="text-b3 text-text-secondary">
+        <FieldPrimitive.Description className="text-caption text-text-secondary">
           {description}
         </FieldPrimitive.Description>
       ) : null}
       {hasError ? (
-        <FieldPrimitive.Error match className="text-b3 text-danger" role="alert">
+        <FieldPrimitive.Error match className="text-caption text-danger" role="alert">
           {error}
         </FieldPrimitive.Error>
       ) : null}

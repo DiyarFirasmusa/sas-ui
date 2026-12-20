@@ -10,7 +10,9 @@ export const examples: Example[] = [
       <Tabs defaultValue="overview" variant="underline" className="w-full max-w-md">
         <TabsList aria-label="Project sections">
           <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="activity">Activity</TabsTrigger>
+          <TabsTrigger value="activity" count={12}>
+            Activity
+          </TabsTrigger>
           <TabsTrigger value="files">Files</TabsTrigger>
         </TabsList>
         <TabsContent value="overview" className="text-b1">

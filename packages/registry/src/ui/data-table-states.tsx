@@ -43,14 +43,14 @@ function DataTableErrorPanel({
       role="alert"
       data-slot="data-table-error"
       className={cn(
-        'flex min-h-56 flex-col items-center justify-center gap-row px-row py-page text-center',
+        'flex flex-col items-center justify-center gap-field px-row py-region text-center',
         className,
       )}
     >
       <span aria-hidden="true" className={iconTileVariants({ tone: 'danger' })}>
         <AlertTriangleIcon />
       </span>
-      <div className="flex flex-col gap-1">
+      <div className="gap-field flex flex-col items-center">
         <p className="text-h4 text-text-primary">{labels.errorTitle}</p>
         {message ? <p className="text-b2 text-text-secondary">{message}</p> : null}
       </div>
@@ -85,16 +85,19 @@ function DataTableEmptyPanel({
     <div
       data-slot="data-table-empty"
       className={cn(
-        'flex min-h-56 flex-col items-center justify-center gap-row px-row py-page text-center',
+        'flex flex-col items-center justify-center gap-field px-row py-region text-center',
         className,
       )}
     >
-      <span aria-hidden="true" className={iconTileVariants({ tone: 'neutral' })}>
+      <span
+        aria-hidden="true"
+        className="bg-hover-row text-text-muted flex size-12 items-center justify-center rounded-full [&>svg]:size-6"
+      >
         <SearchIcon />
       </span>
-      <div className="flex flex-col gap-1">
-        <p className="text-h4 text-text-secondary">{title ?? labels.emptyTitle}</p>
-        {description ? <p className="text-b2 text-text-muted">{description}</p> : null}
+      <div className="gap-field flex flex-col items-center">
+        <p className="text-title text-text-primary">{title ?? labels.emptyTitle}</p>
+        {description ? <p className="text-body-sm text-text-secondary">{description}</p> : null}
       </div>
       {action}
     </div>
@@ -133,7 +136,7 @@ function DataTableSkeletonRows({
           key={row}
           aria-hidden="true"
           data-slot="data-table-skeleton-row"
-          className="h-[62px] hover:bg-transparent"
+          className="hover:bg-transparent"
         >
           {Array.from({ length: Math.max(columnCount, 1) }, (_cell, column) => (
             <TableCell key={column}>

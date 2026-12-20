@@ -100,7 +100,7 @@ function SheetContent({
       <SheetPrimitive.Backdrop
         data-slot="sheet-backdrop"
         className={cn(
-          'fixed inset-0 z-50 bg-scrim backdrop-blur-[12px]',
+          'fixed inset-0 z-50 bg-scrim',
           'transition-opacity duration-300 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0',
           'motion-reduce:transition-none',
         )}

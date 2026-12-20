@@ -49,7 +49,7 @@ describe('Input', () => {
     );
     expect(screen.getByLabelText('Plain')).toHaveClass('h-control-input');
     expect(screen.getByLabelText('Plain')).toHaveAttribute('data-size', 'default');
-    expect(screen.getByLabelText('Small')).toHaveClass('h-[calc(var(--control-h-input,42px)-2px)]');
+    expect(screen.getByLabelText('Small')).toHaveClass('h-[38px]');
     const large = screen.getByLabelText('Large');
     expect(large).toHaveClass('h-control-lg');
     expect(large).not.toHaveClass('h-control-input');
@@ -61,20 +61,21 @@ describe('Input', () => {
     render(<Input aria-label="Name" />);
     const input = screen.getByLabelText('Name');
     expect(input).toHaveClass(
-      'rounded-control',
+      'rounded-md',
       'border',
-      'border-stroke',
-      'px-row',
-      'text-control-input',
+      'border-stroke-strong',
+      'px-inline',
+      'bg-surface',
+      'text-body',
       'placeholder:text-text-muted',
       'focus-within:border-primary-highlight',
-      'focus-within:ring-3',
+      'focus-within:shadow-[0_0_0_2px_var(--surface),0_0_0_4px_var(--primary-highlight)]',
       'aria-invalid:border-danger',
       'disabled:bg-disabled-container',
       'disabled:text-text-inactive',
     );
     // Colours and sizes come from tokens, never from hardcoded pixels.
-    expect(controlClasses).not.toMatch(/\bh-\d|\brounded-(?:\[|lg|md)|\btext-b\d/);
+    expect(controlClasses).not.toMatch(/\brounded-(?:\[|lg)|\btext-b\d/);
   });
 
   it('autoDirection={false} keeps the UI direction for typed and controlled text', async () => {

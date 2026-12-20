@@ -1,10 +1,21 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { FilterBarChip } from '@/components/ui/filter-bar-chip';
 import { FilterField } from '@/components/ui/filter-bar-fields';
+import { filterBarMessages as messages } from '@/components/ui/filter-bar-messages';
 import { CloseIcon, FilterIcon, SearchIcon } from '@/components/ui/icons';
 import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import {
+  Sheet,
+  SheetBody,
+  SheetContent,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet';
 import { useDebouncedValue } from '@/hooks/use-debounced-value';
 import {
   applyFilterValues,
@@ -19,85 +30,8 @@ import {
   type FilterValues,
 } from '@/lib/filter-state';
 import { fillTemplate, formatCount } from '@/lib/format-message';
-import { useLabels, type Messages } from '@/lib/locale';
+import { useLabels } from '@/lib/locale';
 import { cn } from '@/lib/utils';
-
-const messages: Messages<
-  | 'search'
-  | 'clearSearch'
-  | 'filters'
-  | 'filtersWithCount'
-  | 'apply'
-  | 'reset'
-  | 'clearAll'
-  | 'activeFilters'
-  | 'removeChip'
-  | 'announce'
-  | 'any'
-  | 'yes'
-  | 'no'
-  | 'min'
-  | 'max'
-  | 'from'
-  | 'to'
-  | 'chipFrom'
-  | 'chipUpTo'
-  | 'chipBetween'
-  | 'loading'
-  | 'loadError'
-  | 'retry'
-> = {
-  en: {
-    search: 'Search',
-    clearSearch: 'Clear search',
-    filters: 'Filters',
-    filtersWithCount: 'Filters ({count})',
-    apply: 'Apply',
-    reset: 'Reset',
-    clearAll: 'Clear all',
-    activeFilters: 'Active filters',
-    removeChip: 'Remove filter {label}: {text}',
-    announce: '{count} filters applied',
-    any: 'Any',
-    yes: 'Yes',
-    no: 'No',
-    min: 'Min',
-    max: 'Max',
-    from: 'From',
-    to: 'To',
-    chipFrom: 'From {value}',
-    chipUpTo: 'Up to {value}',
-    chipBetween: '{from} – {to}',
-    loading: 'Loading filters',
-    loadError: 'Could not load the filters.',
-    retry: 'Retry',
-  },
-  ar: {
-    search: 'بحث',
-    clearSearch: 'مسح البحث',
-    filters: 'التصفية',
-    filtersWithCount: 'التصفية ({count})',
-    apply: 'تطبيق',
-    reset: 'إعادة تعيين',
-    clearAll: 'مسح الكل',
-    activeFilters: 'عوامل التصفية المفعّلة',
-    removeChip: 'إزالة عامل التصفية {label}: {text}',
-    announce: 'تم تطبيق {count} من عوامل التصفية',
-    any: 'الكل',
-    yes: 'نعم',
-    no: 'لا',
-    min: 'الحد الأدنى',
-    max: 'الحد الأقصى',
-    from: 'من',
-    to: 'إلى',
-    chipFrom: 'من {value}',
-    chipUpTo: 'حتى {value}',
-    chipBetween: '{from} – {to}',
-    loading: 'جارٍ تحميل عوامل التصفية',
-    loadError: 'تعذر تحميل عوامل التصفية.',
-    retry: 'إعادة المحاولة',
-  },
-};
 
 type FilterBarLabels = Partial<Record<keyof (typeof messages)['en'], string>>;
 
@@ -117,6 +51,18 @@ interface FilterBarProps {
   /** The filter metadata failed to load: the panel shows the error with `onRetry`. */
   error?: boolean;
   onRetry?: () => void;
+  /**
+   * Keys of the filters to show inline as chips in one row (search, chips, the all-filters
+   * button, clear all) instead of the chips line below. Selecting in a chip applies at once.
+   */
+  inlineFilters?: readonly string[];
+  /** Where the full filter form opens: a `popover` (default) or a 400px `drawer` from the end edge. */
+  panel?: 'popover' | 'drawer';
+  /** Opens the full filter form on first render, for static examples and screenshots. */
+  defaultPanelOpen?: boolean;
+  /** Key of an inline chip whose menu starts open, for static examples and screenshots. */
+  defaultOpenChip?: string;
+  resultCount?: number;
   /** Extra controls after the filters button (export, view switch…). */
   actions?: ReactNode;
   labels?: FilterBarLabels;
@@ -139,6 +85,11 @@ function FilterBar({
   loading = false,
   error = false,
   onRetry,
+  inlineFilters,
+  panel = 'popover',
+  defaultPanelOpen = false,
+  defaultOpenChip,
+  resultCount,
   actions,
   labels: labelOverrides,
   className,
@@ -150,13 +101,12 @@ function FilterBar({
   const lastPushed = useRef(external);
   const latest = useRef({ value, onChange });
   latest.current = { value, onChange };
-
-  const [open, setOpen] = useState(false);
-  const [draft, setDraft] = useState<FilterValues>({});
+  const [open, setOpen] = useState(defaultPanelOpen);
+  const [draft, setDraft] = useState<FilterValues>(() => ({ ...value }));
   const triggerRef = useRef<HTMLButtonElement>(null);
   const chipsRef = useRef<HTMLUListElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
   const pendingFocus = useRef<number | null>(null);
-
   // Push the debounced text up, but only text the user typed: a value that
   // came from outside (clear all, back button) must not be sent back again.
   useEffect(() => {
@@ -182,7 +132,7 @@ function FilterBar({
     upTo: labels.chipUpTo,
     between: labels.chipBetween,
   });
-  const groups = groupFilters(filters);
+  const groups = groupFilters(filters.filter((definition) => !definition.inlineOnly));
 
   useEffect(() => {
     if (pendingFocus.current === null) {
@@ -211,11 +161,87 @@ function FilterBar({
   }
 
   const hasPanel = filters.length > 0 || loading || error;
+  const inline = inlineFilters !== undefined;
+  const triggerAriaLabel =
+    activeCount > 0
+      ? fillTemplate(labels.filtersWithCount, { count: formatCount(activeCount) })
+      : undefined;
+  const triggerContent = (
+    <>
+      {loading ? null : <FilterIcon />}
+      {inline ? labels.allFilters : labels.filters}
+      {activeCount > 0 && !inline ? (
+        <Badge tone="solid" className="min-w-5 px-1.5 tabular-nums">
+          {formatCount(activeCount)}
+        </Badge>
+      ) : null}
+    </>
+  );
+  function submitPanel(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    onChange(applyFilterValues(filters, value, draft));
+    setOpen(false);
+  }
+  const panelBody = error ? (
+    <div role="alert" className="gap-field p-row text-b2 text-danger flex flex-col items-start">
+      <p>{labels.loadError}</p>
+      {onRetry ? (
+        <Button size="sm" variant="outline" onClick={onRetry}>
+          {labels.retry}
+        </Button>
+      ) : null}
+    </div>
+  ) : (
+    groups.map((section) => (
+      <section
+        key={section.group ?? ''}
+        aria-label={section.group}
+        className={cn('flex flex-col', panel === 'drawer' ? 'gap-4' : 'gap-inline')}
+      >
+        {section.group ? (
+          <h3
+            className={
+              panel === 'drawer' ? 'text-label text-text-secondary' : 'text-h5 text-text-primary'
+            }
+          >
+            {section.group}
+          </h3>
+        ) : null}
+        <div
+          className={cn(
+            'grid grid-cols-1',
+            panel === 'drawer' ? 'gap-4' : 'gap-inline',
+            panel === 'popover' && 'sm:grid-cols-2',
+          )}
+        >
+          {section.filters.map((definition) => (
+            <FilterField
+              key={definition.key}
+              definition={definition}
+              value={draft[definition.key]}
+              labels={labels}
+              onChange={(next) =>
+                setDraft((previous) => ({
+                  ...previous,
+                  [definition.key]: next,
+                }))
+              }
+            />
+          ))}
+        </div>
+      </section>
+    ))
+  );
 
   return (
-    <div data-slot="filter-bar" className={cn('flex flex-col gap-field', className)}>
+    <div data-slot="filter-bar" className={cn('flex w-full flex-col gap-field', className)}>
       <div className="gap-field flex flex-wrap items-center">
-        <div className="relative min-w-48 flex-1 sm:max-w-sm">
+        <div
+          className={cn(
+            'relative min-w-48',
+            inline ? 'w-70 max-w-full flex-none' : 'flex-1 sm:max-w-sm',
+          )}
+        >
           <SearchIcon className="text-text-muted pointer-events-none absolute start-3 top-1/2 -translate-y-1/2" />
           <Input
             type="search"
@@ -243,101 +269,127 @@ function FilterBar({
           ) : null}
         </div>
 
+        {inline
+          ? inlineFilters.map((key) => {
+              const definition = filters.find((item) => item.key === key);
+              return definition ? (
+                <FilterBarChip
+                  key={key}
+                  definition={definition}
+                  value={value[key]}
+                  labels={{ ...labels, clearAll: labels.clear }}
+                  defaultOpen={defaultOpenChip === key}
+                  formatRemove={(label, chipText) =>
+                    fillTemplate(labels.removeChip, { label, text: chipText })
+                  }
+                  onChange={(next) =>
+                    onChange(applyFilterValues(filters, value, { ...value, [key]: next }))
+                  }
+                />
+              ) : null;
+            })
+          : null}
         {hasPanel ? (
-          <Popover open={open} onOpenChange={handleOpenChange}>
-            <PopoverTrigger
-              ref={triggerRef}
-              aria-label={
-                activeCount > 0
-                  ? fillTemplate(labels.filtersWithCount, {
-                      count: formatCount(activeCount),
-                    })
-                  : undefined
-              }
-              render={<Button variant="outline" loading={loading} />}
-            >
-              {loading ? null : <FilterIcon />}
-              {labels.filters}
-              {activeCount > 0 ? (
-                <Badge tone="solid" className="min-w-5 px-1.5 tabular-nums">
-                  {formatCount(activeCount)}
-                </Badge>
-              ) : null}
-            </PopoverTrigger>
-            <PopoverContent
-              align="start"
-              aria-label={labels.filters}
-              className="w-[min(40rem,calc(100vw-2rem))] p-0"
-            >
-              {error ? (
-                <div
-                  role="alert"
-                  className="gap-field p-row text-b2 text-danger flex flex-col items-start"
-                >
-                  <p>{labels.loadError}</p>
-                  {onRetry ? (
-                    <Button size="sm" variant="outline" onClick={onRetry}>
-                      {labels.retry}
-                    </Button>
-                  ) : null}
-                </div>
-              ) : (
-                <form
-                  className="flex flex-col"
-                  onSubmit={(event) => {
-                    event.preventDefault();
-                    onChange(applyFilterValues(filters, value, draft));
-                    setOpen(false);
-                  }}
-                >
-                  <div className="gap-row p-row flex max-h-[60vh] flex-col overflow-y-auto">
-                    {groups.map((section) => (
-                      <section
-                        key={section.group ?? ''}
-                        aria-label={section.group}
-                        className="gap-inline flex flex-col"
+          panel === 'drawer' ? (
+            <Sheet open={open} onOpenChange={handleOpenChange}>
+              <SheetTrigger
+                ref={triggerRef}
+                aria-label={triggerAriaLabel}
+                render={<Button variant="outline" loading={loading} />}
+              >
+                {triggerContent}
+              </SheetTrigger>
+              <SheetContent
+                ref={drawerRef}
+                initialFocus={drawerRef}
+                className="w-[min(25rem,100vw)] max-w-none sm:max-w-none"
+                aria-label={labels.filters}
+              >
+                {error ? (
+                  <>
+                    <SheetHeader className="border-stroke py-row border-b">
+                      <SheetTitle className="text-heading-sm">{labels.allFilters}</SheetTitle>
+                    </SheetHeader>
+                    <SheetBody className="py-card flex flex-col gap-4">{panelBody}</SheetBody>
+                  </>
+                ) : (
+                  <form className="flex min-h-0 flex-1 flex-col" onSubmit={submitPanel}>
+                    <SheetHeader className="border-stroke py-row border-b">
+                      <SheetTitle className="text-heading-sm">{labels.allFilters}</SheetTitle>
+                    </SheetHeader>
+                    <SheetBody className="py-card flex flex-col gap-4">{panelBody}</SheetBody>
+                    <SheetFooter className="border-stroke py-row border-t sm:flex-row-reverse">
+                      <Button type="submit" className="flex-1">
+                        {resultCount === undefined
+                          ? labels.apply
+                          : fillTemplate(labels.showResults, { count: formatCount(resultCount) })}
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => setDraft(clearFilters(filters, draft))}
                       >
-                        {section.group ? (
-                          <h3 className="text-h5 text-text-primary">{section.group}</h3>
-                        ) : null}
-                        <div className="gap-inline grid grid-cols-1 sm:grid-cols-2">
-                          {section.filters.map((definition) => (
-                            <FilterField
-                              key={definition.key}
-                              definition={definition}
-                              value={draft[definition.key]}
-                              labels={labels}
-                              onChange={(next) =>
-                                setDraft((previous) => ({
-                                  ...previous,
-                                  [definition.key]: next,
-                                }))
-                              }
-                            />
-                          ))}
-                        </div>
-                      </section>
-                    ))}
-                  </div>
-                  <div className="gap-field border-stroke p-inline flex items-center justify-end border-t">
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      onClick={() => setDraft(clearFilters(filters, draft))}
-                    >
-                      {labels.reset}
-                    </Button>
-                    <Button type="submit">{labels.apply}</Button>
-                  </div>
-                </form>
-              )}
-            </PopoverContent>
-          </Popover>
+                        {labels.reset}
+                      </Button>
+                    </SheetFooter>
+                  </form>
+                )}
+              </SheetContent>
+            </Sheet>
+          ) : (
+            <Popover open={open} onOpenChange={handleOpenChange}>
+              <PopoverTrigger
+                ref={triggerRef}
+                aria-label={triggerAriaLabel}
+                render={<Button variant="outline" loading={loading} />}
+              >
+                {triggerContent}
+              </PopoverTrigger>
+              <PopoverContent
+                align="start"
+                aria-label={labels.filters}
+                className="w-[min(40rem,calc(100vw-2rem))] p-0"
+              >
+                {error ? (
+                  panelBody
+                ) : (
+                  <form className="flex flex-col" onSubmit={submitPanel}>
+                    <div className="gap-row p-row flex max-h-[60vh] flex-col overflow-y-auto">
+                      {panelBody}
+                    </div>
+                    <div className="gap-field border-stroke p-inline flex items-center justify-end border-t">
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        onClick={() => setDraft(clearFilters(filters, draft))}
+                      >
+                        {labels.reset}
+                      </Button>
+                      <Button type="submit">{labels.apply}</Button>
+                    </div>
+                  </form>
+                )}
+              </PopoverContent>
+            </Popover>
+          )
+        ) : null}
+        {inline && activeCount > 0 ? (
+          <Button
+            variant="link"
+            size="sm"
+            className="ms-auto"
+            onClick={() => {
+              pendingFocus.current = 0;
+              onChange(clearFilters(filters, value));
+            }}
+          >
+            {labels.clearAll}
+          </Button>
         ) : null}
         {actions}
       </div>
 
-      {chips.length > 0 ? (
+      {chips.length > 0 && !inline ? (
         <div className="gap-field flex flex-wrap items-center">
           <ul
             ref={chipsRef}
@@ -348,9 +400,9 @@ function FilterBar({
               <li key={chip.id}>
                 <span
                   data-slot="filter-chip"
-                  className="rounded-pill bg-primary-light ps-inline text-b2 text-primary-text inline-flex min-h-7 items-center gap-1 pe-1"
+                  className="border-primary-highlight bg-primary-light ps-inline text-body-sm text-primary-text inline-flex h-10 items-center gap-1.5 rounded-md border pe-2"
                 >
-                  <span className="text-text-secondary">{chip.label}:</span>
+                  <span>{chip.label}:</span>
                   <span className="max-w-48 truncate" dir="auto">
                     {chip.text}
                   </span>
@@ -361,7 +413,7 @@ function FilterBar({
                       label: chip.label,
                       text: chip.text,
                     })}
-                    className="rounded-pill hover:bg-surface focus-visible:ring-ring flex size-6 items-center justify-center outline-none focus-visible:ring-2"
+                    className="hover:bg-surface focus-visible:ring-ring flex size-6 items-center justify-center rounded-sm outline-none focus-visible:ring-2"
                     onClick={() => {
                       pendingFocus.current = index;
                       onChange(removeChip(value, chip));

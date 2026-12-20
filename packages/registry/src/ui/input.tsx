@@ -2,36 +2,22 @@ import { Input as InputPrimitive } from '@base-ui/react/input';
 import { useState, type ChangeEvent } from 'react';
 import { cn } from '@/lib/utils';
 
-/**
- * Shared look of every single-line control (input, select trigger, date…),
- * translated from the dashboards' `.control` sheet: `h-control-input` (42px in
- * the compact system, 44px in the comfortable one), `rounded-control`, a 1px
- * `stroke` border, 16px inline padding, `text-control-input` (400 13/19.5), a
- * 4% ink wash over the surface and a muted placeholder. Hover darkens the
- * stroke, focus (also `focus-within`, for wrappers) draws the highlight border
- * plus a 3px 20% glow, invalid swaps both to danger, disabled greys the fill.
- */
 export const controlClasses = [
-  'flex h-control-input w-full min-w-0 items-center gap-field rounded-control border border-stroke px-row',
-  'bg-[color-mix(in_oklab,var(--text-primary)_4%,var(--surface))] text-control-input text-text-primary',
+  'flex h-control-input w-full min-w-0 items-center gap-field rounded-md border border-stroke-strong px-inline',
+  'bg-surface text-body text-text-primary',
   'transition-[border-color,box-shadow] duration-150 ease-[ease] motion-reduce:transition-none',
   'placeholder:text-text-muted',
-  'not-disabled:not-aria-invalid:not-data-invalid:hover:border-stroke-strong',
-  'outline-none focus-within:border-primary-highlight focus-within:ring-3 focus-within:ring-primary-highlight/20',
-  'aria-invalid:border-danger aria-invalid:focus-within:border-danger aria-invalid:focus-within:ring-danger/20',
-  'data-[invalid]:border-danger data-[invalid]:focus-within:border-danger data-[invalid]:focus-within:ring-danger/20',
-  'disabled:cursor-not-allowed disabled:bg-disabled-container disabled:text-text-inactive',
-  'data-[disabled]:cursor-not-allowed data-[disabled]:bg-disabled-container data-[disabled]:text-text-inactive',
+  'outline-none focus-within:border-primary-highlight focus-within:shadow-[0_0_0_2px_var(--surface),0_0_0_4px_var(--primary-highlight)]',
+  'aria-invalid:border-danger aria-invalid:focus-within:border-danger aria-invalid:focus-within:shadow-[0_0_0_2px_var(--surface),0_0_0_4px_var(--danger)]',
+  'data-[invalid]:border-danger data-[invalid]:focus-within:border-danger data-[invalid]:focus-within:shadow-[0_0_0_2px_var(--surface),0_0_0_4px_var(--danger)]',
+  'disabled:cursor-not-allowed disabled:border-stroke disabled:bg-disabled-container disabled:text-text-inactive',
+  'data-[disabled]:cursor-not-allowed data-[disabled]:border-stroke data-[disabled]:bg-disabled-container data-[disabled]:text-text-inactive',
 ].join(' ');
 
-/**
- * Opt-in control heights. `default` is the input height of the active preset;
- * `sm` sits 2px under it (the dashboards' 40px compact trigger for toolbars and
- * table cells); `lg` is the large button height (44px compact, 52px comfortable).
- */
+/** Opt-in control heights: `default` is 40px (Figma), `sm` 38px, `lg` the large button height. */
 export const controlSizeClasses = {
   default: '',
-  sm: 'h-[calc(var(--control-h-input,42px)-2px)]',
+  sm: 'h-[38px]',
   lg: 'h-control-lg',
 } as const;
 

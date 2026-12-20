@@ -52,7 +52,7 @@ const segmentVariants = variants(
         complete: 'bg-primary-light text-primary-text',
         current: 'bg-primary text-primary-foreground',
         upcoming: 'bg-secondary text-text-secondary',
-        error: 'bg-danger text-danger-foreground',
+        error: 'bg-danger-solid text-danger-foreground',
         skipped: 'bg-secondary text-text-muted line-through',
       },
     },

@@ -11,6 +11,11 @@ export const examples: Example[] = [
         {(
           [
             'neutral',
+            'info',
+            'success',
+            'warning',
+            'danger',
+            'brand',
             'green',
             'red',
             'yellow',
@@ -31,7 +36,7 @@ export const examples: Example[] = [
   },
   {
     title: 'Sizes',
-    description: 'A 26px pill by default; `sm` is the 22px badge used inside table rows.',
+    description: 'A 24px pill by default; `sm` is the 22px badge used inside table rows.',
     render: () => (
       <>
         <Badge tone="blue">Default</Badge>
@@ -43,19 +48,19 @@ export const examples: Example[] = [
   },
   {
     title: 'Status dot',
-    description: 'A dot and the tone colour with no container, as status cells draw it in a table.',
+    description: 'A 6px dot in the tone colour before the label, inside the tinted container.',
     render: () => (
       <>
-        <Badge tone="green" size="sm" dot>
+        <Badge tone="success" dot>
           Active
         </Badge>
-        <Badge tone="orange" size="sm" dot>
+        <Badge tone="warning" dot>
           Pending
         </Badge>
-        <Badge tone="red" size="sm" dot>
+        <Badge tone="danger" dot>
           Rejected
         </Badge>
-        <Badge tone="neutral" size="sm" dot>
+        <Badge tone="neutral" dot>
           Inactive
         </Badge>
       </>

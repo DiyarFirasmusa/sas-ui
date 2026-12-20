@@ -20,7 +20,7 @@ const base: SidebarContextValue = {
 
 function user(
   value: Partial<SidebarContextValue> = {},
-  props: { drawerOnly?: boolean; onSignOut?: () => void } = {},
+  props: { drawerOnly?: boolean; plain?: boolean; onSignOut?: () => void } = {},
 ) {
   return renderWithLocale(
     <SidebarContext value={{ ...base, ...value }}>
@@ -29,6 +29,7 @@ function user(
           name="Layla Hassan"
           subtitle="Operations manager"
           drawerOnly={props.drawerOnly}
+          plain={props.plain}
         >
           <DropdownMenuItem onClick={props.onSignOut}>Sign out</DropdownMenuItem>
         </SidebarUser>
@@ -48,6 +49,13 @@ describe('SidebarUser', () => {
     await userEvent.click(screen.getByRole('button'));
     await userEvent.click(await screen.findByRole('menuitem', { name: 'Sign out' }));
     expect(onSignOut).toHaveBeenCalledOnce();
+  });
+
+  it('draws a white round avatar without a chevron when plain', () => {
+    user({}, { plain: true });
+    const trigger = document.querySelector('[data-slot="sidebar-user"]');
+    expect(trigger?.querySelector('[data-slot="avatar"]')).toHaveClass('size-9', '*:bg-white!');
+    expect(trigger?.querySelector('svg')).toBeNull();
   });
 
   it('shrinks to the avatar in the rail, with a name tooltip and a labelled button', async () => {

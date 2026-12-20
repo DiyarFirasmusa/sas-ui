@@ -36,7 +36,7 @@ export const examples: Example[] = [
   {
     title: 'Geometry: compact and comfortable',
     description:
-      'Inputs, selects and textareas under two presets: 42px tall, 10px radius, 13px text in the compact system (inventory, tourism); 44px, 12px, 14px in the comfortable one (hr). Hover darkens the stroke, focus draws the highlight border and a 3px glow, invalid swaps both to danger.',
+      'Inputs, selects and textareas are 40px tall with a 10px radius, 12px inline padding and 14px text in both presets. Focus draws the highlight border and a 3px ring, invalid swaps the border to danger, disabled greys the fill.',
     wide: true,
     render: () => (
       <div className="gap-row grid w-full md:grid-cols-2">
@@ -62,11 +62,11 @@ export const examples: Example[] = [
   {
     title: 'Sizes',
     description:
-      'The default is the preset input height (42px compact). size="sm" is 2px shorter (a toolbar or table cell), size="lg" is as tall as a large button (44px compact).',
+      'The default is the preset input height (40px compact). size="sm" is 2px shorter (a toolbar or table cell), size="lg" is as tall as a large button (44px compact).',
     render: () => (
       <div className="gap-row grid w-full max-w-md">
         <Input aria-label="Small size" size="sm" placeholder="Small (40px)" />
-        <Input aria-label="Default size" placeholder="Default (42px)" />
+        <Input aria-label="Default size" placeholder="Default (40px)" />
         <Input aria-label="Large size" size="lg" placeholder="Large (44px)" />
       </div>
     ),

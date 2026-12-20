@@ -54,6 +54,63 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
+describe('FilterBar single row', () => {
+  const inline = ['tags'];
+
+  it('shows the chosen filters as chips and applies a menu choice at once', async () => {
+    const onChange = vi.fn();
+    render(<Harness onChange={onChange} inlineFilters={inline} />);
+    expect(screen.getByRole('button', { name: /All filters/ })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Tags: Any' }));
+    await userEvent.click(await screen.findByRole('checkbox', { name: 'Alpha' }));
+    expect(onChange).toHaveBeenLastCalledWith({ tags: ['a'] });
+    expect(screen.getByRole('button', { name: 'Tags: Alpha' })).toBeInTheDocument();
+    expect(screen.queryByRole('list', { name: 'Active filters' })).not.toBeInTheDocument();
+  });
+
+  it('clears a chip and clears all', async () => {
+    const onChange = vi.fn();
+    render(<Harness initial={{ tags: ['a', 'b'] }} onChange={onChange} inlineFilters={inline} />);
+    expect(screen.getByRole('button', { name: 'Tags: Alpha (+1)' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Clear all' }));
+    expect(onChange).toHaveBeenLastCalledWith({});
+  });
+
+  it('keeps the search at 280px and pushes clear all to the far end', () => {
+    render(<Harness initial={{ tags: ['a', 'b'] }} inlineFilters={inline} />);
+    expect(screen.getByRole('searchbox').parentElement).toHaveClass('w-70', 'flex-none');
+    expect(screen.getByRole('button', { name: 'Clear all' })).toHaveClass('ms-auto');
+    expect(
+      screen.getByRole('button', { name: 'Tags: Alpha (+1)' }).querySelector('svg'),
+    ).toBeNull();
+  });
+
+  it('opens the full form in a drawer', async () => {
+    render(<Harness inlineFilters={inline} panel="drawer" />);
+    await userEvent.click(screen.getByRole('button', { name: /All filters/ }));
+    expect(await screen.findByRole('dialog')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Apply' })).toBeInTheDocument();
+  });
+
+  it('shows the result count on the drawer submit button and hides inline-only filters from it', async () => {
+    render(
+      <Harness
+        inlineFilters={inline}
+        panel="drawer"
+        resultCount={31}
+        filters={[
+          ...filters,
+          { key: 'branch', type: 'select', label: 'Branch', inlineOnly: true, options: [] },
+        ]}
+      />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: /All filters/ }));
+    const drawer = await screen.findByRole('dialog');
+    expect(within(drawer).getByRole('button', { name: 'Show 31 results' })).toBeInTheDocument();
+    expect(within(drawer).queryByText('Branch')).not.toBeInTheDocument();
+  });
+});
+
 describe('FilterBar search', () => {
   it('debounces typing into one onChange', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
@@ -278,7 +335,7 @@ describe('FilterBar locale and accessibility', () => {
     await userEvent.click(screen.getByRole('button', { name: /^التصفية/ }));
     const panel = await screen.findByRole('dialog', { name: 'التصفية' });
     expect(within(panel).getByRole('button', { name: 'تطبيق' })).toBeInTheDocument();
-    expect(within(panel).getByRole('button', { name: 'إعادة تعيين' })).toBeInTheDocument();
+    expect(within(panel).getByRole('button', { name: 'مسح الكل' })).toBeInTheDocument();
   });
 
   it('accepts label overrides', () => {

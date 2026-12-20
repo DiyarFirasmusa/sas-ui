@@ -50,6 +50,12 @@ export const neutral: Preset = {
     'danger-foreground': '#ffffff',
     info: '#1d4ed8',
     'info-foreground': '#ffffff',
+    'danger-solid': '#b91c1c',
+    'danger-hover': '#9d1818',
+    'success-container': 'rgb(21 116 56 / 0.09)',
+    'warning-container': 'rgb(133 77 14 / 0.09)',
+    'danger-container': 'rgb(185 28 28 / 0.09)',
+    'info-container': 'rgb(29 78 216 / 0.09)',
     // tags
     'tag-green': '#157438',
     'tag-green-container': 'rgb(21 116 56 / 0.09)',
@@ -78,6 +84,7 @@ export const neutral: Preset = {
     // sidebar
     sidebar: '#ffffff',
     'sidebar-foreground': '#18181b',
+    'sidebar-muted-foreground': '#69696b',
     'sidebar-accent': '#f4f4f5',
     'sidebar-accent-foreground': '#18181b',
     'sidebar-selected': '#18181b',
@@ -140,6 +147,12 @@ export const neutral: Preset = {
     'danger-foreground': '#09090b',
     info: '#60a5fa',
     'info-foreground': '#09090b',
+    'danger-solid': '#f87171',
+    'danger-hover': '#d36060',
+    'success-container': 'rgb(74 222 128 / 0.09)',
+    'warning-container': 'rgb(250 204 21 / 0.09)',
+    'danger-container': 'rgb(248 113 113 / 0.09)',
+    'info-container': 'rgb(96 165 250 / 0.09)',
     // tags
     'tag-green': '#4ade80',
     'tag-green-container': 'rgb(74 222 128 / 0.09)',
@@ -168,6 +181,7 @@ export const neutral: Preset = {
     // sidebar
     sidebar: '#111113',
     'sidebar-foreground': '#fafafa',
+    'sidebar-muted-foreground': '#a8a8a9',
     'sidebar-accent': '#27272a',
     'sidebar-accent-foreground': '#fafafa',
     'sidebar-selected': '#fafafa',

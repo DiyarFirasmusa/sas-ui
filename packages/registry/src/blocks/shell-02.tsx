@@ -160,7 +160,7 @@ function Shell02({
             </Button>
             <SheetContent
               side="start"
-              className="border-sidebar-border bg-sidebar text-sidebar-foreground w-61 max-w-[85vw] p-4 lg:hidden"
+              className="border-sidebar-border bg-sidebar text-sidebar-foreground p-row w-62 max-w-[85vw] lg:hidden"
             >
               <SheetTitle className="sr-only">{labels.brand}</SheetTitle>
               <div className="flex shrink-0 items-center gap-2 pe-10">

@@ -31,3 +31,33 @@ describe('icons', () => {
     expect(container.querySelector('svg')).not.toHaveClass('size-4');
   });
 });
+
+describe('icon set', () => {
+  it('draws 24px glyphs with a 1.8 stroke', async () => {
+    const { UsersIcon, LogoutIcon } = await import('@/components/ui/icons');
+    const { container } = render(
+      <>
+        <UsersIcon />
+        <LogoutIcon />
+      </>,
+    );
+    const [users, logout] = container.querySelectorAll('svg');
+    expect(users).toHaveAttribute('viewBox', '0 0 24 24');
+    expect(users).toHaveAttribute('stroke-width', '1.8');
+    expect(logout).toHaveClass('rtl:-scale-x-100');
+  });
+
+  it('has the bar chart and sliders glyphs in the same style', async () => {
+    const { BarChartIcon, SlidersIcon } = await import('@/components/ui/icons');
+    const { container } = render(
+      <>
+        <BarChartIcon />
+        <SlidersIcon />
+      </>,
+    );
+    for (const svg of container.querySelectorAll('svg')) {
+      expect(svg).toHaveAttribute('stroke-width', '1.8');
+      expect(svg).not.toHaveClass('rtl:-scale-x-100');
+    }
+  });
+});

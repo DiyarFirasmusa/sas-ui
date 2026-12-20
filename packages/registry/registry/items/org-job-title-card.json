@@ -1,0 +1,8 @@
+{
+  "name": "org-job-title-card",
+  "type": "ui",
+  "category": "data",
+  "title": "Org job title card",
+  "description": "Job title card with grade and code and an occupancy bar showing the occupied share of seats.",
+  "files": ["ui/org-job-title-card.tsx"]
+}

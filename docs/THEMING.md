@@ -2,7 +2,7 @@
 
 ## The token contract
 
-Every preset defines the same ~78 colour tokens for **light** and **dark**, in
+Every preset (neutral, inventory, hr, accounts, sso, wine-lapis) defines the same colour tokens for **light** and **dark**, in
 groups (`packages/tokens/src/token-names.ts`):
 
 | Group    | Tokens                                                                                                                                        |

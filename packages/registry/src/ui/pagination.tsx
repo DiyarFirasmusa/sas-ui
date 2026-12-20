@@ -64,6 +64,8 @@ interface PaginationProps {
   onPageSizeChange?: (pageSize: number) => void;
   /** Page numbers shown on each side of the current page. */
   siblings?: number;
+  /** Show the first-page and last-page buttons. */
+  showEdges?: boolean;
   /** Locks every control, for example while the next page loads. */
   disabled?: boolean;
   labels?: PaginationLabels;
@@ -72,14 +74,14 @@ interface PaginationProps {
 
 const DEFAULT_PAGE_SIZES = [10, 20, 50, 100] as const;
 
-// The dashboards' page box: 29px square, 7px radius, a faint fill and a stroke;
+// The dashboards' page box: 32px square, 8px radius, a faint fill and a stroke;
 // the current page takes the primary fill. Phones get a 44px target.
 const pageBoxClasses = [
-  'inline-flex h-[29px] min-w-[29px] shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-pagination,7px)] border border-stroke bg-text-primary/5 px-1.5 text-[13px]/none font-semibold text-text-primary tabular-nums',
+  'inline-flex size-8 min-w-8 shrink-0 cursor-pointer items-center justify-center rounded-item px-1.5 text-label text-text-secondary tabular-nums',
   'transition-colors outline-none hover:bg-hover-row motion-reduce:transition-none max-sm:size-11',
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-highlight',
-  'disabled:cursor-not-allowed disabled:bg-transparent disabled:text-text-inactive disabled:hover:bg-transparent',
-  'aria-[current=page]:border-primary aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground aria-[current=page]:hover:bg-primary-hover',
+  'disabled:cursor-not-allowed disabled:text-text-inactive disabled:hover:bg-transparent',
+  'aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground aria-[current=page]:hover:bg-primary-hover',
 ].join(' ');
 
 function PageBox({ className, ...props }: React.ComponentProps<'button'>) {
@@ -107,6 +109,7 @@ function Pagination({
   pageSizeOptions = DEFAULT_PAGE_SIZES,
   onPageSizeChange,
   siblings = 1,
+  showEdges = true,
   disabled = false,
   labels: labelOverrides,
   className,
@@ -141,7 +144,7 @@ function Pagination({
       aria-label={labels.navigation}
       data-slot="pagination"
       className={cn(
-        'flex flex-wrap items-center justify-between gap-row text-b2 text-text-secondary',
+        'flex flex-wrap items-center justify-between gap-row min-h-14 px-row py-3 text-body-sm text-text-secondary',
         className,
       )}
     >
@@ -179,10 +182,12 @@ function Pagination({
         ) : null}
       </div>
 
-      <div className="gap-field flex items-center">
-        <PageBox aria-label={labels.first} disabled={disabled || isFirst} onClick={() => go(1)}>
-          <ChevronsLeftIcon />
-        </PageBox>
+      <div className="gap-tight flex items-center">
+        {showEdges ? (
+          <PageBox aria-label={labels.first} disabled={disabled || isFirst} onClick={() => go(1)}>
+            <ChevronsLeftIcon />
+          </PageBox>
+        ) : null}
         <PageBox
           aria-label={labels.previous}
           disabled={disabled || isFirst}
@@ -191,7 +196,7 @@ function Pagination({
           <ChevronLeftIcon />
         </PageBox>
 
-        <ol className="gap-field hidden items-center sm:flex">
+        <ol className="gap-tight hidden items-center sm:flex">
           {getPageWindow(current, resolvedCount, siblings).map((item) =>
             typeof item === 'number' ? (
               <li key={item}>
@@ -224,13 +229,15 @@ function Pagination({
         >
           <ChevronRightIcon />
         </PageBox>
-        <PageBox
-          aria-label={labels.last}
-          disabled={disabled || isLast}
-          onClick={() => go(resolvedCount)}
-        >
-          <ChevronsRightIcon />
-        </PageBox>
+        {showEdges ? (
+          <PageBox
+            aria-label={labels.last}
+            disabled={disabled || isLast}
+            onClick={() => go(resolvedCount)}
+          >
+            <ChevronsRightIcon />
+          </PageBox>
+        ) : null}
       </div>
       <span role="status" className="sr-only">
         {pageStatus}

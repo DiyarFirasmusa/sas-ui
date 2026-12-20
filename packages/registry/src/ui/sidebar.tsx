@@ -114,11 +114,11 @@ function Sidebar({
       className={cn(
         'flex shrink-0 flex-col overflow-x-hidden bg-sidebar text-sidebar-foreground',
         layout === 'hr'
-          ? 'w-61 gap-row p-row'
+          ? 'w-62 gap-tight p-row'
           : [
               'gap-row border-e border-sidebar-border py-row',
               'transition-[width] duration-200 motion-reduce:transition-none',
-              rail ? 'w-16 px-2' : 'w-61 px-3',
+              rail ? 'w-16 px-2' : 'w-62 px-row',
             ],
         className,
       )}
@@ -245,7 +245,7 @@ interface SidebarFooterProps extends ComponentProps<'div'> {
 }
 
 /**
- * Pinned to the bottom under a divider. Pass `status` and `version` for the
+ * Pinned to the bottom of the sidebar. Pass `status` and `version` for the
  * dashboards' status row, and/or children (a user card, help links); children
  * render as given, so read `useSidebar().collapsed` to shorten them for the rail.
  */
@@ -255,7 +255,7 @@ function SidebarFooter({ status, version, className, children, ...props }: Sideb
     <div
       data-slot="sidebar-footer"
       className={cn(
-        'mt-auto flex shrink-0 flex-col gap-field border-t border-sidebar-border',
+        'mt-auto flex shrink-0 flex-col gap-field',
         layout === 'hr' ? 'pt-row' : 'pt-3',
         collapsed && 'items-center',
         className,

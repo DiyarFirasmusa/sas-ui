@@ -1,6 +1,6 @@
 import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
-import { createContext, useContext } from 'react';
+import { createContext, useContext, type ReactNode } from 'react';
 import { useLocale, type Direction } from '@/lib/locale';
 import { cn } from '@/lib/utils';
 import { variants, type VariantProps } from '@/lib/variants';
@@ -12,7 +12,7 @@ const tabsListVariants = variants(
     variants: {
       variant: {
         underline:
-          'gap-row border-b border-stroke data-[orientation=vertical]:gap-0 data-[orientation=vertical]:border-b-0 data-[orientation=vertical]:border-e',
+          'gap-1 border-b border-stroke data-[orientation=vertical]:gap-0 data-[orientation=vertical]:border-b-0 data-[orientation=vertical]:border-e',
         // The dashboards' track: a pill on the surface with a 1px stroke.
         pill: 'w-full gap-field rounded-pill border border-stroke bg-surface p-1 data-[orientation=vertical]:w-fit data-[orientation=vertical]:rounded-lg',
       },
@@ -23,10 +23,10 @@ const tabsListVariants = variants(
 
 const tabsTriggerVariants = variants(
   [
-    'relative inline-flex min-h-11 shrink-0 items-center justify-center gap-field whitespace-nowrap text-button-1 text-text-secondary select-none sm:min-h-9',
+    'relative inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap text-text-secondary select-none sm:min-h-9',
     'transition-colors motion-reduce:transition-none',
     'hover:text-text-primary data-[active]:text-text-primary',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-highlight',
+    'focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--surface),inset_0_0_0_4px_var(--primary-highlight)]',
     'data-[disabled]:pointer-events-none data-[disabled]:text-text-inactive',
     "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
   ],
@@ -36,8 +36,8 @@ const tabsTriggerVariants = variants(
         // The indicator is a bottom border on the active tab itself, so it
         // follows the tab in both directions and while the list scrolls.
         underline:
-          '-mb-px border-b-2 border-transparent px-1 data-[active]:border-primary data-[active]:text-primary-text data-[orientation=vertical]:mb-0 data-[orientation=vertical]:-me-px data-[orientation=vertical]:justify-start data-[orientation=vertical]:border-b-0 data-[orientation=vertical]:border-e-2 data-[orientation=vertical]:px-inline',
-        pill: 'h-11 flex-[1_0_auto] rounded-pill px-[18px] text-button-2 data-[active]:bg-primary-light data-[active]:text-primary-text sm:h-10',
+          'text-body min-h-11 rounded-t-item -mb-px border-b-2 border-transparent px-3 hover:bg-hover-row data-[active]:text-body-strong data-[active]:border-primary data-[active]:bg-transparent data-[active]:text-primary-text sm:min-h-11 data-[disabled]:hover:bg-transparent data-[orientation=vertical]:mb-0 data-[orientation=vertical]:-me-px data-[orientation=vertical]:justify-start data-[orientation=vertical]:border-b-0 data-[orientation=vertical]:border-e-2 data-[orientation=vertical]:px-inline',
+        pill: 'text-button-1 h-11 flex-[1_0_auto] rounded-pill px-[18px] text-button-2 data-[active]:bg-primary-light data-[active]:text-primary-text sm:h-10',
       },
     },
     defaultVariants: { variant: 'pill' },
@@ -88,14 +88,29 @@ function TabsList({ className, ...props }: TabsPrimitive.List.Props) {
   );
 }
 
-function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
+type TabsTriggerProps = TabsPrimitive.Tab.Props & {
+  /** Optional count pill after the label. */
+  count?: ReactNode;
+};
+
+function TabsTrigger({ className, children, count, ...props }: TabsTriggerProps) {
   const variant = useContext(TabsVariantContext);
   return (
     <TabsPrimitive.Tab
       data-slot="tabs-trigger"
-      className={cn(tabsTriggerVariants({ variant }), className)}
+      className={cn('group/tab', tabsTriggerVariants({ variant }), className)}
       {...props}
-    />
+    >
+      {children}
+      {count === undefined || count === null ? null : (
+        <span
+          data-slot="tabs-count"
+          className="rounded-pill bg-primary-light text-caption-strong text-primary-text group-data-[active]/tab:bg-surface inline-flex h-[18px] min-w-[18px] items-center justify-center px-1.5 tabular-nums"
+        >
+          {count}
+        </span>
+      )}
+    </TabsPrimitive.Tab>
   );
 }
 
@@ -114,4 +129,4 @@ function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
 }
 
 export { Tabs, TabsContent, TabsList, TabsTrigger, tabsListVariants, tabsTriggerVariants };
-export type { TabsProps, TabsVariant };
+export type { TabsProps, TabsTriggerProps, TabsVariant };

@@ -140,7 +140,7 @@ describe('Sheet', () => {
 });
 
 describe('Sheet look', () => {
-  it('uses the elevated dialog surface with a strong stroke and a blurred scrim', async () => {
+  it('uses the elevated dialog surface with a strong stroke and a flat scrim', async () => {
     render(
       <Sheet>
         <SheetTrigger>Open</SheetTrigger>
@@ -155,9 +155,9 @@ describe('Sheet look', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Open' }));
     const sheet = await screen.findByRole('dialog');
     expect(sheet).toHaveClass('bg-surface-elevated', 'border-stroke-strong');
-    expect(document.querySelector('[data-slot="sheet-backdrop"]')).toHaveClass(
-      'backdrop-blur-[12px]',
-    );
+    const backdrop = document.querySelector('[data-slot="sheet-backdrop"]');
+    expect(backdrop).toHaveClass('bg-scrim');
+    expect(backdrop).not.toHaveClass('backdrop-blur-[12px]');
     // The primary action sits first, at the start edge.
     expect(document.querySelector('[data-slot="sheet-footer"]')).toHaveClass('sm:justify-start');
   });

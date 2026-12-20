@@ -7,7 +7,7 @@ import { variants, type VariantProps } from '@/lib/variants';
 /*
  * The owner's button (compact system of the inventory/tourism dashboards; the
  * `hr` preset makes the same component comfortable through the geometry
- * tokens): height `h-control` (38px · lg 44 · sm 32 · xs 28), `px-control-x`
+ * tokens): height from the preset (40px compact; lg 44 · sm 32 · xs 28), `px-control-x`
  * (16px), `rounded-control` (10px), `text-control` (600 13/19.5), a 1px
  * transparent border so outlined variants do not shift the layout, a 150ms
  * colour/shadow transition, a 2px primary-highlight focus outline and the
@@ -17,9 +17,9 @@ import { variants, type VariantProps } from '@/lib/variants';
 const buttonVariants = variants(
   [
     'group/button inline-flex shrink-0 cursor-pointer items-center justify-center gap-field',
-    'rounded-control border border-transparent text-control whitespace-nowrap select-none',
+    'rounded-control border border-transparent text-body-strong whitespace-nowrap select-none',
     'transition-[background-color,border-color,color,box-shadow] duration-150 ease-[ease] motion-reduce:transition-none',
-    'outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-highlight',
+    'outline-none focus-visible:shadow-[0_0_0_2px_var(--surface),0_0_0_4px_var(--primary-highlight)]',
     'disabled:pointer-events-none disabled:cursor-not-allowed disabled:border-transparent disabled:bg-disabled-container disabled:text-text-inactive disabled:shadow-none',
     'aria-disabled:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:border-transparent aria-disabled:bg-disabled-container aria-disabled:text-text-inactive aria-disabled:shadow-none',
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4.5",
@@ -27,26 +27,27 @@ const buttonVariants = variants(
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover',
+        default: 'bg-primary text-primary-foreground hover:bg-primary-hover',
         // Dark brand-secondary solid (the sidebar/auth-panel tone); hover blends toward the foreground.
         navy: 'bg-primary-container text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary-container)_88%,var(--primary-foreground))]',
         // A 6% ink wash with the 1px stroke, the app's "secondary" button.
-        outline: 'border-stroke bg-text-primary/6 text-text-primary hover:bg-hover-row',
+        outline:
+          'border-stroke-strong bg-surface text-text-primary hover:bg-hover-row focus-visible:border-primary-highlight disabled:border-stroke aria-disabled:border-stroke',
         'outline-primary':
           'border-primary-highlight bg-transparent text-primary-text hover:bg-primary-light',
         secondary:
           'bg-primary-light text-primary-text hover:bg-[color-mix(in_oklab,var(--primary-light)_85%,var(--primary-highlight))]',
-        ghost: 'bg-transparent text-text-primary hover:bg-hover-row',
+        ghost:
+          'bg-transparent text-primary-text hover:bg-primary-light disabled:bg-transparent aria-disabled:bg-transparent',
         // Solid red for confirm actions (the app's `destructiveSolid`).
-        destructive:
-          'bg-danger text-danger-foreground hover:bg-[color-mix(in_oklab,var(--danger)_88%,var(--text-primary))]',
+        destructive: 'bg-danger-solid text-danger-foreground hover:bg-danger-hover',
         // The 8-9% red tint with red text (the app's `destructive`); the hover keeps the hue so --tag-red text stays at 4.5:1.
         'destructive-soft': 'bg-tag-red-container text-tag-red hover:bg-tag-red/12',
         link: 'bg-transparent text-primary-text underline-offset-4 hover:underline',
       },
       size: {
         xs: "h-control-xs px-inline text-label [&_svg:not([class*='size-'])]:size-3.5",
-        sm: "h-control-sm px-row text-button-2 [&_svg:not([class*='size-'])]:size-4",
+        sm: "h-control-sm gap-tight px-inline text-label [&_svg:not([class*='size-'])]:size-4",
         default: 'h-control px-control-x',
         // 20px wide in the compact system, 24px in the comfortable one.
         lg: 'h-control-lg px-[calc(var(--control-px,16px)+4px)]',
@@ -56,7 +57,7 @@ const buttonVariants = variants(
         // `min` picks control+2px against the input height. The preset's own
         // `--control-*` variables are read (not the `--spacing-control*` theme
         // ones, which resolve once at :root and so ignore a scoped preset).
-        icon: 'size-[min(calc(var(--control-h,38px)+2px),var(--control-h-input,42px))] px-0',
+        icon: 'size-[min(calc(var(--control-h,40px)+2px),var(--control-h-input,40px))] px-0',
         'icon-xs': "size-control-xs px-0 text-label [&_svg:not([class*='size-'])]:size-3.5",
         'icon-sm': "size-control-sm px-0 [&_svg:not([class*='size-'])]:size-4",
         'icon-lg': 'size-control-lg px-0',

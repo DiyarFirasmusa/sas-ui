@@ -61,7 +61,7 @@ describe('DialogHeading', () => {
   it('renders the icon tile with the tag container for its tone', () => {
     render(<DialogIconTile icon={<svg />} tone="warning" />);
     expect(document.querySelector('[data-slot="dialog-icon-tile"]')).toHaveClass(
-      'bg-tag-orange-container',
+      'bg-warning-container',
     );
   });
 

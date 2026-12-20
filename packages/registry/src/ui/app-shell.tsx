@@ -164,7 +164,7 @@ function AppShell({
             side="start"
             className={cn(
               'border-sidebar-border bg-sidebar text-sidebar-foreground max-w-[85vw] md:hidden',
-              hr ? 'w-72 p-row' : 'w-61 p-4',
+              hr ? 'w-72 p-row' : 'w-62 p-row',
             )}
           >
             <SheetTitle className="sr-only">{labels.navigation}</SheetTitle>

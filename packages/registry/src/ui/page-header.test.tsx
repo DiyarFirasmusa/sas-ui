@@ -83,7 +83,7 @@ describe('PageHeader look', () => {
     const { container } = render(
       <PageHeader title="Invoices" actions={<button type="button">New</button>} />,
     );
-    expect(screen.getByRole('heading', { level: 1 })).toHaveClass('text-h1');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveClass('text-heading-lg');
     expect(container.querySelector('[data-slot="page-header"]')).toHaveClass(
       'items-center',
       'gap-card',

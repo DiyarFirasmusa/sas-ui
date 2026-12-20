@@ -53,7 +53,7 @@ describe('SidebarNavRailItem', () => {
     const ctx = context();
     rail({ id: 'home', label: 'Home', href: '/', icon }, ctx);
     const link = screen.getByRole('link', { name: 'Home' });
-    expect(link).toHaveClass('size-11', 'rounded-xl', 'text-sidebar-foreground');
+    expect(link).toHaveClass('size-10', 'rounded-md', 'text-sidebar-foreground');
     await userEvent.hover(link);
     expect(
       await screen.findByText('Home', { selector: '[data-slot="tooltip-content"]' }),

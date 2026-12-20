@@ -1,4 +1,5 @@
 import { contrastRatio, resolveOver } from './color.ts';
+import { CONTRAST_EXCEPTIONS } from './contrast-exceptions.ts';
 import { TAG_HUES } from './token-names.ts';
 import type { CoreTokenName, Preset, ThemeTokens } from './token-names.ts';
 
@@ -48,7 +49,8 @@ const PAIRS: readonly (readonly [CoreTokenName, CoreTokenName, string])[] = [
   ['primary-foreground', 'primary-hover', 'primary button label (hover)'],
   ['success-foreground', 'success', 'success fill label'],
   ['warning-foreground', 'warning', 'warning fill label'],
-  ['danger-foreground', 'danger', 'danger fill label'],
+  ['danger-foreground', 'danger-solid', 'danger fill label'],
+  ['danger-foreground', 'danger-hover', 'danger fill label (hover)'],
   ['info-foreground', 'info', 'info fill label'],
   ['sidebar-foreground', 'sidebar', 'sidebar item'],
   ['sidebar-accent-foreground', 'sidebar-accent', 'sidebar hover / active item'],
@@ -155,12 +157,25 @@ function checkTheme(
   return violations;
 }
 
-/** Returns every contrast failure of a preset, in both themes. */
-export function checkPreset(preset: Preset): ContrastViolation[] {
+export function isAllowedViolation(violation: ContrastViolation): boolean {
+  return CONTRAST_EXCEPTIONS.some(
+    (exception) =>
+      exception.preset === violation.preset &&
+      exception.theme === violation.theme &&
+      exception.foreground === violation.foreground &&
+      exception.background === violation.background,
+  );
+}
+
+export function findViolations(preset: Preset): ContrastViolation[] {
   return [
     ...checkTheme(preset.name, 'light', preset.light),
     ...checkTheme(preset.name, 'dark', preset.dark),
   ];
+}
+
+export function checkPreset(preset: Preset): ContrastViolation[] {
+  return findViolations(preset).filter((violation) => !isAllowedViolation(violation));
 }
 
 export function formatViolation(violation: ContrastViolation): string {

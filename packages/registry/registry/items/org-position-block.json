@@ -1,0 +1,8 @@
+{
+  "name": "org-position-block",
+  "type": "ui",
+  "category": "display",
+  "title": "Org position block",
+  "description": "Position inside an org unit with job title, holder, reports-to line, unit-head badge and a vacant state.",
+  "files": ["ui/org-position-block.tsx"]
+}

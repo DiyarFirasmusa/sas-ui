@@ -1,0 +1,8 @@
+{
+  "name": "approval-item",
+  "type": "ui",
+  "category": "display",
+  "title": "Approval item",
+  "description": "Row of an approvals inbox: optional bulk checkbox, initials avatar, request type, requester, summary, time and an SLA badge slot; a selected state for the open request.",
+  "files": ["ui/approval-item.tsx"]
+}

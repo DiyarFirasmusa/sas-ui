@@ -27,6 +27,13 @@ const FALLBACKS: Partial<Record<CoreTokenName, readonly string[]>> = {
   'sidebar-selected-foreground': ['sidebar-accent-foreground'],
   'sidebar-ring': ['primary-highlight'],
   'sidebar-border': ['stroke'],
+  'sidebar-muted-foreground': ['sidebar-foreground'],
+  'danger-solid': ['danger'],
+  'danger-hover': ['danger-solid'],
+  'success-container': ['tag-green-container'],
+  'warning-container': ['tag-yellow-container'],
+  'danger-container': ['tag-red-container'],
+  'info-container': ['tag-blue-container'],
 };
 
 export interface ImportOptions {

@@ -4,7 +4,7 @@ import { variants, type VariantProps } from '@/lib/variants';
 /**
  * `tone` picks one of the preset's tag hues: text and container come from the
  * same pair, which the contrast tests keep at WCAG AA in every preset. The
- * shape is the dashboards' badge: a 26px pill (22px for `size="sm"`), 12px
+ * shape is the dashboards' badge: a 24px pill (22px for `size="sm"`), 12px
  * semibold text, a tinted container.
  */
 const badgeVariants = variants(
@@ -13,6 +13,11 @@ const badgeVariants = variants(
     variants: {
       tone: {
         neutral: 'bg-tag-neutral-container text-text-secondary',
+        info: 'bg-info-container text-info',
+        success: 'bg-success-container text-success',
+        warning: 'bg-warning-container text-warning',
+        danger: 'bg-danger-container text-danger',
+        brand: 'bg-primary-light text-primary-text',
         green: 'bg-tag-green-container text-tag-green',
         red: 'bg-tag-red-container text-tag-red',
         yellow: 'bg-tag-yellow-container text-tag-yellow',
@@ -24,7 +29,7 @@ const badgeVariants = variants(
         solid: 'bg-primary text-primary-foreground',
       },
       size: {
-        default: 'h-[26px] gap-field px-inline text-[12px]/none font-semibold [&>svg]:size-3.5',
+        default: 'h-6 gap-1.5 px-2 text-caption-strong [&>svg]:size-3.5',
         sm: 'h-[22px] gap-1 px-field text-[11px]/none font-semibold [&>svg]:size-3',
       },
       outline: {
@@ -38,8 +43,8 @@ const badgeVariants = variants(
 
 interface BadgeOwnProps {
   /**
-   * Status style: a 5px dot and the tone's text with no container, as table
-   * status cells draw it. Without it the badge is a tinted chip.
+   * Status style: a 6px dot in the tone colour before the label, inside the tinted
+   * container.
    */
   dot?: boolean;
 }
@@ -51,18 +56,14 @@ function Badge({ className, tone, size, outline, dot = false, children, ...props
     <span
       data-slot="badge"
       data-dot={dot ? '' : undefined}
-      className={cn(
-        badgeVariants({ tone, size, outline }),
-        dot && 'bg-transparent px-0',
-        className,
-      )}
+      className={cn(badgeVariants({ tone, size, outline }), className)}
       {...props}
     >
       {dot ? (
         <span
           aria-hidden="true"
           data-slot="badge-dot"
-          className="rounded-pill size-[5px] shrink-0 bg-current"
+          className="rounded-pill size-1.5 shrink-0 bg-current"
         />
       ) : null}
       {children}

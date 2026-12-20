@@ -45,9 +45,9 @@ describe('geometry', () => {
     const css = presetsToSwitchableCss(PRESETS);
     const compact = PRESETS.find((entry) => entry.name === 'inventory');
     const comfortable = PRESETS.find((entry) => entry.name === 'hr');
-    expect(compact && presetToCss(compact, 'root')).toContain('--control-h: 38px;');
+    expect(compact && presetToCss(compact, 'root')).toContain('--control-h: 40px;');
     expect(comfortable && presetToCss(comfortable, 'root')).toContain('--control-h: 44px;');
     expect(css).toContain('--control-h-input: 44px;');
-    expect(css).toContain('--control-radius: 12px;');
+    expect(css).toContain('--control-radius: 10px;');
   });
 });

@@ -182,10 +182,10 @@ describe('Table look', () => {
       </Table>,
     );
     const head = screen.getByRole('columnheader', { name: 'Name' });
-    expect(head).toHaveClass('h-9', 'px-row', 'text-table-header', 'text-text-muted');
-    expect(head.className).toContain('color-mix');
+    expect(head).toHaveClass('h-11', 'px-row', 'text-caption-strong', 'text-text-secondary');
+    expect(head).toHaveClass('bg-surface-dim');
     expect(screen.getByRole('cell', { name: 'Hotel' })).toHaveClass('px-row');
-    expect(screen.getAllByRole('row')[1]).toHaveClass('border-stroke-subtle');
-    expect(screen.getByRole('table')).toHaveClass('text-b2');
+    expect(screen.getAllByRole('row')[1]).toHaveClass('border-stroke');
+    expect(screen.getByRole('table')).toHaveClass('text-body');
   });
 });

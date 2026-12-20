@@ -58,18 +58,18 @@ describe('Dialog', () => {
     expect(await screen.findByRole('button', { name: 'إغلاق' })).toBeInTheDocument();
   });
 
-  it('defaults to the 640px dialog and offers a size scale', async () => {
+  it('defaults to the 560px dialog and offers a size scale', async () => {
     const { unmount } = render(<Example />);
     await userEvent.click(screen.getByRole('button', { name: 'Open' }));
     const plain = await screen.findByRole('dialog');
-    expect(plain).toHaveClass('max-w-[40rem]');
+    expect(plain).toHaveClass('max-w-[35rem]');
     expect(plain).toHaveAttribute('data-size', 'md');
     unmount();
 
     const widths = {
-      sm: 'max-w-[26.25rem]',
-      md: 'max-w-[40rem]',
-      lg: 'max-w-[56.25rem]',
+      sm: 'max-w-[27.5rem]',
+      md: 'max-w-[35rem]',
+      lg: 'max-w-[45rem]',
       xl: 'max-w-[68.75rem]',
     };
     for (const size of ['sm', 'md', 'lg', 'xl'] as const) {
@@ -114,10 +114,10 @@ describe('Dialog', () => {
         </DialogHeader>
       </>,
     );
-    expect(screen.getByTestId('reserved')).toHaveClass('pe-14', 'p-card');
+    expect(screen.getByTestId('reserved')).toHaveClass('pe-17', 'p-card');
     expect(screen.getByTestId('free')).toHaveClass('pe-card');
-    expect(screen.getByTestId('free')).not.toHaveClass('pe-14');
-    expect(screen.getByTestId('bare')).toHaveClass('pe-14');
+    expect(screen.getByTestId('free')).not.toHaveClass('pe-17');
+    expect(screen.getByTestId('bare')).toHaveClass('pe-17');
     expect(screen.getByTestId('bare')).not.toHaveClass('p-card');
   });
 
@@ -153,7 +153,7 @@ describe('Dialog', () => {
     );
     await userEvent.click(screen.getByRole('button', { name: 'فتح' }));
     const dialog = await screen.findByRole('dialog', { name: 'دعوة' });
-    expect(dialog).toHaveClass('rtl:translate-x-1/2', 'max-w-[26.25rem]');
+    expect(dialog).toHaveClass('rtl:translate-x-1/2', 'max-w-[27.5rem]');
     await expectNoA11yViolations();
   });
 

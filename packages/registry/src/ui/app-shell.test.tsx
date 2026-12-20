@@ -88,21 +88,21 @@ describe('AppShell', () => {
     const onCollapsedChange = vi.fn();
     render(<Shell onCollapsedChange={onCollapsedChange} />);
     const aside = screen.getByRole('complementary', { name: 'Navigation' });
-    expect(aside).toHaveClass('w-61');
+    expect(aside).toHaveClass('w-62');
     await userEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }));
     expect(aside).toHaveClass('w-16');
     expect(onCollapsedChange).toHaveBeenLastCalledWith(true);
     expect(within(aside).queryByText('SAS Suite')).not.toBeInTheDocument();
     expect(within(aside).getByRole('link', { name: 'Home' })).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Expand sidebar' }));
-    expect(aside).toHaveClass('w-61');
+    expect(aside).toHaveClass('w-62');
   });
 
   it('can start collapsed and be controlled', () => {
     const { rerender } = render(<Shell defaultCollapsed />);
     expect(screen.getByRole('complementary')).toHaveClass('w-16');
     rerender(<Shell collapsed={false} />);
-    expect(screen.getByRole('complementary')).toHaveClass('w-61');
+    expect(screen.getByRole('complementary')).toHaveClass('w-62');
   });
 
   it('can omit the rail toggle of the brand row', () => {
@@ -146,7 +146,7 @@ describe('AppShell', () => {
       render(<Shell variant="hr" />);
       const aside = screen.getByRole('complementary', { name: 'Navigation' });
       expect(aside).toHaveAttribute('data-layout', 'hr');
-      expect(aside).toHaveClass('w-61');
+      expect(aside).toHaveClass('w-62');
       expect(screen.queryByRole('button', { name: 'Collapse sidebar' })).not.toBeInTheDocument();
       expect(screen.getByRole('main')).toHaveClass('md:px-7.5', 'md:py-6.5');
       expect(screen.getByRole('banner')).toHaveAttribute('data-variant', 'hr');

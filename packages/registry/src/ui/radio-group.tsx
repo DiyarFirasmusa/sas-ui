@@ -49,13 +49,12 @@ function RadioGroupItem({ className, label, description, ...props }: RadioGroupI
       // Inside a Field every radio would otherwise be named by the field label.
       {...(label === undefined ? {} : { 'aria-labelledby': labelId })}
       className={cn(
-        // The checkbox's 16px box and 50% ink border, drawn round.
-        'peer relative inline-flex size-4 shrink-0 items-center justify-center rounded-full border border-[color-mix(in_oklab,var(--text-primary)_50%,transparent)] bg-surface shadow-small outline-none',
+        'peer relative inline-flex size-4.5 shrink-0 items-center justify-center rounded-full border-[1.5px] border-stroke-strong bg-surface outline-none',
         'transition-[border-color,box-shadow,background-color] duration-150 motion-reduce:transition-none',
         'after:absolute after:-inset-x-3 after:-inset-y-2',
-        'focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50',
-        'data-[checked]:border-primary data-[checked]:bg-primary',
-        'data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
+        'focus-visible:border-primary-highlight focus-visible:shadow-[0_0_0_2px_var(--surface),0_0_0_4px_var(--primary-highlight)]',
+        'data-[checked]:border-primary',
+        'data-[disabled]:cursor-not-allowed data-[disabled]:border-stroke data-[disabled]:bg-disabled-container data-[disabled]:data-[checked]:border-stroke-strong',
         'data-[invalid]:border-danger data-[invalid]:ring-3 data-[invalid]:ring-danger/20 group-aria-invalid/radio-group:border-danger data-[invalid]:data-[checked]:border-primary',
         className,
       )}
@@ -63,7 +62,7 @@ function RadioGroupItem({ className, label, description, ...props }: RadioGroupI
     >
       <RadioPrimitive.Indicator
         data-slot="radio-group-indicator"
-        className="bg-primary-foreground size-1.5 rounded-full"
+        className="bg-primary data-[disabled]:bg-stroke-strong size-2 rounded-full"
       />
     </RadioPrimitive.Root>
   );
@@ -76,16 +75,14 @@ function RadioGroupItem({ className, label, description, ...props }: RadioGroupI
     <label
       data-slot="radio-group-label"
       className={cn(
-        // The dashboards' `.choice`: field text, turning primary once picked.
-        'flex min-h-11 cursor-pointer items-start gap-field text-control-input text-text-primary select-none sm:min-h-0',
-        'has-[[data-checked]]:text-primary-text',
-        props.disabled && 'cursor-not-allowed opacity-70',
+        'flex min-h-11 cursor-pointer items-start gap-field text-body text-text-primary select-none sm:min-h-0',
+        props.disabled && 'cursor-not-allowed text-text-inactive',
       )}
     >
       <span className="flex h-lh items-center">{radio}</span>
       <span className="flex flex-col">
         <span id={labelId}>{label}</span>
-        {description ? <span className="text-b3 text-text-muted">{description}</span> : null}
+        {description ? <span className="text-caption text-text-muted">{description}</span> : null}
       </span>
     </label>
   );
