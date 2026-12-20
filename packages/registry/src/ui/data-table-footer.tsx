@@ -10,6 +10,7 @@ interface DataTablePagination {
   onPageChange: (page: number) => void;
   onPageSizeChange?: (pageSize: number) => void;
   pageSizeOptions?: readonly number[];
+  showEdges?: boolean;
 }
 
 interface DataTableFooterProps {
@@ -35,6 +36,7 @@ function DataTableFooter({
       total={pagination.total}
       pageCount={pagination.pageCount}
       disabled={disabled}
+      showEdges={pagination.showEdges}
       pageSizeOptions={pagination.pageSizeOptions}
       onPageSizeChange={
         onPageSizeChange

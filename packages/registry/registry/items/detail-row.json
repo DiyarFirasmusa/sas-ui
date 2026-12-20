@@ -1,0 +1,8 @@
+{
+  "name": "detail-row",
+  "type": "ui",
+  "category": "display",
+  "title": "Detail row",
+  "description": "Label and value line for a request details panel: label at the start, value at the end, a hairline below.",
+  "files": ["ui/detail-row.tsx"]
+}

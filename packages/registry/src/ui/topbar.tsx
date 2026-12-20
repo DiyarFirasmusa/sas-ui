@@ -30,15 +30,15 @@ type TopbarChipKind = 'icon' | 'text' | 'account';
 const CHIP_BASE =
   'relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-field whitespace-nowrap text-button-2 transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-default';
 
-const SOLID = 'min-h-11 rounded-lg px-3';
+const SOLID = 'min-h-10 rounded-md px-3';
 const CHIP_TONE: Record<TopbarVariant, Record<TopbarChipKind, string>> = {
   sidebar: {
-    icon: `${SOLID} min-w-11 bg-sidebar-foreground/8 text-sidebar-foreground hover:bg-sidebar-foreground/16 focus-visible:outline-sidebar-ring`,
+    icon: `${SOLID} min-w-10 bg-sidebar-foreground/8 text-sidebar-foreground hover:bg-sidebar-foreground/16 focus-visible:outline-sidebar-ring`,
     text: `${SOLID} bg-sidebar-foreground/8 text-sidebar-foreground hover:bg-sidebar-foreground/16 focus-visible:outline-sidebar-ring`,
     account: `${SOLID} bg-sidebar-accent py-1 text-sidebar-foreground focus-visible:outline-sidebar-ring`,
   },
   surface: {
-    icon: `${SOLID} min-w-11 bg-surface text-text-primary hover:bg-hover-row hover:text-primary-text focus-visible:outline-primary-highlight`,
+    icon: `${SOLID} min-w-10 bg-surface text-text-primary hover:bg-hover-row hover:text-primary-text focus-visible:outline-primary-highlight`,
     text: `${SOLID} bg-surface text-text-primary hover:bg-hover-row hover:text-primary-text focus-visible:outline-primary-highlight`,
     account: `${SOLID} bg-primary-light py-1 text-text-primary focus-visible:outline-primary-highlight`,
   },
@@ -56,9 +56,9 @@ function topbarChip(variant: TopbarVariant, kind: TopbarChipKind = 'icon'): stri
 }
 
 const BAR: Record<TopbarVariant, string> = {
-  sidebar: 'h-18 border-sidebar-border bg-sidebar text-sidebar-foreground',
-  surface: 'h-18 border-sidebar-border bg-surface text-text-primary',
-  hr: 'h-15.5 border-primary/5 bg-surface/92 text-text-primary backdrop-blur-sm max-md:hidden md:px-7',
+  sidebar: 'h-16 border-sidebar-border bg-sidebar text-sidebar-foreground',
+  surface: 'h-16 border-stroke bg-surface text-text-primary',
+  hr: 'h-16 border-primary/5 bg-surface/92 text-text-primary backdrop-blur-sm max-md:hidden md:px-7',
 };
 
 interface TopbarProps extends Omit<ComponentProps<'header'>, 'title'> {
@@ -99,7 +99,7 @@ function Topbar({
         data-slot="topbar"
         data-variant={look}
         className={cn(
-          'sticky top-0 z-30 flex w-full shrink-0 items-center justify-between gap-6 border-b px-4 md:px-6',
+          'sticky top-0 z-30 flex w-full shrink-0 items-center justify-between gap-field border-b px-4 md:px-6',
           mobileHeader && 'max-md:top-18',
           BAR[look],
           className,
@@ -141,7 +141,7 @@ function Topbar({
           <div className="flex-1" />
         )}
         {children}
-        {actions ? <div className="gap-inline flex shrink-0 items-center">{actions}</div> : null}
+        {actions ? <div className="gap-field flex shrink-0 items-center">{actions}</div> : null}
       </header>
     </TopbarContext>
   );

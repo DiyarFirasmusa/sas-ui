@@ -71,7 +71,7 @@ describe('ConfirmDialog', () => {
         onConfirm={() => {}}
       />,
     );
-    expect(await screen.findByRole('button', { name: 'Delete' })).toHaveClass('bg-danger');
+    expect(await screen.findByRole('button', { name: 'Delete' })).toHaveClass('bg-danger-solid');
     expect(screen.getByRole('button', { name: 'Keep' })).toBeInTheDocument();
   });
 
@@ -195,12 +195,12 @@ describe('ConfirmDialog', () => {
 });
 
 describe('ConfirmDialog look', () => {
-  it('puts the confirm action first and uses the 420px dialog', async () => {
+  it('puts the confirm action first and uses the 440px dialog', async () => {
     renderWithLocale(<ConfirmDialog open title="Delete trip" onConfirm={() => {}} />);
     const dialog = await screen.findByRole('dialog', { name: 'Delete trip' });
-    expect(dialog).toHaveClass('max-w-[26.25rem]');
+    expect(dialog).toHaveClass('max-w-[27.5rem]');
     const buttons = screen.getAllByRole('button').map((button) => button.textContent);
-    expect(buttons).toEqual(['Confirm', 'Cancel']);
+    expect(buttons).toEqual(['Confirm', 'Cancel', '']);
   });
 
   it('draws an optional glyph in the danger tone for destructive confirmations', async () => {
@@ -208,15 +208,15 @@ describe('ConfirmDialog look', () => {
       <ConfirmDialog open destructive icon={<svg />} title="Delete trip" onConfirm={() => {}} />,
     );
     await screen.findByRole('dialog');
-    expect(document.querySelector('[data-slot="dialog-icon"]')).toHaveAttribute(
-      'data-tone',
-      'danger',
+    expect(document.querySelector('[data-slot="dialog-icon-tile"]')).toHaveClass(
+      'bg-danger-container',
+      'text-danger',
     );
   });
 
-  it('has no corner close button, as the footer already cancels', async () => {
+  it('has a corner close button as in the design file', async () => {
     renderWithLocale(<ConfirmDialog open title="Delete trip" onConfirm={() => {}} />);
     await screen.findByRole('dialog');
-    expect(screen.queryByRole('button', { name: 'Close' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument();
   });
 });

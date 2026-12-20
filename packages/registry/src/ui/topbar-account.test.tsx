@@ -31,7 +31,7 @@ describe('TopbarAccount', () => {
   it('is a soft chip with the avatar, name and role; the name hides on phones', () => {
     account('sidebar');
     const trigger = screen.getByRole('button', { name: 'Account menu for Layla Hassan' });
-    expect(trigger).toHaveClass('bg-sidebar-accent', 'min-h-11', 'rounded-lg');
+    expect(trigger).toHaveClass('bg-sidebar-accent', 'min-h-10', 'rounded-md');
     expect(screen.getByText('Layla Hassan').parentElement).toHaveClass('max-md:sr-only');
     expect(screen.getByText('Operations manager')).toBeInTheDocument();
   });

@@ -177,4 +177,45 @@ describe('FilterField', () => {
     );
     await expectNoA11yViolations(container);
   });
+
+  it('boolean with display checkbox: a labelled checkbox that sets true or clears', async () => {
+    const onChange = setup({ key: 'mine', type: 'boolean', label: 'Mine', display: 'checkbox' });
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Mine' }));
+    expect(onChange).toHaveBeenCalledWith(true);
+  });
+
+  it('multi-select with display dropdown: shows the picks in a trigger and toggles options', async () => {
+    const onChange = setup(
+      {
+        key: 'tags',
+        type: 'multi-select',
+        label: 'Tags',
+        display: 'dropdown',
+        options: [
+          { value: 'a', label: 'Alpha' },
+          { value: 'b', label: 'Beta' },
+        ],
+      },
+      ['b'],
+    );
+    const trigger = screen.getByRole('button', { name: 'Tags' });
+    expect(trigger).toHaveTextContent('Beta');
+    await userEvent.click(trigger);
+    await userEvent.click(await screen.findByRole('checkbox', { name: 'Alpha' }));
+    expect(onChange).toHaveBeenCalledWith(['b', 'a']);
+  });
+
+  it('date-range with picker: two date pickers under the custom labels', () => {
+    setup({
+      key: 'created',
+      type: 'date-range',
+      label: 'Created',
+      picker: true,
+      startLabel: 'From date',
+      endLabel: 'To date',
+    });
+    expect(screen.getByText('From date')).toBeInTheDocument();
+    expect(screen.getByText('To date')).toBeInTheDocument();
+    expect(document.querySelector('input[type="date"]')).toBeNull();
+  });
 });

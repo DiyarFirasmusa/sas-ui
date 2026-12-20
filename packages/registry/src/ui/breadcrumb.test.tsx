@@ -43,6 +43,21 @@ describe('Breadcrumb', () => {
     expect(screen.getByText('Settings')).toHaveAttribute('aria-current', 'page');
   });
 
+  it('uses the 12px secondary text colour, not the warning colour', () => {
+    render(
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbPage>Settings</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>,
+    );
+    const list = screen.getByRole('list');
+    expect(list).toHaveClass('text-caption', 'text-text-secondary');
+    expect(list).not.toHaveClass('text-warning');
+  });
+
   it('hides separators from assistive tech', () => {
     const { container } = render(
       <BreadcrumbTrail items={[{ label: 'A', href: '/a' }, { label: 'B' }]} />,

@@ -1,0 +1,8 @@
+{
+  "name": "approval-step",
+  "type": "ui",
+  "category": "display",
+  "title": "Approval step",
+  "description": "One step in an approval chain with a status marker (done, current, pending, rejected), title, detail and a connector line.",
+  "files": ["ui/approval-step.tsx"]
+}

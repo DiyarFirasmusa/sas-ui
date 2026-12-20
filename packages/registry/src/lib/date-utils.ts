@@ -10,7 +10,7 @@
 /** `latn` = Latin digits (default); `locale` = the locale's own (Arabic-Indic for ar). */
 export type DateNumerals = 'latn' | 'locale';
 export type WeekStart = 0 | 1 | 2 | 3 | 4 | 5 | 6;
-export type DateStyle = 'full' | 'long' | 'medium' | 'short';
+export type DateStyle = 'full' | 'long' | 'medium' | 'short' | 'numeric';
 
 export interface DateFormatOptions {
   /** `ar`, `en` or a full tag such as `ar-IQ`. Bare `ar`/`en` become `ar-IQ`/`en-US`. */
@@ -246,12 +246,19 @@ function dateFormatter(
   return formatter;
 }
 
+/** `numeric` is the two-digit `01/12/2026` form; the rest map to Intl's `dateStyle`. */
+export function dateStyleFormat(dateStyle: DateStyle): Intl.DateTimeFormatOptions {
+  return dateStyle === 'numeric'
+    ? { day: '2-digit', month: '2-digit', year: 'numeric' }
+    : { dateStyle };
+}
+
 /** `November 16, 2026` / `16 تشرين الثاني 2026` by default (`dateStyle: 'long'`). */
 export function formatDate(
   date: Date,
   { dateStyle = 'long', ...options }: DateFormatOptions & { dateStyle?: DateStyle } = {},
 ): string {
-  return dateFormatter(options, { dateStyle }).format(date);
+  return dateFormatter(options, dateStyleFormat(dateStyle)).format(date);
 }
 
 /** `Monday, November 16, 2026`: the accessible name of a calendar day. */
@@ -277,7 +284,7 @@ export function formatDateRange(
     return formatDate(from, { ...options, dateStyle });
   }
   const [start, end] = compareDays(from, to) <= 0 ? [from, to] : [to, from];
-  return dateFormatter(options, { dateStyle }).formatRange(start, end);
+  return dateFormatter(options, dateStyleFormat(dateStyle)).formatRange(start, end);
 }
 
 export interface WeekdayName {

@@ -1,4 +1,7 @@
+import { Checkbox } from '@/components/ui/checkbox';
+import { DatePicker } from '@/components/ui/date-picker';
 import { Field } from '@/components/ui/field';
+import { FilterMultiDropdown } from '@/components/ui/filter-multi-dropdown';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 import type { FilterDefinition } from '@/lib/filter-state';
@@ -53,7 +56,9 @@ function RangeField({
   endKey,
   startLabel,
   endLabel,
+  picker = false,
 }: {
+  picker?: boolean;
   definition: FilterDefinition;
   value: unknown;
   onChange: (value: unknown) => void;
@@ -71,28 +76,31 @@ function RangeField({
     definition.type === 'number-range' ? { min: definition.min, max: definition.max } : {};
   return (
     <fieldset data-slot="filter-range" className="gap-field flex min-w-0 flex-col">
-      <legend className={labelClasses}>{definition.label}</legend>
+      <legend className={picker ? 'sr-only' : labelClasses}>{definition.label}</legend>
       <div className="gap-field grid grid-cols-2">
-        <Field label={startLabel}>
-          <Input
-            kind="latin"
-            type={type}
-            inputMode={type === 'number' ? 'decimal' : undefined}
-            {...limits}
-            value={rangeText(range[startKey])}
-            onChange={(event) => update(startKey, event.target.value)}
-          />
-        </Field>
-        <Field label={endLabel}>
-          <Input
-            kind="latin"
-            type={type}
-            inputMode={type === 'number' ? 'decimal' : undefined}
-            {...limits}
-            value={rangeText(range[endKey])}
-            onChange={(event) => update(endKey, event.target.value)}
-          />
-        </Field>
+        {[
+          { key: startKey, label: startLabel },
+          { key: endKey, label: endLabel },
+        ].map((side) => (
+          <Field key={side.key} label={side.label}>
+            {picker ? (
+              <DatePicker
+                dateStyle="numeric"
+                value={rangeText(range[side.key]) || null}
+                onValueChange={(next) => update(side.key, next ?? '')}
+              />
+            ) : (
+              <Input
+                kind="latin"
+                type={type}
+                inputMode={type === 'number' ? 'decimal' : undefined}
+                {...limits}
+                value={rangeText(range[side.key])}
+                onChange={(event) => update(side.key, event.target.value)}
+              />
+            )}
+          </Field>
+        ))}
       </div>
     </fieldset>
   );
@@ -117,6 +125,17 @@ function FilterField({ definition, value, onChange, labels }: FilterFieldProps) 
       );
     case 'select':
     case 'boolean': {
+      if (definition.type === 'boolean' && definition.display === 'checkbox') {
+        return (
+          <label className="gap-field text-body flex min-h-5 cursor-pointer items-center">
+            <Checkbox
+              checked={value === true}
+              onCheckedChange={(checked) => onChange(checked ? true : undefined)}
+            />
+            {definition.label}
+          </label>
+        );
+      }
       const options =
         definition.type === 'select'
           ? [{ value: '', label: labels.any }, ...definition.options]
@@ -151,6 +170,22 @@ function FilterField({ definition, value, onChange, labels }: FilterFieldProps) 
     }
     case 'multi-select': {
       const selected = asStringList(value);
+      if (definition.display === 'dropdown') {
+        return (
+          <div className="gap-field flex min-w-0 flex-col">
+            <span aria-hidden="true" className={labelClasses}>
+              {definition.label}
+            </span>
+            <FilterMultiDropdown
+              label={definition.label}
+              options={definition.options}
+              selected={selected}
+              placeholder={labels.any}
+              onChange={(next) => onChange(next)}
+            />
+          </div>
+        );
+      }
       return (
         <fieldset data-slot="filter-multi-select" className="gap-field flex min-w-0 flex-col">
           <legend className={labelClasses}>{definition.label}</legend>
@@ -180,6 +215,17 @@ function FilterField({ definition, value, onChange, labels }: FilterFieldProps) 
       );
     }
     case 'date':
+      if (definition.picker) {
+        return (
+          <Field label={definition.label}>
+            <DatePicker
+              dateStyle="numeric"
+              value={asString(value) || null}
+              onValueChange={(next) => onChange(next ?? '')}
+            />
+          </Field>
+        );
+      }
       return (
         <Field label={definition.label}>
           <Input
@@ -212,8 +258,9 @@ function FilterField({ definition, value, onChange, labels }: FilterFieldProps) 
           type="date"
           startKey="from"
           endKey="to"
-          startLabel={labels.from}
-          endLabel={labels.to}
+          picker={definition.picker}
+          startLabel={definition.startLabel ?? labels.from}
+          endLabel={definition.endLabel ?? labels.to}
         />
       );
   }

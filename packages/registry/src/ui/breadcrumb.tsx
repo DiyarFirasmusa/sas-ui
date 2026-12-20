@@ -29,7 +29,10 @@ function BreadcrumbList({ className, ...props }: React.ComponentProps<'ol'>) {
   return (
     <ol
       data-slot="breadcrumb-list"
-      className={cn('flex flex-wrap items-center gap-field text-b3 text-warning', className)}
+      className={cn(
+        'flex flex-wrap items-center gap-field text-caption text-text-secondary',
+        className,
+      )}
       {...props}
     />
   );

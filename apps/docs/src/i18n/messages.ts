@@ -75,7 +75,7 @@ const en = {
   'home.browseBlocks': 'Browse blocks',
   'home.badgeComponents': '{count} components',
   'home.badgeBlocks': '{count} blocks',
-  'home.badgePresets': '4 presets',
+  'home.badgePresets': '6 presets',
   'home.previewTitle': 'Dashboard block preview',
   'home.featuresLabel': 'Features',
   'home.feature.rtl.title': 'Right-to-left first',
@@ -86,7 +86,7 @@ const en = {
     'Components are copied into your project. Read them, change them, diff them against the registry.',
   'home.feature.themes.title': 'Themes as data',
   'home.feature.themes.text':
-    'Four presets, about 78 tokens each, WCAG AA checked in light and dark, switchable at runtime.',
+    'Six presets, about 85 tokens each, WCAG AA checked in light and dark, switchable at runtime.',
   'home.feature.erp.title': 'Built for ERP',
   'home.feature.erp.text':
     'Virtualised data table, filter builder, status bar, tree picker, wizards and approvals.',
@@ -162,8 +162,11 @@ const en = {
   'preset.neutral': 'Zinc greys with an ink primary — the default for new projects.',
   'preset.wine-lapis':
     'Burgundy wine and lapis navy with a gold accent — the erp-tourism-react palette.',
-  'preset.hr': 'Plum with a gold accent and a deep plum sidebar — the erp-hr-frontend palette.',
-  'preset.inventory': 'Warm burgundy on neutral charcoal — the erp-Inventory-frontend palette.',
+  'preset.hr': 'Plum with a gold sidebar accent — ERP Core Figma, HR system.',
+  'preset.inventory':
+    'Burgundy on cool slate with a burgundy sidebar — ERP Core Figma, Inventory system.',
+  'preset.accounts': 'Deep teal with a mint sidebar accent — ERP Core Figma, Accounts system.',
+  'preset.sso': 'Lapis blue on charcoal with a sky accent — ERP Core Figma, SSO system.',
 
   'tokens.title': 'Tokens & presets',
   'tokens.showing':
@@ -261,7 +264,7 @@ const ar: Record<MessageKey, string> = {
     'تُنسخ المكوّنات إلى مشروعك. اقرأها وعدّلها وقارنها بالسجل (registry) في أي وقت.',
   'home.feature.themes.title': 'السمات كبيانات',
   'home.feature.themes.text':
-    'أربع سمات جاهزة، في كل منها نحو 78 رمزًا تصميميًا، مفحوصة وفق WCAG AA في الوضعين الفاتح والداكن، وقابلة للتبديل أثناء التشغيل.',
+    'ست سمات جاهزة، في كل منها نحو 85 رمزًا تصميميًا، مفحوصة وفق WCAG AA في الوضعين الفاتح والداكن، وقابلة للتبديل أثناء التشغيل.',
   'home.feature.erp.title': 'مصمَّمة لأنظمة ERP',
   'home.feature.erp.text':
     'جدول بيانات افتراضي (Virtualised)، وبنّاء المرشّحات، وشريط الحالة، ومنتقي الشجرة، ومعالجات الخطوات ودورات الموافقة.',
@@ -338,7 +341,10 @@ const ar: Record<MessageKey, string> = {
     'أحمر النبيذ وأزرق اللازورد الداكن مع لمسة ذهبية — لوحة ألوان مشروع erp-tourism-react.',
   'preset.hr':
     'أرجواني داكن (Plum) مع لمسة ذهبية وشريط جانبي أرجواني غامق — لوحة ألوان erp-hr-frontend.',
-  'preset.inventory': 'أحمر عنّابي دافئ على رمادي فحمي محايد — لوحة ألوان erp-Inventory-frontend.',
+  'preset.inventory': 'عنّابي على رمادي بارد مع شريط جانبي عنّابي — نظام المخزون في Figma ERP Core.',
+  'preset.accounts':
+    'تركوازي داكن مع لمسة نعناعية في الشريط الجانبي — نظام الحسابات في Figma ERP Core.',
+  'preset.sso': 'أزرق لازوردي على فحمي مع لمسة سماوية — نظام الدخول الموحد في Figma ERP Core.',
 
   'tokens.title': 'الرموز التصميمية (Tokens) والسمات',
   'tokens.showing':

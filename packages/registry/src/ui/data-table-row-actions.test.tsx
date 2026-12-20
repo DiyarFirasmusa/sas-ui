@@ -66,7 +66,7 @@ describe('RowActions', () => {
 
   it('is named in Arabic by default', () => {
     renderWithLocale(<RowActions actions={actions()} />, { locale: 'ar' });
-    expect(screen.getByRole('button', { name: 'الإجراءات' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'إجراءات' })).toBeInTheDocument();
   });
 
   it('has no axe violations closed and open', async () => {
@@ -97,10 +97,27 @@ describe('actionsColumn', () => {
 });
 
 describe('RowActions look', () => {
-  it('draws the borderless 32px "…" trigger that tints while open', () => {
+  it('draws the 32px secondary "Actions" button with a chevron that tints while open', () => {
     renderWithLocale(<RowActions actions={actions()} />);
     const trigger = screen.getByRole('button', { name: 'Actions' });
-    expect(trigger).toHaveClass('size-control-sm', 'rounded-control', 'border-transparent');
+    expect(trigger).toHaveClass(
+      'h-control-sm',
+      'rounded-control',
+      'bg-surface',
+      'border-stroke-strong',
+    );
     expect(trigger.className).toContain('data-[popup-open]:bg-hover-row');
+    expect(trigger).toHaveTextContent('Actions');
+  });
+
+  it('shows the primary action by name next to the menu and runs it', async () => {
+    const onView = vi.fn();
+    renderWithLocale(
+      <RowActions primary={{ id: 'view', label: 'View', onSelect: onView }} actions={actions()} />,
+      { locale: 'ar' },
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'View' }));
+    expect(onView).toHaveBeenCalledOnce();
+    expect(screen.getByRole('button', { name: 'إجراءات' })).toBeInTheDocument();
   });
 });

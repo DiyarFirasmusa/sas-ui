@@ -206,7 +206,7 @@ describe('SidebarNav', () => {
     it('shows icon-only entries that keep their names', () => {
       rail();
       const home = screen.getByRole('link', { name: 'Home' });
-      expect(home).toHaveClass('size-11', 'rounded-xl', 'bg-sidebar-selected');
+      expect(home).toHaveClass('size-10', 'rounded-md', 'bg-sidebar-selected');
       expect(screen.getByRole('button', { name: 'Sales' })).toBeInTheDocument();
       expect(screen.queryByText('Home')).not.toBeInTheDocument();
     });
@@ -286,17 +286,17 @@ describe('SidebarNav', () => {
   });
 
   describe('styling', () => {
-    it('draws top-level rows as 44px icon rows and the active one from the selected tokens', () => {
+    it('draws top-level rows as 40px icon rows and the active one from the selected tokens', () => {
       render(<Nav currentPath="/" />);
       const home = screen.getByRole('link', { name: 'Home' });
       expect(home).toHaveClass(
-        'h-11',
-        'rounded-xl',
+        'h-10',
+        'rounded-md',
         'bg-sidebar-selected',
         'text-sidebar-selected-foreground',
       );
       expect(screen.getByRole('button', { name: /People/ })).toHaveClass(
-        'h-11',
+        'h-10',
         'text-sidebar-foreground',
       );
     });

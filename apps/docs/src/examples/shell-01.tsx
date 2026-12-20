@@ -5,6 +5,7 @@ import { directionOf, LocaleProvider, type Locale } from '@/lib/locale';
 import type { ColorMode } from '@/lib/theme';
 import type { Example } from '../example-types';
 import { ShellDemoPage } from '../shell-demo-page';
+import { SystemExample, type SystemExampleProps } from '../system-example';
 
 /** Keeps the demo inside the preview: a real app hands `props` to its router's Link instead. */
 const renderLink: RenderNavLink = ({ children, onClick, ...props }) => (
@@ -84,6 +85,17 @@ function ShellDemo({ locale, preset, variant, userPlacement, topbarVariant }: De
   );
 }
 
+function systemExample(title: string, props: SystemExampleProps): Example {
+  return {
+    title,
+    description:
+      'A composed list page of the ERP examples: sidebar, top bar, page header and data table, painted by the matching system preset.',
+    fullBleed: true,
+    wide: true,
+    render: () => <SystemExample {...props} />,
+  };
+}
+
 export const examples: Example[] = [
   {
     fullBleed: true,
@@ -124,4 +136,17 @@ export const examples: Example[] = [
     wide: true,
     render: () => <ShellDemo locale="ar" preset="hr" variant="hr" />,
   },
+  systemExample('SSO, list page, light', { system: 'sso', locale: 'ar' }),
+  systemExample('Accounts, list page, light', { system: 'accounts', locale: 'ar' }),
+  systemExample('HR, list page, light', { system: 'hr', locale: 'ar' }),
+  systemExample('Inventory, list page, dark', { system: 'inventory', locale: 'ar', mode: 'dark' }),
+  systemExample('Accounts, reject dialog', { system: 'accounts', locale: 'ar', overlay: 'reject' }),
+  systemExample('SSO, list page, LTR', { system: 'sso', locale: 'en' }),
+  systemExample('SSO, filters drawer', { system: 'sso', locale: 'ar', overlay: 'filters' }),
+  systemExample('Inventory, status menu, dark', {
+    system: 'inventory',
+    locale: 'ar',
+    mode: 'dark',
+    overlay: 'status-menu',
+  }),
 ];

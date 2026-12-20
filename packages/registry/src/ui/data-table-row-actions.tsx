@@ -1,5 +1,6 @@
 import type { ColumnDef } from '@tanstack/react-table';
 import type { ReactNode } from 'react';
+import { Button, buttonVariants } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -7,13 +8,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { MoreHorizontalIcon } from '@/components/ui/icons';
+import { ChevronDownIcon } from '@/components/ui/icons';
 import { useLabels, type Messages } from '@/lib/locale';
 import { cn } from '@/lib/utils';
 
 const messages: Messages<'actions'> = {
   en: { actions: 'Actions' },
-  ar: { actions: 'الإجراءات' },
+  ar: { actions: 'إجراءات' },
 };
 
 interface RowAction {
@@ -29,6 +30,8 @@ interface RowAction {
 interface RowActionsProps {
   /** Only list actions the user may run: a missing action is better than a disabled one. */
   actions: readonly RowAction[];
+  /** The row's main action (for example View), shown by name beside the menu instead of inside it. */
+  primary?: Pick<RowAction, 'id' | 'label' | 'onSelect' | 'disabled'>;
   /** Accessible name of the menu button; name the row ("Actions for Ali"). */
   label?: string;
   className?: string;
@@ -38,9 +41,9 @@ interface RowActionsProps {
  * The "…" menu at the end of a row. Renders nothing when there are no actions.
  * Destructive actions are separated and listed last, whatever order they were given in.
  */
-function RowActions({ actions, label, className }: RowActionsProps) {
+function RowActions({ actions, primary, label, className }: RowActionsProps) {
   const labels = useLabels(messages, label ? { actions: label } : undefined);
-  if (actions.length === 0) {
+  if (actions.length === 0 && !primary) {
     return null;
   }
   const regular = actions.filter((action) => !action.destructive);
@@ -50,6 +53,7 @@ function RowActions({ actions, label, className }: RowActionsProps) {
       key={action.id}
       destructive={action.destructive}
       disabled={action.disabled}
+      className="text-b1 min-h-9 px-3"
       onClick={action.onSelect}
     >
       {action.icon}
@@ -57,26 +61,39 @@ function RowActions({ actions, label, className }: RowActionsProps) {
     </DropdownMenuItem>
   );
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        aria-label={labels.actions}
-        data-slot="row-actions"
-        className={cn(
-          // The dashboards' "⋯" trigger: a borderless square that tints on hover and while open.
-          'inline-flex size-control-sm shrink-0 cursor-pointer items-center justify-center rounded-control border border-transparent text-text-secondary outline-none transition-colors max-sm:size-11 motion-reduce:transition-none [&>svg]:size-4.5',
-          'hover:bg-hover-row hover:text-text-primary data-[popup-open]:bg-hover-row data-[popup-open]:text-text-primary',
-          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-highlight',
-          className,
-        )}
-      >
-        <MoreHorizontalIcon />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        {regular.map(item)}
-        {regular.length > 0 && destructive.length > 0 ? <DropdownMenuSeparator /> : null}
-        {destructive.map(item)}
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <div
+      data-slot="row-actions-group"
+      className={cn('inline-flex items-center gap-tight', className)}
+    >
+      {primary ? (
+        <Button variant="ghost" size="sm" disabled={primary.disabled} onClick={primary.onSelect}>
+          {primary.label}
+        </Button>
+      ) : null}
+      {actions.length > 0 ? (
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            aria-label={label}
+            data-slot="row-actions"
+            className={cn(
+              buttonVariants({ variant: 'outline', size: 'sm' }),
+              'data-[popup-open]:bg-hover-row max-sm:min-h-11',
+            )}
+          >
+            {labels.actions}
+            <ChevronDownIcon />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent
+            align="end"
+            className="rounded-control flex min-w-58.5 flex-col gap-0.5 p-1.5 [&>[role=separator]]:-mx-1.5"
+          >
+            {regular.map(item)}
+            {regular.length > 0 && destructive.length > 0 ? <DropdownMenuSeparator /> : null}
+            {destructive.map(item)}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      ) : null}
+    </div>
   );
 }
 

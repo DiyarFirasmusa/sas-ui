@@ -27,8 +27,19 @@ const TYPE_RAMP = [
   'display',
   'control',
   'control-input',
+  'heading-lg',
+  'heading-md',
+  'heading-sm',
+  'title',
+  'body-lg',
+  'body',
+  'body-strong',
+  'body-sm',
+  'caption',
+  'caption-strong',
 ];
 const SPACING_ROLES = [
+  'tight',
   'field',
   'inline',
   'row',
@@ -49,7 +60,7 @@ const twMerge = extendTailwindMerge({
     classGroups: {
       'font-size': [{ text: TYPE_RAMP }],
       shadow: [{ shadow: ['small', 'mid', 'large', 'xlarge', 'primary'] }],
-      rounded: [{ rounded: ['control', 'modal', 'pill', 'nav', 'kpi', 'pagination', 'kbd'] }],
+      rounded: [{ rounded: ['control', 'modal', 'pill', 'nav', 'kpi', 'item', 'kbd'] }],
     },
     conflictingClassGroups: {
       // A ramp utility sets size, line-height and weight together.

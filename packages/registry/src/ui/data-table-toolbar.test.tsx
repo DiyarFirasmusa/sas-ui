@@ -155,7 +155,11 @@ const tripColumns: ColumnDef<Trip>[] = [
   { accessorKey: 'total', header: 'Total' },
   { accessorKey: 'note', header: () => 'Note', meta: { label: 'Remark' } },
   { accessorKey: 'when', header: 'When' },
-  { id: 'open', header: 'Open', cell: () => <button type="button">Open</button> },
+  {
+    id: 'open',
+    header: 'Open',
+    cell: () => <button type="button">Open</button>,
+  },
 ];
 
 function readText(blob: Blob): Promise<string> {
@@ -187,7 +191,10 @@ function stubDownload() {
     blobs,
     names,
     restore: () =>
-      Object.assign(URL, { createObjectURL: original.create, revokeObjectURL: original.revoke }),
+      Object.assign(URL, {
+        createObjectURL: original.create,
+        revokeObjectURL: original.revoke,
+      }),
   };
 }
 

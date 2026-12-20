@@ -21,7 +21,7 @@ describe('Button', () => {
     );
     const button = screen.getByRole('button', { name: 'Delete' });
     expect(button).toHaveClass('h-control-sm', 'text-danger-foreground', 'bg-info');
-    expect(button).not.toHaveClass('bg-danger');
+    expect(button).not.toHaveClass('bg-danger-solid');
   });
 
   it('is single-flight while loading: busy, focusable, ignores clicks', async () => {
@@ -103,17 +103,13 @@ describe('Button', () => {
       </>,
     );
     const get = (name: string) => screen.getByRole('button', { name });
-    expect(get('Default')).toHaveClass(
-      'h-control',
-      'px-control-x',
-      'rounded-control',
-      'text-control',
-    );
+    expect(get('Default')).toHaveClass('px-control-x', 'rounded-control', 'text-body-strong');
+    expect(get('Default').className).toContain('h-control');
     expect(get('Xs')).toHaveClass('h-control-xs', 'px-inline', 'text-label');
-    expect(get('Sm')).toHaveClass('h-control-sm', 'px-row', 'text-button-2');
+    expect(get('Sm')).toHaveClass('h-control-sm', 'gap-tight', 'px-inline', 'text-label');
     expect(get('Lg')).toHaveClass('h-control-lg');
     expect(get('Lg').className).toContain('px-[calc(var(--control-px,16px)+4px)]');
-    expect(get('Icon').className).toContain('size-[min(calc(var(--control-h,38px)+2px)');
+    expect(get('Icon').className).toContain('size-[min(calc(var(--control-h,40px)+2px)');
     expect(get('Icon xs')).toHaveClass('size-control-xs', 'px-0');
     expect(get('Icon sm')).toHaveClass('size-control-sm', 'px-0');
     expect(get('Icon lg')).toHaveClass('size-control-lg', 'px-0');
@@ -125,28 +121,28 @@ describe('Button', () => {
       'border',
       'border-transparent',
       'duration-150',
-      'focus-visible:outline-2',
-      'focus-visible:outline-offset-2',
-      'focus-visible:outline-primary-highlight',
       'disabled:bg-disabled-container',
       'disabled:text-text-inactive',
       'disabled:shadow-none',
       'aria-disabled:bg-disabled-container',
-      'shadow-primary',
       'hover:bg-primary-hover',
+    );
+    expect(screen.getByRole('button', { name: 'Save' }).className).toContain(
+      'focus-visible:shadow-[0_0_0_2px_var(--surface),0_0_0_4px_var(--primary-highlight)]',
     );
   });
 
   it.each([
     ['default', ['bg-primary', 'text-primary-foreground']],
     ['navy', ['bg-primary-container', 'text-primary-foreground']],
-    ['outline', ['border-stroke', 'bg-text-primary/6', 'text-text-primary', 'hover:bg-hover-row']],
+    ['outline', ['border-stroke-strong', 'bg-surface', 'text-text-primary', 'hover:bg-hover-row']],
+    ['ghost', ['bg-transparent', 'text-primary-text', 'hover:bg-primary-light']],
     [
       'outline-primary',
       ['border-primary-highlight', 'bg-transparent', 'text-primary-text', 'hover:bg-primary-light'],
     ],
     ['secondary', ['bg-primary-light', 'text-primary-text']],
-    ['destructive', ['bg-danger', 'text-danger-foreground']],
+    ['destructive', ['bg-danger-solid', 'text-danger-foreground', 'hover:bg-danger-hover']],
     ['destructive-soft', ['bg-tag-red-container', 'text-tag-red', 'hover:bg-tag-red/12']],
     ['link', ['text-primary-text', 'hover:underline']],
   ] as const)('keeps the %s variant on the app tones', (variant, classes) => {
@@ -163,6 +159,25 @@ describe('Button', () => {
     expect(screen.getByRole('button', { name: 'More' })).toHaveClass(
       'disabled:bg-transparent',
       'aria-disabled:bg-transparent',
+    );
+  });
+
+  it('keeps a disabled ghost button without a fill', () => {
+    render(
+      <Button variant="ghost" disabled>
+        Ghost
+      </Button>,
+    );
+    expect(screen.getByRole('button', { name: 'Ghost' })).toHaveClass(
+      'disabled:bg-transparent',
+      'aria-disabled:bg-transparent',
+    );
+  });
+
+  it('turns the outline border to the highlight colour on keyboard focus', () => {
+    render(<Button variant="outline">Outline</Button>);
+    expect(screen.getByRole('button', { name: 'Outline' })).toHaveClass(
+      'focus-visible:border-primary-highlight',
     );
   });
 

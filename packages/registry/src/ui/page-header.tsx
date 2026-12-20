@@ -74,10 +74,10 @@ function PageHeader({
     >
       <div className="gap-inline flex min-w-0 flex-1 items-center">
         {back ? <span className="shrink-0">{back}</span> : null}
-        <div className="flex min-w-0 flex-col gap-1">
+        <div className="flex min-w-0 flex-col gap-0.5">
           {breadcrumb}
           <div className="gap-inline flex flex-wrap items-center">
-            <h1 className="text-h1 text-text-primary">{title}</h1>
+            <h1 className="text-heading-lg text-text-primary">{title}</h1>
             {badge}
           </div>
           {subtitle ? <p className="text-b2 text-text-secondary">{subtitle}</p> : null}

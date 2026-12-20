@@ -3,6 +3,7 @@ import { fillTemplate } from '@/lib/format-message';
 export interface FilterOption {
   value: string;
   label: string;
+  count?: number;
 }
 
 interface FilterBase {
@@ -11,16 +12,28 @@ interface FilterBase {
   label: string;
   /** Section heading in the filters panel. Filters without one share the first section. */
   group?: string;
+  inlineOnly?: boolean;
 }
 
 export type FilterDefinition =
   | (FilterBase & { type: 'text'; placeholder?: string })
   | (FilterBase & { type: 'select'; options: readonly FilterOption[] })
-  | (FilterBase & { type: 'multi-select'; options: readonly FilterOption[] })
-  | (FilterBase & { type: 'boolean' })
+  | (FilterBase & {
+      type: 'multi-select';
+      options: readonly FilterOption[];
+      display?: 'list' | 'dropdown';
+      searchable?: boolean;
+      footer?: boolean;
+    })
+  | (FilterBase & { type: 'boolean'; display?: 'select' | 'checkbox' })
   | (FilterBase & { type: 'number-range'; min?: number; max?: number })
-  | (FilterBase & { type: 'date' })
-  | (FilterBase & { type: 'date-range' });
+  | (FilterBase & { type: 'date'; picker?: boolean })
+  | (FilterBase & {
+      type: 'date-range';
+      picker?: boolean;
+      startLabel?: string;
+      endLabel?: string;
+    });
 
 export type FilterValues = Record<string, unknown>;
 export interface NumberRangeValue {

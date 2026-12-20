@@ -11,11 +11,11 @@ const messages: Messages<'close'> = {
 
 type DialogSize = 'sm' | 'md' | 'lg' | 'xl';
 
-/** Max widths (420 / 640 / 900 / 1100 px, the dashboards' sizes); all still shrink to the viewport on phones. */
+/** Max widths (440 / 560 / 720 px as in the design file, plus 1100 px); all still shrink to the viewport on phones. */
 const dialogSizes: Record<DialogSize, string> = {
-  sm: 'max-w-[26.25rem]',
-  md: 'max-w-[40rem]',
-  lg: 'max-w-[56.25rem]',
+  sm: 'max-w-[27.5rem]',
+  md: 'max-w-[35rem]',
+  lg: 'max-w-[45rem]',
   xl: 'max-w-[68.75rem]',
 };
 
@@ -36,7 +36,7 @@ interface DialogContentProps extends DialogPrimitive.Popup.Props {
   showCloseButton?: boolean;
   /** Accessible name of the close button; defaults to the localised "Close". */
   closeLabel?: string;
-  /** Width step. Default `md` (640px), the dashboards' standard dialog. */
+  /** Width step. Default `md` (560px). */
   size?: DialogSize;
 }
 
@@ -54,7 +54,7 @@ function DialogContent({
       <DialogPrimitive.Backdrop
         data-slot="dialog-backdrop"
         className={cn(
-          'fixed inset-0 z-50 bg-scrim backdrop-blur-[12px]',
+          'fixed inset-0 z-50 bg-scrim',
           'transition-opacity duration-200 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0',
           'motion-reduce:transition-none',
         )}
@@ -65,7 +65,7 @@ function DialogContent({
         className={cn(
           'fixed start-1/2 top-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] -translate-y-1/2 flex-col overflow-hidden',
           'ltr:-translate-x-1/2 rtl:translate-x-1/2',
-          'rounded-modal border border-stroke-strong bg-surface-elevated text-text-primary shadow-xlarge outline-none',
+          'rounded-modal bg-surface text-text-primary shadow-xlarge outline-none',
           'transition-[opacity,scale] duration-200 data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0',
           'motion-reduce:transition-none',
           dialogSizes[size],
@@ -80,7 +80,7 @@ function DialogContent({
               <Button
                 variant="ghost"
                 size="icon-sm"
-                className="end-row top-row absolute z-10"
+                className="end-card top-card rounded-control text-text-secondary absolute z-10"
                 aria-label={labels.close}
               />
             }
@@ -110,9 +110,9 @@ function DialogHeader({
     <div
       data-slot="dialog-header"
       className={cn(
-        'flex shrink-0 flex-col gap-1.5',
+        'flex shrink-0 flex-col gap-1',
         padded && 'p-card pb-row',
-        reserveClose ? 'pe-14' : padded && 'pe-card',
+        reserveClose ? 'pe-17' : padded && 'pe-card',
         className,
       )}
       {...props}
@@ -131,7 +131,7 @@ function DialogBody({
   return (
     <div
       data-slot="dialog-body"
-      className={cn('min-h-0 flex-1 overflow-y-auto', padded && 'px-card pb-card', className)}
+      className={cn('min-h-0 flex-1 overflow-y-auto', padded && 'px-card last:pb-card', className)}
       {...props}
     />
   );
@@ -150,8 +150,8 @@ function DialogFooter({
       data-slot="dialog-footer"
       className={cn(
         // The dashboards put the primary action first, at the start edge.
-        'flex shrink-0 flex-col gap-field bg-surface-elevated sm:flex-row sm:flex-wrap sm:justify-start',
-        padded && 'px-card pt-field pb-card',
+        'flex shrink-0 flex-col gap-field bg-surface sm:flex-row sm:flex-wrap sm:justify-start',
+        padded && 'px-card pt-row pb-card',
         className,
       )}
       {...props}
@@ -163,7 +163,7 @@ function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn('text-h3 text-text-primary', className)}
+      className={cn('text-heading-sm text-text-primary', className)}
       {...props}
     />
   );
@@ -173,7 +173,7 @@ function DialogDescription({ className, ...props }: DialogPrimitive.Description.
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
-      className={cn('text-b2 text-text-secondary', className)}
+      className={cn('text-body-sm text-text-secondary', className)}
       {...props}
     />
   );

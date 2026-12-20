@@ -1,0 +1,8 @@
+{
+  "name": "org-chart-node",
+  "type": "ui",
+  "category": "display",
+  "title": "Org chart node",
+  "description": "Position card of the generated org chart in head, default and vacant types, with avatar and headcount.",
+  "files": ["ui/org-chart-node.tsx"]
+}

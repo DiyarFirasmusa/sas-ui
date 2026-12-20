@@ -1,5 +1,6 @@
 import type { Row, Table } from '@tanstack/react-table';
 import type { ReactNode } from 'react';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -163,11 +164,11 @@ function DataTableBulkBar({
       aria-label={labels.bulkActions}
       data-slot="data-table-bulk-bar"
       className={cn(
-        'flex flex-wrap items-center gap-inline rounded-control border border-primary-highlight bg-primary-tint px-row py-field',
+        'flex min-h-12 flex-wrap items-center gap-field rounded-control bg-primary-light px-inline py-field',
         className,
       )}
     >
-      <p className="text-h5 text-text-primary tabular-nums">
+      <p className="text-label text-primary-text tabular-nums">
         {fillTemplate(labels.selectedCount, { count: formatCount(count) })}
       </p>
       <div className="gap-field flex flex-wrap items-center">{children}</div>
@@ -184,6 +185,7 @@ interface DataTableTopBarProps<TData> extends Omit<DataTableExportButtonProps<TD
   exportable: boolean;
   columnMenu: boolean;
   labels?: DataTableToolbarLabels;
+  className?: string;
 }
 
 /** The row above the table: the caller's controls, then export and the column menu. */
@@ -192,13 +194,19 @@ function DataTableTopBar<TData>({
   exportable,
   columnMenu,
   labels,
+  className,
   ...exportProps
 }: DataTableTopBarProps<TData>) {
   if (!children && !columnMenu && !exportable) {
     return null;
   }
   return (
-    <div className="gap-field flex flex-wrap items-center justify-between">
+    <div
+      className={cn(
+        'gap-field px-row py-row flex min-h-[72px] flex-wrap items-center justify-between',
+        className,
+      )}
+    >
       <div className="gap-field flex min-w-0 flex-1 flex-wrap items-center">{children}</div>
       <div className="gap-field flex items-center">
         {exportable ? <DataTableExportButton {...exportProps} labels={labels} /> : null}
@@ -209,11 +217,19 @@ function DataTableTopBar<TData>({
 }
 
 /** Panel heading: the title and the row count beside it. */
-function DataTableTitle({ title, count }: { title: ReactNode; count: number }) {
+function DataTableTitle({
+  title,
+  count,
+  className,
+}: {
+  title: ReactNode;
+  count: number;
+  className?: string;
+}) {
   return (
-    <div data-slot="data-table-title" className="gap-field flex items-center justify-between">
-      <h2 className="text-h4 text-text-primary">{title}</h2>
-      <span className="text-b3 text-text-muted tabular-nums">{formatCount(count)}</span>
+    <div data-slot="data-table-title" className={cn('gap-field flex items-center', className)}>
+      <h2 className="text-title text-text-primary">{title}</h2>
+      <Badge className="tabular-nums">{formatCount(count)}</Badge>
     </div>
   );
 }

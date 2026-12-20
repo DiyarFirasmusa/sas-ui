@@ -6,6 +6,21 @@ All notable changes are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added (Figma "ERP Core — Design System" alignment)
+
+- Presets `accounts` and `sso`; `inventory` and `hr` regenerated from Figma (six presets in total, light and dark).
+  Mapping in [docs/FIGMA-TOKEN-MAP.md](docs/FIGMA-TOKEN-MAP.md). New slots `danger-solid`, `danger-hover`,
+  `*-container`, `sidebar-muted-foreground`; solid destructive fills use `bg-danger-solid`. Figma pairs that fail WCAG
+  AA are listed in `packages/tokens/src/contrast-exceptions.ts`.
+- Foundations: Cairo type scale utilities, fixed radii, spacing tokens, `--radius-item`.
+- Components aligned to Figma: button, inputs, selection controls, badge, tabs (`count`), alert, dialog, table,
+  pagination (`showEdges`), data-table (`density`), filter-bar (drawer, inline filters, result count, dropdown/checkbox
+  filters, date-range picker), page-header, sidebar user (`plain`), icons (`BarChartIcon`, `SlidersIcon`).
+- New components: `detail-row`, `approval-step`, `approval-item`, `org-chart-node`, `org-position-block`,
+  `org-member-row`, `org-job-title-card`, `org-tree-item`.
+- Eight system examples in the shell block (SSO, Accounts, HR, Inventory; light, dark, RTL, LTR, overlays).
+- Dialog and sheet scrims no longer blur, matching Figma.
+
 ### Added (continued)
 
 - Hijri calendar and month/year dropdowns; DataTable virtualisation, grid keyboard navigation, grouping, CSV export and

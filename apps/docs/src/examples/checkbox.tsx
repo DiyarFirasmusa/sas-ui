@@ -44,7 +44,7 @@ export const examples: Example[] = [
   {
     title: 'States',
     description:
-      'A 16px box with a 4px radius; the unchecked border is the ink mixed 50% into the page (3:1 in both themes) and focus draws a 3px glow.',
+      'An 18px box with a 4px radius and a 1.5px strong border; checked and indeterminate fill with the primary colour and disabled greys the fill.',
     render: () => (
       <div className="gap-field flex flex-col">
         <Row>Unchecked</Row>

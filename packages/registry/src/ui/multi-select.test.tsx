@@ -202,10 +202,7 @@ describe('MultiSelect (static options)', () => {
 
   it('grows from the preset input height as chips wrap', () => {
     render(<MultiSelect aria-label="Tags" options={tags} defaultValue={['urgent']} />);
-    expect(document.querySelector('[data-slot="multi-select"]')).toHaveClass(
-      'h-auto',
-      'min-h-control-input',
-    );
+    expect(document.querySelector('[data-slot="multi-select"]')).toHaveClass('h-auto', 'min-h-10');
   });
 
   it('has no axe violations', async () => {

@@ -20,7 +20,7 @@ function SidebarNavRailItem({ item, context }: { item: NavItem; context: NavCont
   const active = context.activeId === item.id || containsActive(item, context.activeId);
   const pending = totalBadge(item) > 0;
   const className = cn(
-    'relative flex size-11 shrink-0 items-center justify-center rounded-xl border border-transparent transition-colors',
+    'relative flex size-10 shrink-0 items-center justify-center rounded-md border border-transparent transition-colors',
     FOCUS_RING,
     active ? TOP_ACTIVE : TOP_IDLE,
     item.disabled && 'pointer-events-none opacity-50',

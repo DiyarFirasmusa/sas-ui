@@ -134,10 +134,12 @@ function ServerTable({
   mobile = 'scroll',
   sticky = false,
   title,
+  density = 'default',
 }: {
   mobile?: 'scroll' | 'cards';
   sticky?: boolean;
   title?: string;
+  density?: 'default' | 'compact';
 }) {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
@@ -182,6 +184,7 @@ function ServerTable({
       columnMenu
       stickyFirstColumn={sticky}
       stickyLastColumn={sticky}
+      density={density}
       mobile={mobile}
       sorting={sorting}
       onSortingChange={(next) => {
@@ -226,6 +229,12 @@ export const examples: Example[] = [
       'The table sits in the dashboards’ panel by default (20px radius and padding); `title` adds a heading with the row count and `embedded` drops the panel when it is already inside a card.',
     wide: true,
     render: () => <ServerTable title="Bookings" />,
+  },
+  {
+    title: 'Compact density',
+    description: 'density="compact" sets the rows to 44px instead of the default 56px.',
+    wide: true,
+    render: () => <ServerTable density="compact" />,
   },
   {
     title: 'Sticky first and last columns',

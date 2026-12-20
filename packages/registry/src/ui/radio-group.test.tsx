@@ -103,16 +103,25 @@ describe('RadioGroup', () => {
     expect(screen.getByRole('radio', { name: 'احترافي' })).toBeChecked();
   });
 
-  it('draws the 16px round box and turns the picked label primary', () => {
+  it('draws the 18px round box', () => {
     render(
       <RadioGroup defaultValue="b" aria-label="Plan">
         <RadioGroupItem value="a" label="A" />
         <RadioGroupItem value="b" label="B" />
       </RadioGroup>,
     );
-    expect(screen.getByRole('radio', { name: 'A' })).toHaveClass('size-4', 'rounded-full');
-    expect(screen.getByText('B').closest('label')).toHaveClass(
-      'has-[[data-checked]]:text-primary-text',
+    expect(screen.getByRole('radio', { name: 'A' })).toHaveClass('size-4.5', 'rounded-full');
+    expect(screen.getByText('B').closest('label')).toHaveClass('text-body');
+  });
+
+  it('uses the two-ring focus treatment', () => {
+    render(
+      <RadioGroup aria-label="Plan">
+        <RadioGroupItem value="a" aria-label="A" />
+      </RadioGroup>,
+    );
+    expect(screen.getByRole('radio').className).toContain(
+      'focus-visible:shadow-[0_0_0_2px_var(--surface),0_0_0_4px_var(--primary-highlight)]',
     );
   });
 

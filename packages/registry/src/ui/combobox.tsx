@@ -172,7 +172,7 @@ const comboboxGroupClasses = cn(
   controlClasses,
   'gap-1 pe-1.5',
   // The invalid flag sits on the inner input, so the group reads it with :has().
-  'has-[input[aria-invalid=true]]:border-danger has-[input[aria-invalid=true]]:focus-within:border-danger has-[input[aria-invalid=true]]:focus-within:ring-danger/20',
+  'has-[input[aria-invalid=true]]:border-danger has-[input[aria-invalid=true]]:focus-within:border-danger has-[input[aria-invalid=true]]:focus-within:shadow-[0_0_0_2px_var(--surface),0_0_0_4px_var(--danger)]',
 );
 
 interface ComboboxProps
@@ -310,7 +310,7 @@ function Combobox({
             aria-invalid={ariaInvalid}
             dir={hasText || selected ? 'auto' : undefined}
             data-slot="combobox-input"
-            className="text-control-input text-text-primary placeholder:text-text-muted h-full min-w-0 flex-1 bg-transparent outline-none disabled:cursor-not-allowed"
+            className="text-body text-text-primary placeholder:text-text-muted h-full min-w-0 flex-1 bg-transparent outline-none disabled:cursor-not-allowed"
           />
           {clearable ? (
             <ComboboxPrimitive.Clear

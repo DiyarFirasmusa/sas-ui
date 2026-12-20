@@ -41,9 +41,9 @@ describe('Textarea', () => {
         <Textarea aria-label="Large" size="lg" />
       </>,
     );
-    expect(screen.getByLabelText('Plain')).toHaveClass('min-h-24', 'py-3', 'h-auto', 'resize-y');
+    expect(screen.getByLabelText('Plain')).toHaveClass('min-h-24', 'py-2', 'h-auto', 'resize-none');
     expect(screen.getByLabelText('Plain')).toHaveAttribute('data-size', 'default');
-    expect(screen.getByLabelText('Large')).toHaveClass('min-h-28', 'py-3');
+    expect(screen.getByLabelText('Large')).toHaveClass('min-h-28', 'py-2');
   });
 
   it('works in Arabic with no axe violations', async () => {

@@ -62,6 +62,12 @@ const STATUS_TOKENS = [
   'danger-foreground',
   'info',
   'info-foreground',
+  'danger-solid',
+  'danger-hover',
+  'success-container',
+  'warning-container',
+  'danger-container',
+  'info-container',
 ] as const;
 
 const TAG_TOKENS = [
@@ -96,6 +102,7 @@ const NEUTRAL_TOKENS = [
 const SIDEBAR_TOKENS = [
   'sidebar',
   'sidebar-foreground',
+  'sidebar-muted-foreground',
   'sidebar-accent',
   'sidebar-accent-foreground',
   'sidebar-selected',
@@ -156,7 +163,7 @@ export const ALIAS_TOKENS: Record<string, CoreTokenName> = {
   border: 'stroke',
   input: 'stroke',
   'surface-border': 'stroke',
-  destructive: 'danger',
+  destructive: 'danger-solid',
   foreground: 'text-primary',
   card: 'surface',
   'card-foreground': 'text-primary',
@@ -195,15 +202,15 @@ export interface Geometry {
 }
 
 export const COMPACT_GEOMETRY: Geometry = {
-  controlHeight: '38px',
+  controlHeight: '40px',
   controlHeightLg: '44px',
   controlHeightSm: '32px',
   controlHeightXs: '28px',
-  inputHeight: '42px',
+  inputHeight: '40px',
   controlRadius: '10px',
   buttonPaddingX: '16px',
-  buttonFont: '600 13px / 19.5px var(--font-sans)',
-  inputFont: '400 13px / 19.5px var(--font-sans)',
+  buttonFont: '600 13px / 20px var(--font-sans)',
+  inputFont: '400 13px / 20px var(--font-sans)',
 };
 
 export const COMFORTABLE_GEOMETRY: Geometry = {
@@ -212,7 +219,7 @@ export const COMFORTABLE_GEOMETRY: Geometry = {
   controlHeightSm: '40px',
   controlHeightXs: '32px',
   inputHeight: '44px',
-  controlRadius: '12px',
+  controlRadius: '10px',
   buttonPaddingX: '20px',
   buttonFont: '500 16px / 1.2 var(--font-sans)',
   inputFont: '400 14px / 1.5 var(--font-sans)',

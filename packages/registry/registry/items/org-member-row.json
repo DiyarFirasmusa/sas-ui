@@ -1,0 +1,8 @@
+{
+  "name": "org-member-row",
+  "type": "ui",
+  "category": "data",
+  "title": "Org member row",
+  "description": "Row of a unit members table with avatar, name and id, position, job title and unit-head badge.",
+  "files": ["ui/org-member-row.tsx"]
+}

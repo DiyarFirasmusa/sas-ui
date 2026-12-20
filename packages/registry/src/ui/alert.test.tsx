@@ -24,7 +24,7 @@ describe('Alert', () => {
 
   it('defaults to info', () => {
     render(<Alert title="FYI" />);
-    expect(screen.getByRole('status')).toHaveClass('bg-tag-cyan-container');
+    expect(screen.getByRole('status')).toHaveClass('bg-info-container');
   });
 
   it('shows the action and lets the caller override the icon', () => {
@@ -72,7 +72,7 @@ describe('Alert look', () => {
   it('is a borderless 12px-radius tint with the tone container', () => {
     render(<Alert variant="danger" title="Failed" />);
     const alert = screen.getByRole('alert');
-    expect(alert).toHaveClass('rounded-lg', 'p-inline', 'bg-tag-red-container');
+    expect(alert).toHaveClass('rounded-md', 'px-row', 'bg-danger-container');
     expect(alert).not.toHaveClass('border');
   });
 });

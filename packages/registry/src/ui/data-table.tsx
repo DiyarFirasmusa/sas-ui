@@ -110,6 +110,8 @@ interface DataTableProps<TData> {
   onColumnVisibilityChange?: (visibility: VisibilityState) => void;
   /** Filters, search and other controls above the table. */
   toolbar?: ReactNode;
+  /** Row height: 56px by default, 44px compact. */
+  density?: 'default' | 'compact';
   stickyHeader?: boolean;
   stickyFirstColumn?: boolean;
   stickyLastColumn?: boolean;
@@ -183,6 +185,7 @@ function DataTable<TData>({
   columnVisibility: visibilityProp,
   onColumnVisibilityChange,
   toolbar,
+  density = 'default',
   stickyHeader = false,
   stickyFirstColumn = false,
   stickyLastColumn = false,
@@ -329,13 +332,20 @@ function DataTable<TData>({
       data-slot="data-table"
       data-embedded={embedded ? '' : undefined}
       className={cn(
-        'flex min-w-0 flex-col gap-row',
-        !embedded && 'rounded-modal border border-stroke bg-surface p-panel',
+        'flex min-w-0 flex-col',
+        embedded ? 'gap-row' : 'overflow-hidden rounded-lg border border-stroke bg-surface',
         className,
       )}
     >
-      {title ? <DataTableTitle title={title} count={pagination?.total ?? rows.length} /> : null}
+      {title ? (
+        <DataTableTitle
+          title={title}
+          count={pagination?.total ?? rows.length}
+          className={embedded ? undefined : 'px-row pt-row'}
+        />
+      ) : null}
       <DataTableTopBar
+        className={embedded ? undefined : 'px-row pt-row pb-inline min-h-0'}
         table={table}
         rows={rows}
         filename={exportFilename ?? caption ?? 'export'}
@@ -353,12 +363,16 @@ function DataTable<TData>({
           count={selectedRows.length}
           onClear={() => setSelection({})}
           labels={labelOverrides}
+          className={embedded ? undefined : 'mx-row mb-inline'}
         >
           {bulkActions(selectedRows)}
         </DataTableBulkBar>
       ) : null}
 
-      <div aria-hidden="true" className="rounded-pill h-0.5 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className={cn('rounded-pill h-0.5 overflow-hidden', !embedded && 'relative z-10 -mb-0.5')}
+      >
         {isRefetching ? (
           <div className="rounded-pill bg-primary h-full w-1/3 animate-pulse motion-reduce:animate-none" />
         ) : null}
@@ -366,6 +380,7 @@ function DataTable<TData>({
 
       <Table
         {...grid.tableProps}
+        density={density}
         stickyHeader={stickyHeader || grid.virtual !== null}
         aria-busy={isLoading || isRefetching || undefined}
         containerRef={grid.scrollRef}

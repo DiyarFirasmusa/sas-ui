@@ -159,7 +159,7 @@ function NotificationsMenu({
             className={cn(
               'tabular-nums',
               variant === 'hr' &&
-                'pointer-events-none absolute end-0.5 top-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-pill bg-danger px-[3px] text-[9px] leading-4 font-semibold text-danger-foreground',
+                'pointer-events-none absolute end-0.5 top-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-pill bg-danger-solid px-[3px] text-[9px] leading-4 font-semibold text-danger-foreground',
             )}
           >
             {shown}

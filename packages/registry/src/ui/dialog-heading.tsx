@@ -10,11 +10,11 @@ type DialogIconLayout = 'inline' | 'stacked';
 
 const TILE_TONE: Record<DialogIconTone, string> = {
   brand: 'bg-primary-light text-primary-text',
-  success: 'bg-tag-green-container text-tag-green',
-  warning: 'bg-tag-orange-container text-tag-orange',
-  danger: 'bg-tag-red-container text-tag-red',
-  info: 'bg-tag-blue-container text-tag-blue',
-  destructive: 'bg-tag-red-container text-tag-red',
+  success: 'bg-success-container text-success',
+  warning: 'bg-warning-container text-warning',
+  danger: 'bg-danger-container text-danger',
+  info: 'bg-info-container text-info',
+  destructive: 'bg-danger-container text-danger',
 };
 
 const GLYPH_TONE: Record<DialogIconTone, string> = {
@@ -38,7 +38,7 @@ function DialogIconTile({ icon, tone = 'brand' }: DialogIconProps) {
       data-slot="dialog-icon-tile"
       aria-hidden="true"
       className={cn(
-        'inline-flex size-11 shrink-0 items-center justify-center rounded-xl [&>svg]:size-5',
+        'inline-flex size-10 shrink-0 items-center justify-center rounded-md [&>svg]:size-5',
         TILE_TONE[tone],
       )}
     >
@@ -73,6 +73,7 @@ interface DialogHeadingProps {
   iconLayout?: DialogIconLayout;
   /** Keep room at the end edge for the corner close button. */
   reserveClose?: boolean;
+  className?: string;
 }
 
 /** Dialog header with an optional glyph beside or above the title and subtitle. */
@@ -83,6 +84,7 @@ function DialogHeading({
   iconTone = 'success',
   iconLayout = 'inline',
   reserveClose = false,
+  className,
 }: DialogHeadingProps) {
   return (
     <DialogHeader
@@ -91,10 +93,17 @@ function DialogHeading({
       className={cn(
         icon && iconLayout === 'inline' && 'flex-row items-start gap-inline',
         icon && iconLayout === 'stacked' && 'gap-row',
+        className,
       )}
     >
-      {icon ? <DialogIcon icon={icon} tone={iconTone} /> : null}
-      <div className="gap-field flex min-w-0 flex-col">
+      {icon ? (
+        iconLayout === 'stacked' ? (
+          <DialogIconTile icon={icon} tone={iconTone} />
+        ) : (
+          <DialogIcon icon={icon} tone={iconTone} />
+        )
+      ) : null}
+      <div className="flex min-w-0 flex-col gap-1">
         <DialogTitle>{title}</DialogTitle>
         {description ? <DialogDescription>{description}</DialogDescription> : null}
       </div>

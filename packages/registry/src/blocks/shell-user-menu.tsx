@@ -184,6 +184,8 @@ interface ShellUserMenuProps extends ShellAccountItemsProps {
   variant?: 'topbar' | 'sidebar' | 'compact';
   /** Sidebar variant only: render in the phone drawer but not on desktop. */
   drawerOnly?: boolean;
+  /** Sidebar variant only: a white round avatar with no chevron. */
+  plain?: boolean;
   className?: string;
 }
 
@@ -196,6 +198,7 @@ function ShellUserMenu({
   user,
   variant = 'compact',
   drawerOnly,
+  plain,
   className,
   ...items
 }: ShellUserMenuProps) {
@@ -222,6 +225,7 @@ function ShellUserMenu({
         subtitle={user.role ?? user.email}
         avatarSrc={user.avatarSrc}
         drawerOnly={drawerOnly}
+        plain={plain}
         className={className}
       >
         {menu}

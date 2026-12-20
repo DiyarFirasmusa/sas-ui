@@ -110,3 +110,20 @@ describe('Tabs', () => {
     await expectNoA11yViolations();
   });
 });
+
+describe('Tabs count', () => {
+  it('renders an optional count pill and none by default', () => {
+    render(
+      <Tabs defaultValue="a">
+        <TabsList aria-label="Counts">
+          <TabsTrigger value="a" count={12}>
+            Inbox
+          </TabsTrigger>
+          <TabsTrigger value="b">Sent</TabsTrigger>
+        </TabsList>
+      </Tabs>,
+    );
+    expect(screen.getByRole('tab', { name: /Inbox/ })).toHaveTextContent('12');
+    expect(document.querySelectorAll('[data-slot=tabs-count]')).toHaveLength(1);
+  });
+});

@@ -199,7 +199,7 @@ function MultiSelect({
           onBlur={handleBlur}
           className={cn(
             comboboxGroupClasses,
-            'h-auto min-h-control-input items-start py-1.5 ps-1.5',
+            'h-auto min-h-10 items-start py-1.5 ps-1.5',
             className,
           )}
         >

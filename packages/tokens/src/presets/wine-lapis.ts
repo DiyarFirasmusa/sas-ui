@@ -49,6 +49,12 @@ export const wineLapis: Preset = {
     'danger-foreground': '#ffffff',
     info: '#2b5c8a',
     'info-foreground': '#ffffff',
+    'danger-solid': '#a8323e',
+    'danger-hover': '#8f2b35',
+    'success-container': 'rgb(31 111 106 / 0.09)',
+    'warning-container': 'rgb(122 90 0 / 0.09)',
+    'danger-container': 'rgb(168 50 62 / 0.09)',
+    'info-container': 'rgb(43 92 138 / 0.09)',
     // tags
     'tag-green': '#1f6f6a',
     'tag-green-container': 'rgb(31 111 106 / 0.09)',
@@ -77,6 +83,7 @@ export const wineLapis: Preset = {
     // sidebar
     sidebar: '#12294a',
     'sidebar-foreground': '#e8eef7',
+    'sidebar-muted-foreground': '#9da9ba',
     'sidebar-accent': '#1f3a63',
     'sidebar-accent-foreground': '#ffffff',
     'sidebar-selected': '#2c4d7c',
@@ -139,6 +146,12 @@ export const wineLapis: Preset = {
     'danger-foreground': '#0c1522',
     info: '#6ea8dc',
     'info-foreground': '#0c1522',
+    'danger-solid': '#ef7a85',
+    'danger-hover': '#cb6871',
+    'success-container': 'rgb(79 179 171 / 0.09)',
+    'warning-container': 'rgb(233 185 73 / 0.09)',
+    'danger-container': 'rgb(240 134 143 / 0.09)',
+    'info-container': 'rgb(127 178 227 / 0.09)',
     // tags
     'tag-green': '#4fb3ab',
     'tag-green-container': 'rgb(79 179 171 / 0.09)',
@@ -167,6 +180,7 @@ export const wineLapis: Preset = {
     // sidebar
     sidebar: '#0f2240',
     'sidebar-foreground': '#e8eef7',
+    'sidebar-muted-foreground': '#9ca7b7',
     'sidebar-accent': '#1b3358',
     'sidebar-accent-foreground': '#ffffff',
     'sidebar-selected': '#2c4d7c',

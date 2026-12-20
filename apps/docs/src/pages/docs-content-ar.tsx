@@ -32,7 +32,7 @@ export const DOCS_AR: Partial<Record<DocSlug, DocPage>> = {
             البحث.
           </li>
           <li>
-            <strong>السمة كبيانات.</strong> نحو 78 token للألوان، وأربع سمات جاهزة، مع فحص WCAG AA في
+            <strong>السمة كبيانات.</strong> نحو 85 token للألوان، وست سمات جاهزة، مع فحص WCAG AA في
             الوضعين الفاتح والداكن.
           </li>
           <li>
@@ -120,7 +120,7 @@ export const DOCS_AR: Partial<Record<DocSlug, DocPage>> = {
   },
   theming: {
     title: 'السمات',
-    description: 'عقد للـ tokens، وأربع سمات جاهزة، وتبديل أثناء التشغيل.',
+    description: 'عقد للـ tokens، وست سمات جاهزة، وتبديل أثناء التشغيل.',
     body: (
       <>
         <P>
@@ -141,7 +141,13 @@ export const DOCS_AR: Partial<Record<DocSlug, DocPage>> = {
             <Code>inventory</Code> — خمري دافئ على فحمي.
           </li>
           <li>
-            <Code>hr</Code> — برقوقي مع ذهبي وشريط جانبي برقوقي غامق.
+            <Code>hr</Code> — برقوقي مع لمسة ذهبية في الشريط الجانبي.
+          </li>
+          <li>
+            <Code>accounts</Code> — تركوازي داكن مع لمسة نعناعية في الشريط الجانبي.
+          </li>
+          <li>
+            <Code>sso</Code> — أزرق لازوردي على فحمي مع لمسة سماوية.
           </li>
         </Ul>
         <P>

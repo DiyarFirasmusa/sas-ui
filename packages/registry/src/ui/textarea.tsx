@@ -63,7 +63,7 @@ function Textarea({
           className={cn(
             controlClasses,
             // The multi-line control grows with its content instead of holding the input height.
-            'field-sizing-content h-auto min-h-24 resize-y items-start py-3',
+            'field-sizing-content h-auto min-h-24 resize-none items-start py-2',
             size === 'lg' && 'min-h-28',
             className,
           )}
