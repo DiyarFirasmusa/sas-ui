@@ -40,7 +40,7 @@ export function Save() {
 ```
 
 ```html
-<html lang="ar" dir="rtl" data-preset="sso">
+<html lang="ar" dir="rtl" data-preset="hr">
 ```
 
 Whole pages come as **blocks**: `sas-ui add dashboard-01 list-page-01 shell-01 login-02` (see the Blocks section

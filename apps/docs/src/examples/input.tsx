@@ -34,14 +34,14 @@ function System({ preset, title }: { preset: 'inventory' | 'hr'; title: string }
 
 export const examples: Example[] = [
   {
-    title: 'Geometry: compact and comfortable',
+    title: 'Geometry: the same in every preset',
     description:
       'Inputs, selects and textareas are 40px tall with a 10px radius, 12px inline padding and 14px text in both presets. Focus draws the highlight border and a 3px ring, invalid swaps the border to danger, disabled greys the fill.',
     wide: true,
     render: () => (
       <div className="gap-row grid w-full md:grid-cols-2">
-        <System preset="inventory" title="Compact (inventory, tourism)" />
-        <System preset="hr" title="Comfortable (hr)" />
+        <System preset="inventory" title="inventory" />
+        <System preset="hr" title="hr" />
       </div>
     ),
   },

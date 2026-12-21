@@ -42,7 +42,7 @@ function writeStored(key: string, value: string): void {
 }
 
 export function DocsSettingsProvider({ children }: { children: ReactNode }) {
-  const [preset, setPreset] = useState(() => getStoredPreset('sso'));
+  const [preset, setPreset] = useState(() => getStoredPreset('hr'));
   const [mode, setMode] = useState<ColorMode>(() => getStoredMode());
   const [locale, setLocale] = useState<Locale>(() =>
     readStored('sas-ui:lang') === 'ar' ? 'ar' : 'en',

@@ -8,7 +8,7 @@ All notable changes are recorded here. The format follows
 
 ### Removed
 
-- The legacy `neutral` and `wine-lapis` presets. Four presets remain, one per ERP Core Figma system (`inventory`, `hr`, `accounts`, `sso`); `sso` is the new default for `sas-ui init`, the docs and the theme provider examples. Projects that pinned `neutral` or `wine-lapis` must pick one of the four.
+- The legacy `neutral` and `wine-lapis` presets. Four presets remain, one per ERP Core Figma system (`inventory`, `hr`, `accounts`, `sso`); `hr` is the new default for `sas-ui init`, the docs and the theme provider examples. Projects that pinned `neutral` or `wine-lapis` must pick one of the four.
 
 ### Added (Figma "ERP Core — Design System" alignment)
 

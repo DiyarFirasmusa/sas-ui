@@ -1,11 +1,10 @@
-import { COMFORTABLE_GEOMETRY, type Preset } from '../token-names.ts';
+import type { Preset } from '../token-names.ts';
 
 export const hr: Preset = {
   name: 'hr',
   label: { en: 'HR', ar: 'الموارد البشرية' },
   description: 'Plum with a gold sidebar accent — ERP Core Figma, HR system.',
   radius: '1rem',
-  geometry: COMFORTABLE_GEOMETRY,
   light: {
     background: '#f5f6f8',
     surface: '#ffffff',
