@@ -11,8 +11,6 @@ function header(openMobile = vi.fn(), locale: 'en' | 'ar' = 'en') {
     <SidebarContext
       value={{
         inShell: true,
-        collapsed: false,
-        setCollapsed: () => {},
         variant: 'desktop',
         mobileOpen: false,
         openMobile,

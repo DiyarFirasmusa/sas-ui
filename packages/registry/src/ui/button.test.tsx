@@ -108,8 +108,8 @@ describe('Button', () => {
     expect(get('Xs')).toHaveClass('h-control-xs', 'px-inline', 'text-label');
     expect(get('Sm')).toHaveClass('h-control-sm', 'gap-tight', 'px-inline', 'text-label');
     expect(get('Lg')).toHaveClass('h-control-lg');
-    expect(get('Lg').className).toContain('px-[calc(var(--control-px,16px)+4px)]');
-    expect(get('Icon').className).toContain('size-[min(calc(var(--control-h,40px)+2px)');
+    expect(get('Lg').className).toContain('px-[calc(var(--control-px,20px)+4px)]');
+    expect(get('Icon').className).toContain('size-[min(calc(var(--control-h,44px)+2px)');
     expect(get('Icon xs')).toHaveClass('size-control-xs', 'px-0');
     expect(get('Icon sm')).toHaveClass('size-control-sm', 'px-0');
     expect(get('Icon lg')).toHaveClass('size-control-lg', 'px-0');

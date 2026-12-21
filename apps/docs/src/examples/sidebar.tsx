@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { BuildingIcon, HomeIcon, InboxIcon, SettingsIcon, UserIcon } from '@/components/ui/icons';
-import { Sidebar, SidebarBrand, SidebarContent, SidebarFooter } from '@/components/ui/sidebar';
+import { Sidebar, SidebarBrand, SidebarContent } from '@/components/ui/sidebar';
 import { SidebarNav } from '@/components/ui/sidebar-nav';
 import { SidebarTenant } from '@/components/ui/sidebar-tenant';
 import { filterNavItems, type NavItem } from '@/lib/nav-utils';
@@ -53,15 +53,7 @@ const items: NavItem[] = [
   },
 ];
 
-function Demo({
-  rail = false,
-  arabic = false,
-  hr = false,
-}: {
-  rail?: boolean;
-  arabic?: boolean;
-  hr?: boolean;
-}) {
+function Demo({ arabic = false, preset }: { arabic?: boolean; preset?: string }) {
   const [path, setPath] = useState('/sales/orders');
   const data = arabic
     ? items.map((item) => ({
@@ -78,15 +70,11 @@ function Demo({
     : items;
   return (
     <div
-      data-preset-scope={hr ? 'hr' : undefined}
+      data-preset-scope={preset}
       className="border-stroke flex h-[28rem] overflow-hidden rounded-lg border"
     >
-      <Sidebar collapsed={rail} variant={hr ? 'hr' : undefined} className="h-full">
-        <SidebarBrand
-          title="SAS Suite"
-          subtitle={hr ? undefined : 'Admin'}
-          logo={<BuildingIcon className="size-6" />}
-        />
+      <Sidebar className="h-full">
+        <SidebarBrand title="SAS Suite" logo={<BuildingIcon className="size-6" />} />
         <SidebarTenant
           label={arabic ? 'مساحة العمل' : 'Workspace'}
           name={arabic ? 'المستودع الرئيسي' : 'Main depot'}
@@ -109,12 +97,6 @@ function Demo({
             )}
           />
         </SidebarContent>
-        {hr ? null : (
-          <SidebarFooter
-            status={arabic ? 'كل الأنظمة تعمل' : 'All systems operational'}
-            version="v1.0.0"
-          />
-        )}
       </Sidebar>
       <div className="p-row text-b2 text-text-muted flex-1">Current path: {path}</div>
     </div>
@@ -125,23 +107,16 @@ export const examples: Example[] = [
   {
     title: 'Data-driven navigation',
     description:
-      'Groups open around the active page, badges cap at 99+, disabled items are not links. renderLink lets any router draw the links.',
+      'Groups become flat sections under small headings, badges cap at 99+, disabled items are not links. renderLink lets any router draw the links.',
     wide: true,
     render: () => <Demo />,
   },
   {
-    title: 'Icon rail',
+    title: 'Same sidebar, hr preset',
     description:
-      'The 64px rail: every icon has a name tooltip on the inline-end side; a group icon expands the sidebar. Hover or tab to an icon.',
+      'The identical sidebar painted by the hr preset: only the colours change, never the sizes.',
     wide: true,
-    render: () => <Demo rail />,
-  },
-  {
-    title: 'HR layout',
-    description:
-      '`variant="hr"` inside `data-preset-scope="hr"`: a fixed deep plum column, the tenant as an info card, groups as flat sections with the gold current page.',
-    wide: true,
-    render: () => <Demo hr />,
+    render: () => <Demo preset="hr" />,
   },
   {
     title: 'Arabic labels',

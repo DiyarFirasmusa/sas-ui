@@ -9,31 +9,30 @@ The geometry and colours come from the **ERP Core design system** Figma file (fr
 Accounts, SSO), which was built from the owner's dashboards. Where Figma and a stock shadcn component disagree,
 Figma wins. The dashboards' own code is the second reference:
 
-| System          | Apps                                                                           | Sheets and components                                                                                                                                                                      |
-| --------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Compact**     | `erp-Inventory-frontend`, `erp-tourism-react` (their CSS sheets are identical) | `src/style/{button,input,select,badge,tabs,steps,pagination,actions,topbar,attachments,datepicker}.css`, `tokens-type.css`, `src/layout/dashboard/**`                                      |
-| **Comfortable** | `erp-hr-frontend`                                                              | the same file names under its `src/style` (larger buttons, HR palette), `src/layout/dashboard/sidebar/components/{sidebar,sidebar-nav,sidebar-tenant,sidebar-user,sidebar-info-card}.tsx` |
+| System              | Apps              | Sheets and components                                                                                                                                                                     |
+| ------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **All (reference)** | `erp-hr-frontend` | the same file names under its `src/style` (larger buttons, HR palette), `src/layout/dashboard/sidebar/components/{sidebar,sidebar-nav,sidebar-tenant,sidebar-user,sidebar-info-card}.tsx` |
 
 All paths are under `/Users/diyarfiras/Desktop/project/SAS/`.
 
 ## Presets
 
 Four presets ship in `@sas-ui/tokens`, one per ERP Core Figma system: `hr` (the default), `inventory`, `accounts` and `sso`.
-Each is data: a light and a dark map of the 85 core tokens, a base `--radius`, and optionally a geometry. Every preset uses the same compact geometry, so sizes never change between presets.
+Each is data: a light and a dark map of the 85 core tokens, a base `--radius`, and optionally a geometry override. Every preset uses the `hr` geometry and layout (the approved reference), so sizes and layout never change between presets: only the colours differ.
 
-## Geometry (data, per preset)
+## Geometry (one for every preset)
 
 | Token                 | All presets                  | Utility                           |
 | --------------------- | ---------------------------- | --------------------------------- |
-| button height         | 40px (lg 44 · sm 32 · xs 28) | `h-control`, `h-control-lg/sm/xs` |
-| input / select height | 40px                         | `h-control-input`                 |
+| button height         | 44px (lg 52 · sm 40 · xs 32) | `h-control`, `h-control-lg/sm/xs` |
+| input / select height | 44px                         | `h-control-input`                 |
 | control radius        | 10px                         | `rounded-control`                 |
-| button padding        | 16px                         | `px-control-x`                    |
-| button font           | 600 13/20                    | `text-control`                    |
-| field font            | 400 13/20                    | `text-control-input`              |
+| button padding        | 20px                         | `px-control-x`                    |
+| button font           | 500 16/1.2                   | `text-control`                    |
+| field font            | 400 14/1.5                   | `text-control-input`              |
 
-Components never hardcode these numbers: they use the utilities above, so a preset (or a project) changes the geometry in
-one place (`Preset.geometry`, see `packages/tokens/src/token-names.ts`).
+Components never hardcode these numbers: they use the utilities above, so the geometry changes in
+one place (`DEFAULT_GEOMETRY`, with an optional `Preset.geometry` override, see `packages/tokens/src/token-names.ts`).
 
 Fixed shape roles shared by all presets: `rounded-modal` 20px, `rounded-nav` 12px (nav items, org cards), `rounded-md` 10px
 (chips, icon tiles), `rounded-pill`. Dialog widths: sm 440, md 560, lg 720.
@@ -44,8 +43,9 @@ Fixed shape roles shared by all presets: `rounded-modal` 20px, `rounded-nav` 12p
   type ramp (`text-h1…`, `text-b1…`), radii (`rounded-control`, `rounded-modal`, `rounded-pill`, `rounded-nav`).
 - Interaction states follow the apps: hover = a tinted surface, focus = a 2px outline (buttons) or a 3px glow (fields),
   invalid = danger border, disabled = `disabled-container` + inactive text.
-- Layout components follow the apps' dashboard shell: the sidebar (brand header, grouped accordion nav, rail with
-  tooltips, footer user card with no divider above it), the top bar (title, notifications, language, theme, user), cards at `--radius`, tables with
-  the 11px header style.
+- Layout components follow the apps' dashboard shell: a fixed sidebar column (brand header, tenant
+  info card, flat navigation sections, footer user card with no divider above it), the blurred top bar (title, notifications,
+  language, theme, user), cards at `--radius`, tables with the 11px header style. There is one layout; presets only change
+  colours.
 - shadcn is a reference for _API shape and docs structure only_. If a library component looks like a stock shadcn
   component, it is a bug against this document.

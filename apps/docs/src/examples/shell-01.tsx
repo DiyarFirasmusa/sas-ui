@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Shell01, type Shell01Props } from '@/components/blocks/shell-01';
+import { Shell01 } from '@/components/blocks/shell-01';
 import type { RenderNavLink } from '@/components/ui/sidebar-nav';
 import { directionOf, LocaleProvider, type Locale } from '@/lib/locale';
 import type { ColorMode } from '@/lib/theme';
@@ -26,17 +26,14 @@ interface DemoProps {
   locale: Locale;
   /** Preset painted on this subtree only, whatever the docs page uses. */
   preset: string;
-  variant?: Shell01Props['variant'];
-  userPlacement?: Shell01Props['userPlacement'];
-  topbarVariant?: Shell01Props['topbarVariant'];
 }
 
 /**
  * One full-page shell: pinned to a language (so left-to-right and
  * right-to-left sit side by side) and painted by one preset through
- * `data-preset-scope`, so the HR sidebar can be shown beside the navy one.
+ * `data-preset-scope`, so every preset can be shown with the same props.
  */
-function ShellDemo({ locale, preset, variant, userPlacement, topbarVariant }: DemoProps) {
+function ShellDemo({ locale, preset }: DemoProps) {
   const [path, setPath] = useState('/customers');
   const [mode, setMode] = useState<ColorMode>('light');
   const [lang, setLang] = useState<Locale>(locale);
@@ -60,11 +57,7 @@ function ShellDemo({ locale, preset, variant, userPlacement, topbarVariant }: De
         className="bg-background text-text-primary"
       >
         <Shell01
-          variant={variant}
-          userPlacement={userPlacement}
-          topbarVariant={topbarVariant}
           title={TITLES[lang]}
-          version="v1.4.0"
           currentPath={path}
           renderLink={renderLink}
           onNavigate={(item) => {
@@ -96,45 +89,45 @@ function systemExample(title: string, props: SystemExampleProps): Example {
   };
 }
 
+const SAME_SHELL =
+  'The same shell and the same props as every other preset: a fixed 248px sidebar with the tenant info card and flat sections, the 64px blurred top bar with search, theme switch, language button, notifications and the account chip. Only the colours change.';
+
 export const examples: Example[] = [
   {
     fullBleed: true,
-    title: 'Compact dashboard, LTR',
-    description:
-      'The SSO dashboard: navy sidebar with brand row and rail toggle, workspace card, grouped accordion navigation, status footer; the 72px bar with search, theme switch, language menu, notifications and the account chip. A page header, KPI tiles and a panel fill the content.',
+    title: 'SSO preset, LTR',
+    description: SAME_SHELL,
     wide: true,
     render: () => <ShellDemo locale="en" preset="sso" />,
   },
   {
     fullBleed: true,
-    title: 'Compact dashboard, RTL',
+    title: 'SSO preset, RTL',
     description:
-      'The same shell in Arabic: the sidebar moves to the right edge, rail tooltips open towards the page, icons mirror, nothing else changes.',
+      'The same shell in Arabic: the sidebar moves to the right edge and icons mirror, nothing else changes.',
     wide: true,
     render: () => <ShellDemo locale="ar" preset="sso" />,
   },
   {
     fullBleed: true,
-    title: 'Compact dashboard, inventory preset',
-    description:
-      'The inventory dashboard: a white sidebar with a wine selected item and the bar on the page surface (`topbarVariant="surface"`).',
+    title: 'Inventory preset',
+    description: `${SAME_SHELL} Painted by the inventory preset.`,
     wide: true,
-    render: () => <ShellDemo locale="en" preset="inventory" topbarVariant="surface" />,
+    render: () => <ShellDemo locale="en" preset="inventory" />,
   },
   {
     fullBleed: true,
-    title: 'HR dashboard, hr preset',
-    description:
-      'The HR dashboard through `data-preset-scope="hr"` and `variant="hr"`: a fixed deep plum column with the logo, a tenant info card and flat sections with a gold current page, the blurred 62px bar with a title accent. The account sits in the top bar on desktop and in the drawer on phones.',
+    title: 'HR preset',
+    description: `${SAME_SHELL} Painted by the hr preset, the reference system. The account sits in the top bar on desktop and in the drawer on phones.`,
     wide: true,
-    render: () => <ShellDemo locale="en" preset="hr" variant="hr" />,
+    render: () => <ShellDemo locale="en" preset="hr" />,
   },
   {
     fullBleed: true,
-    title: 'HR dashboard, RTL',
-    description: 'The HR shell in Arabic, with the plum column on the right.',
+    title: 'Accounts preset',
+    description: `${SAME_SHELL} Painted by the accounts preset.`,
     wide: true,
-    render: () => <ShellDemo locale="ar" preset="hr" variant="hr" />,
+    render: () => <ShellDemo locale="en" preset="accounts" />,
   },
   systemExample('SSO, list page, light', { system: 'sso', locale: 'ar' }),
   systemExample('Accounts, list page, light', { system: 'accounts', locale: 'ar' }),

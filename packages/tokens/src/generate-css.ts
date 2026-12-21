@@ -1,5 +1,5 @@
 import { ALIAS_TOKENS, CORE_TOKEN_NAMES } from './token-names.ts';
-import { COMPACT_GEOMETRY, type Geometry, type Preset, type ThemeTokens } from './token-names.ts';
+import { DEFAULT_GEOMETRY, type Geometry, type Preset, type ThemeTokens } from './token-names.ts';
 
 export type PresetScope =
   /** Unscoped `:root` / `.dark` — the single preset of a project. */
@@ -52,7 +52,7 @@ export function presetToCss(preset: Preset, scope: PresetScope): string {
     `${light} {`,
     '  color-scheme: light;',
     `  --radius: ${preset.radius};`,
-    geometryDeclarations(preset.geometry ?? COMPACT_GEOMETRY),
+    geometryDeclarations(preset.geometry ?? DEFAULT_GEOMETRY),
     declarations(preset.light, '  '),
     '}',
     '',

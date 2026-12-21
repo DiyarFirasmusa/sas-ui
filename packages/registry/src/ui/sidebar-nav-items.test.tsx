@@ -1,18 +1,12 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import {
-  containsActive,
-  CountBadge,
-  NavNode,
-  type NavContext,
-} from '@/components/ui/sidebar-nav-items';
+import { CountBadge, NavNode, type NavContext } from '@/components/ui/sidebar-nav-items';
 import type { NavItem } from '@/lib/nav-utils';
 import { expectNoA11yViolations } from '@/test/a11y';
 
 function context(overrides: Partial<NavContext> = {}): NavContext {
   return {
-    layout: 'default',
     activeId: null,
     exactActive: true,
     expanded: [],
@@ -34,12 +28,6 @@ const group: NavItem = {
 };
 
 describe('sidebar nav rows', () => {
-  it('finds an active page below a group', () => {
-    expect(containsActive(group, 'orders')).toBe(true);
-    expect(containsActive(group, 'other')).toBe(false);
-    expect(containsActive(group, null)).toBe(false);
-  });
-
   it('draws a count pill that caps at 99+ and hides at zero', () => {
     const { rerender } = render(<CountBadge count={120} />);
     expect(screen.getByText('99+')).toHaveClass(
@@ -61,7 +49,6 @@ describe('sidebar nav rows', () => {
     expect(screen.getByRole('link', { name: /Sales/ })).toHaveAttribute('href', '/sales');
     const toggle = screen.getByRole('button', { name: 'Toggle Sales' });
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    expect(toggle.parentElement).toHaveClass('bg-sidebar-accent');
     await userEvent.click(toggle);
     expect(ctx.onToggle).toHaveBeenCalledWith('sales');
     expect(screen.getByRole('link', { name: /Orders/ })).toBeInTheDocument();
@@ -81,6 +68,26 @@ describe('sidebar nav rows', () => {
       </ul>,
     );
     expect(screen.getByRole('link', { name: /Sales/ })).toHaveTextContent('1');
+  });
+
+  it('draws every row flat: 40px, with the current page on the accent', () => {
+    render(
+      <ul>
+        <NavNode
+          item={{ id: 'a', label: 'Alpha', href: '/a' }}
+          depth={0}
+          context={context({ activeId: 'a' })}
+        />
+        <NavNode item={{ id: 'b', label: 'Beta', href: '/b' }} depth={0} context={context()} />
+      </ul>,
+    );
+    expect(screen.getByRole('link', { name: 'Alpha' })).toHaveClass(
+      'h-10',
+      'text-h5',
+      'bg-sidebar-accent',
+    );
+    expect(screen.getByRole('link', { name: 'Beta' })).toHaveClass('h-10', 'text-h5');
+    expect(screen.getByRole('link', { name: 'Beta' })).not.toHaveClass('bg-sidebar-accent');
   });
 
   it('renders an item without a link as non-interactive text', () => {

@@ -17,12 +17,11 @@ import { BuildingIcon } from '@/components/ui/icons';
 import { SidebarBrand, SidebarContent, SidebarFooter } from '@/components/ui/sidebar';
 import { SidebarNav, type RenderNavLink } from '@/components/ui/sidebar-nav';
 import { SidebarTenant } from '@/components/ui/sidebar-tenant';
-import { Topbar, type TopbarVariant } from '@/components/ui/topbar';
+import { Topbar } from '@/components/ui/topbar';
 import { TopbarLanguageMenu, TopbarThemeSwitch } from '@/components/ui/topbar-actions';
 import { useLabels, useLocale, type Locale, type Messages } from '@/lib/locale';
 import type { NavItem } from '@/lib/nav-utils';
 import type { ColorMode } from '@/lib/theme';
-import { cn } from '@/lib/utils';
 
 const messages: Messages<'brand' | 'pages'> = {
   en: { brand: 'SAS Suite', pages: 'Pages' },
@@ -32,14 +31,6 @@ const messages: Messages<'brand' | 'pages'> = {
 /** Default logo: a bare glyph in the sidebar's text colour, as in the dashboards. */
 function BrandMark() {
   return <BuildingIcon className="size-6" />;
-}
-
-/** Search trigger dressed for the bar it sits in: a translucent veil on the sidebar-coloured bar. */
-function searchClass(look: TopbarVariant): string {
-  return cn(
-    look === 'sidebar' &&
-      'border-transparent bg-sidebar-foreground/8 text-sidebar-foreground/70 hover:bg-sidebar-foreground/16 hover:text-sidebar-foreground',
-  );
 }
 
 interface Shell01Props extends Omit<AppShellProps, 'sidebar' | 'topbar' | 'children' | 'title'> {
@@ -53,20 +44,13 @@ interface Shell01Props extends Omit<AppShellProps, 'sidebar' | 'topbar' | 'child
   renderLink?: RenderNavLink;
   /** Product mark and name at the top of the sidebar. */
   brand?: { logo?: ReactNode; title: ReactNode; subtitle?: ReactNode };
-  /**
-   * The workspace, warehouse or tenant under the brand: a tinted card (the HR
-   * layout shows the info card). `false` leaves it out.
-   */
-  workspace?: { label: string; name: string; detail?: string; icon?: ReactNode } | false;
-  /** Status line of the sidebar footer; `false` hides it. Not shown in the `hr` layout. */
-  status?: string | false;
-  /** Version shown at the end of the status line. */
-  version?: string;
+  /** The workspace, warehouse or tenant under the brand, as an info card. `false` leaves it out. */
+  workspace?: { label: string; name: string; detail?: string } | false;
   user?: ShellUser;
   /**
-   * Where the account menu lives: the top bar, as in the dashboards, or a
-   * block at the bottom of the sidebar. With the `hr` variant the sidebar
-   * block also appears in the phone drawer, where the top bar is hidden.
+   * Where the account menu lives: the top bar or a block at the bottom of the
+   * sidebar. The sidebar block also appears in the phone drawer, where the top
+   * bar is hidden.
    */
   userPlacement?: 'topbar' | 'sidebar';
   onProfile?: () => void;
@@ -86,19 +70,15 @@ interface Shell01Props extends Omit<AppShellProps, 'sidebar' | 'topbar' | 'child
   title?: ReactNode;
   /** Extra controls in the topbar, before search and notifications. */
   actions?: ReactNode;
-  /** Look of the top bar; by default it follows `variant`. */
-  topbarVariant?: TopbarVariant;
   children: ReactNode;
 }
 
 /**
- * The dashboards' application layout: a collapsible sidebar (brand, workspace
- * card, grouped accordion navigation with icons, status footer; a drawer on
- * phones) and a top bar with title, command palette (⌘K / Ctrl+K), theme and
- * language controls, a notification bell and the account chip. `variant="hr"`
- * switches to the HR structure: fixed column, tenant info card, flat sections.
- * `children` is the page. Every list and handler is a prop with a sample
- * default.
+ * The application layout: a fixed sidebar (brand, tenant info card, flat
+ * navigation sections; a drawer on phones) and a top bar with title, command
+ * palette (⌘K / Ctrl+K), theme and language controls, a notification bell and
+ * the account chip. `children` is the page. Every list and handler is a prop
+ * with a sample default.
  */
 function Shell01({
   items,
@@ -108,8 +88,6 @@ function Shell01({
   renderLink,
   brand,
   workspace,
-  status,
-  version,
   user,
   userPlacement = 'topbar',
   onProfile,
@@ -124,21 +102,16 @@ function Shell01({
   onCommandSelect,
   title,
   actions,
-  topbarVariant,
-  variant = 'default',
   mobileBrand,
   children,
   ...shellProps
 }: Shell01Props) {
   const labels = useLabels(messages);
   const { locale } = useLocale();
-  const hr = variant === 'hr';
-  const look = topbarVariant ?? (hr ? 'hr' : 'sidebar');
   const navItems = items ?? sampleNav(locale);
   const account = user ?? sampleUser(locale);
   const sample = sampleWorkspace(locale);
   const tenant = workspace === undefined ? sample : workspace;
-  const statusText = status === undefined ? sample.status : status;
   const searchItems = [
     ...navSearchItems(navItems, labels.pages),
     ...(commands ?? sampleCommands(locale)),
@@ -158,7 +131,6 @@ function Shell01({
   return (
     <AppShell
       {...shellProps}
-      variant={variant}
       mobileBrand={
         mobileBrand ?? (
           <>
@@ -182,39 +154,27 @@ function Shell01({
               renderLink={renderLink}
             />
           </SidebarContent>
-          <SidebarFooter
-            status={hr || statusText === false ? undefined : statusText}
-            version={version}
-            className="empty:hidden"
-          >
-            {userInSidebar || hr ? (
-              <ShellUserMenu
-                variant="sidebar"
-                user={account}
-                drawerOnly={!userInSidebar}
-                onProfile={onProfile}
-                onSignOut={onSignOut}
-                // The phone drawer has no top bar in the HR layout, so it carries these entries.
-                onLocaleChange={hr ? onLocaleChange : undefined}
-                mode={mode}
-                onModeChange={hr ? onModeChange : undefined}
-              />
-            ) : null}
+          <SidebarFooter className="empty:hidden">
+            <ShellUserMenu
+              variant="sidebar"
+              user={account}
+              drawerOnly={!userInSidebar}
+              onProfile={onProfile}
+              onSignOut={onSignOut}
+              onLocaleChange={onLocaleChange}
+              mode={mode}
+              onModeChange={onModeChange}
+            />
           </SidebarFooter>
         </>
       }
       topbar={
         <Topbar
-          variant={look}
           title={title}
           actions={
             <>
               {actions}
-              <ShellSearch
-                items={searchItems}
-                onSelect={selectCommand}
-                className={searchClass(look)}
-              />
+              <ShellSearch items={searchItems} onSelect={selectCommand} />
               {onModeChange ? (
                 <TopbarThemeSwitch mode={mode ?? 'system'} onModeChange={onModeChange} />
               ) : null}

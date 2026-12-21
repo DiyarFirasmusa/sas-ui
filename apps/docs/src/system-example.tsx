@@ -302,7 +302,6 @@ function SystemExampleView({
     <>
       <AppShell
         mainClassName="md:p-0"
-        hideCollapseButton
         sidebar={
           <>
             <SidebarBrand logo={<BuildingIcon className="size-6" />} title={info.brand} />
@@ -320,7 +319,6 @@ function SystemExampleView({
         }
         topbar={
           <Topbar
-            variant="surface"
             leading={
               <div className="relative w-50">
                 <SearchIcon className="text-text-secondary pointer-events-none absolute inset-s-3 top-1/2 size-4 -translate-y-1/2" />

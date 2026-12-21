@@ -2,7 +2,6 @@ import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { NotificationsMenu, type NotificationItem } from '@/components/ui/notifications-menu';
-import { TopbarContext, type TopbarVariant } from '@/components/ui/topbar';
 import { expectNoA11yViolations } from '@/test/a11y';
 import { renderWithLocale } from '@/test/render';
 
@@ -13,22 +12,16 @@ const items: NotificationItem[] = [
 
 function menu(
   props: Partial<React.ComponentProps<typeof NotificationsMenu>> = {},
-  variant: TopbarVariant = 'sidebar',
   locale: 'en' | 'ar' = 'en',
 ) {
-  return renderWithLocale(
-    <TopbarContext value={variant}>
-      <NotificationsMenu notifications={items} {...props} />
-    </TopbarContext>,
-    { locale },
-  );
+  return renderWithLocale(<NotificationsMenu notifications={items} {...props} />, { locale });
 }
 
 describe('NotificationsMenu', () => {
   it('names the bell with the unread count and shows it beside the icon', () => {
     menu();
     const bell = screen.getByRole('button', { name: 'Notifications, 1 unread' });
-    expect(bell).toHaveClass('min-h-10', 'rounded-md');
+    expect(bell).toHaveClass('size-9', 'rounded-md');
     expect(within(bell).getByText('1')).toHaveAttribute('data-slot', 'notifications-count');
   });
 
@@ -41,9 +34,8 @@ describe('NotificationsMenu', () => {
     expect(screen.getByText('99+')).toBeInTheDocument();
   });
 
-  it('floats the count as a danger badge on the hr icon button', () => {
-    menu({}, 'hr');
-    expect(screen.getByRole('button')).toHaveClass('size-9');
+  it('floats the count as a danger badge on the icon button', () => {
+    menu();
     expect(document.querySelector('[data-slot="notifications-count"]')).toHaveClass(
       'bg-danger-solid',
       'absolute',
@@ -98,7 +90,7 @@ describe('NotificationsMenu', () => {
   });
 
   it('renders Arabic labels', async () => {
-    menu({}, 'sidebar', 'ar');
+    menu({}, 'ar');
     const bell = screen.getByRole('button', { name: 'الإشعارات، 1 غير مقروء' });
     await userEvent.click(bell);
     expect(await screen.findByText('الإشعارات (1 غير مقروء)')).toBeInTheDocument();

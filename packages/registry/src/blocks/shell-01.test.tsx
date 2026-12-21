@@ -37,7 +37,6 @@ describe('Shell01', () => {
         <p>content</p>
       </Shell01>,
     );
-    await userEvent.click(screen.getByRole('button', { name: /Group/ }));
     const beta = await screen.findByRole('link', { name: 'Beta' });
     beta.addEventListener('click', (event) => event.preventDefault());
     await userEvent.click(beta);
@@ -100,25 +99,23 @@ describe('Shell01', () => {
     expect(onSignOut).toHaveBeenCalledOnce();
   });
 
-  it('shows the workspace card and the status line, and can leave them out', () => {
+  it('shows the tenant info card and can leave it out', () => {
     const { unmount } = renderWithLocale(
-      <Shell01 version="v2.1.0">
+      <Shell01>
         <p>content</p>
       </Shell01>,
     );
     const sidebar = screen.getByRole('complementary', { name: 'Navigation' });
-    expect(within(sidebar).getByText('Workspace')).toBeInTheDocument();
+    expect(sidebar.querySelector('[data-slot="sidebar-info-card"]')).toBeInTheDocument();
     expect(within(sidebar).getByText('Northwind Trading')).toBeInTheDocument();
-    expect(within(sidebar).getByText('All systems operational')).toBeInTheDocument();
-    expect(within(sidebar).getByText('v2.1.0')).toBeInTheDocument();
+    expect(within(sidebar).queryByText('All systems operational')).not.toBeInTheDocument();
     unmount();
     renderWithLocale(
-      <Shell01 workspace={false} status={false}>
+      <Shell01 workspace={false}>
         <p>content</p>
       </Shell01>,
     );
     expect(screen.queryByText('Northwind Trading')).not.toBeInTheDocument();
-    expect(screen.queryByText('All systems operational')).not.toBeInTheDocument();
   });
 
   it('puts theme and language controls in the topbar when their handlers are given', async () => {
@@ -132,8 +129,7 @@ describe('Shell01', () => {
     const banner = screen.getByRole('banner');
     await userEvent.click(within(banner).getByRole('button', { name: 'Dark' }));
     expect(onModeChange).toHaveBeenCalledWith('dark');
-    await userEvent.click(within(banner).getByRole('button', { name: 'Language: English' }));
-    await userEvent.click(await screen.findByRole('menuitemradio', { name: 'العربية' }));
+    await userEvent.click(within(banner).getByRole('button', { name: 'Language' }));
     expect(onLocaleChange).toHaveBeenCalledWith('ar');
   });
 
@@ -147,55 +143,49 @@ describe('Shell01', () => {
     expect(screen.queryByRole('button', { name: /Language/ })).not.toBeInTheDocument();
   });
 
-  it('uses the phone strip with the brand and the sidebar-coloured topbar', () => {
+  it('uses the phone strip with the brand and the hr topbar', () => {
     renderWithLocale(
       <Shell01 title="Customers">
         <p>content</p>
       </Shell01>,
     );
     expect(document.querySelector('[data-slot="mobile-header"]')).toHaveTextContent('SAS Suite');
-    expect(screen.getByRole('banner')).toHaveAttribute('data-variant', 'sidebar');
+    expect(screen.getByRole('banner')).toHaveAttribute('data-slot', 'topbar');
   });
 
-  describe('hr variant', () => {
-    it('shows the tenant info card, flat sections and the hr topbar', () => {
-      renderWithLocale(
-        <Shell01 variant="hr" title="Employees" currentPath="/customers">
-          <p>content</p>
-        </Shell01>,
-      );
-      const sidebar = screen.getByRole('complementary', { name: 'Navigation' });
-      expect(sidebar).toHaveAttribute('data-layout', 'hr');
-      expect(sidebar.querySelector('[data-slot="sidebar-info-card"]')).toBeInTheDocument();
-      expect(within(sidebar).queryByRole('button', { name: /Projects/ })).not.toBeInTheDocument();
-      expect(within(sidebar).getByRole('link', { name: 'All projects' })).toBeInTheDocument();
-      expect(within(sidebar).queryByText('All systems operational')).not.toBeInTheDocument();
-      expect(screen.getByRole('banner')).toHaveAttribute('data-variant', 'hr');
-    });
+  it('shows flat sections under small headings and no accordion groups', () => {
+    renderWithLocale(
+      <Shell01 title="Employees" currentPath="/customers">
+        <p>content</p>
+      </Shell01>,
+    );
+    const sidebar = screen.getByRole('complementary', { name: 'Navigation' });
+    expect(within(sidebar).queryByRole('button', { name: /Projects/ })).not.toBeInTheDocument();
+    expect(within(sidebar).getByRole('link', { name: 'All projects' })).toBeInTheDocument();
+  });
 
-    it('keeps language and theme reachable in the phone drawer, where the topbar is hidden', async () => {
-      const onLocaleChange = vi.fn();
-      renderWithLocale(
-        <Shell01 variant="hr" onLocaleChange={onLocaleChange} onModeChange={() => {}}>
-          <p>content</p>
-        </Shell01>,
-      );
-      await userEvent.click(screen.getByRole('button', { name: 'Open navigation menu' }));
-      const drawer = await screen.findByRole('dialog');
-      await userEvent.click(within(drawer).getByText('Layla Hassan'));
-      expect(await screen.findByRole('menuitem', { name: /Language/ })).toBeInTheDocument();
-      expect(screen.getByRole('menuitem', { name: /Theme/ })).toBeInTheDocument();
-    });
+  it('keeps language and theme reachable in the phone drawer, where the topbar is hidden', async () => {
+    const onLocaleChange = vi.fn();
+    renderWithLocale(
+      <Shell01 onLocaleChange={onLocaleChange} onModeChange={() => {}}>
+        <p>content</p>
+      </Shell01>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Open navigation menu' }));
+    const drawer = await screen.findByRole('dialog');
+    await userEvent.click(within(drawer).getByText('Layla Hassan'));
+    expect(await screen.findByRole('menuitem', { name: /Language/ })).toBeInTheDocument();
+    expect(screen.getByRole('menuitem', { name: /Theme/ })).toBeInTheDocument();
+  });
 
-    it('does not repeat the user block in the desktop sidebar', () => {
-      renderWithLocale(
-        <Shell01 variant="hr">
-          <p>content</p>
-        </Shell01>,
-      );
-      const sidebar = screen.getByRole('complementary', { name: 'Navigation' });
-      expect(within(sidebar).queryByText('Layla Hassan')).not.toBeInTheDocument();
-    });
+  it('does not repeat the user block in the desktop sidebar', () => {
+    renderWithLocale(
+      <Shell01>
+        <p>content</p>
+      </Shell01>,
+    );
+    const sidebar = screen.getByRole('complementary', { name: 'Navigation' });
+    expect(within(sidebar).queryByText('Layla Hassan')).not.toBeInTheDocument();
   });
 
   it('opens the navigation drawer from the topbar menu button', async () => {
@@ -221,21 +211,6 @@ describe('Shell01', () => {
     expect(screen.getByRole('button', { name: /الإشعارات/ })).toBeInTheDocument();
   });
 
-  it('collapses to a rail whose icons are named and whose footer is a dot', async () => {
-    renderWithLocale(
-      <Shell01 currentPath="/customers">
-        <p>content</p>
-      </Shell01>,
-    );
-    await userEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }));
-    const sidebar = screen.getByRole('complementary', { name: 'Navigation' });
-    expect(sidebar).toHaveClass('w-16');
-    expect(within(sidebar).getByRole('link', { name: 'Customers' })).toBeInTheDocument();
-    expect(
-      within(sidebar).getByRole('img', { name: 'All systems operational' }),
-    ).toBeInTheDocument();
-  });
-
   it('has no axe violations', async () => {
     const { container } = renderWithLocale(
       <Shell01 title="Dashboard" currentPath="/dashboard">
@@ -245,9 +220,9 @@ describe('Shell01', () => {
     await expectNoA11yViolations(container);
   });
 
-  it('has no axe violations in the hr variant, in Arabic', async () => {
+  it('has no axe violations in Arabic', async () => {
     const { container } = renderWithLocale(
-      <Shell01 variant="hr" title="الموظفون" currentPath="/customers">
+      <Shell01 title="الموظفون" currentPath="/customers">
         <h1>الموظفون</h1>
       </Shell01>,
       { locale: 'ar' },
