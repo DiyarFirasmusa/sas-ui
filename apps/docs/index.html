@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-preset="sso">
+<html lang="en" dir="ltr" data-preset="hr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,7 +14,7 @@
       (function () {
         try {
           var root = document.documentElement;
-          root.setAttribute('data-preset', localStorage.getItem('sas-ui:preset') || 'sso');
+          root.setAttribute('data-preset', localStorage.getItem('sas-ui:preset') || 'hr');
           var mode = localStorage.getItem('sas-ui:mode') || 'system';
           if (
             mode === 'dark' ||

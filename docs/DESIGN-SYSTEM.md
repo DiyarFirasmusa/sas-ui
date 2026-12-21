@@ -18,20 +18,19 @@ All paths are under `/Users/diyarfiras/Desktop/project/SAS/`.
 
 ## Presets
 
-Four presets ship in `@sas-ui/tokens`, one per ERP Core Figma system: `sso` (the default), `inventory`, `hr` and `accounts`.
-Each is data: a light and a dark map of the 85 core tokens, a base `--radius`, and optionally a geometry. `hr` uses
-the comfortable geometry; every other preset uses the compact one.
+Four presets ship in `@sas-ui/tokens`, one per ERP Core Figma system: `hr` (the default), `inventory`, `accounts` and `sso`.
+Each is data: a light and a dark map of the 85 core tokens, a base `--radius`, and optionally a geometry. Every preset uses the same compact geometry, so sizes never change between presets.
 
 ## Geometry (data, per preset)
 
-| Token                 | Compact (all other presets)  | Comfortable (hr)             | Utility                           |
-| --------------------- | ---------------------------- | ---------------------------- | --------------------------------- |
-| button height         | 40px (lg 44 · sm 32 · xs 28) | 44px (lg 52 · sm 40 · xs 32) | `h-control`, `h-control-lg/sm/xs` |
-| input / select height | 40px                         | 44px                         | `h-control-input`                 |
-| control radius        | 10px                         | 10px                         | `rounded-control`                 |
-| button padding        | 16px                         | 20px                         | `px-control-x`                    |
-| button font           | 600 13/20                    | 500 16/1.2                   | `text-control`                    |
-| field font            | 400 13/20                    | 400 14/1.5                   | `text-control-input`              |
+| Token                 | All presets                  | Utility                           |
+| --------------------- | ---------------------------- | --------------------------------- |
+| button height         | 40px (lg 44 · sm 32 · xs 28) | `h-control`, `h-control-lg/sm/xs` |
+| input / select height | 40px                         | `h-control-input`                 |
+| control radius        | 10px                         | `rounded-control`                 |
+| button padding        | 16px                         | `px-control-x`                    |
+| button font           | 600 13/20                    | `text-control`                    |
+| field font            | 400 13/20                    | `text-control-input`              |
 
 Components never hardcode these numbers: they use the utilities above, so a preset (or a project) changes the geometry in
 one place (`Preset.geometry`, see `packages/tokens/src/token-names.ts`).

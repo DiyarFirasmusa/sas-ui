@@ -102,7 +102,7 @@ export const DOCS_AR: Partial<Record<DocSlug, DocPage>> = {
           الحزم لديك.
         </P>
         <H2 id="html">ضبط اللغة والسمة</H2>
-        <CodeBlock code={'<html lang="ar" dir="rtl" data-preset="sso" class="dark">'} />
+        <CodeBlock code={'<html lang="ar" dir="rtl" data-preset="hr" class="dark">'} />
         <P>
           تختار <Code>data-preset</Code> لوحة الألوان (في وضع all-presets)، ويختار الصنف{' '}
           <Code>dark</Code> الوضع. يقرأ Base UI الاتجاه من مزوّده الخاص: غلّف تطبيقك بـ{' '}
@@ -135,13 +135,13 @@ export const DOCS_AR: Partial<Record<DocSlug, DocPage>> = {
             <Code>inventory</Code> — خمري دافئ على فحمي.
           </li>
           <li>
-            <Code>hr</Code> — برقوقي مع لمسة ذهبية في الشريط الجانبي.
+            <Code>hr</Code> — الافتراضية؛ برقوقي مع لمسة ذهبية في الشريط الجانبي.
           </li>
           <li>
             <Code>accounts</Code> — تركوازي داكن مع لمسة نعناعية في الشريط الجانبي.
           </li>
           <li>
-            <Code>sso</Code> — الافتراضية؛ أزرق لازوردي على فحمي مع لمسة سماوية.
+            <Code>sso</Code> — أزرق لازوردي على فحمي مع لمسة سماوية.
           </li>
         </Ul>
         <P>

@@ -41,13 +41,12 @@ describe('generate-css', () => {
 });
 
 describe('geometry', () => {
-  it('emits compact control geometry by default and comfortable for hr', () => {
-    const css = presetsToSwitchableCss(PRESETS);
-    const compact = PRESETS.find((entry) => entry.name === 'inventory');
-    const comfortable = PRESETS.find((entry) => entry.name === 'hr');
-    expect(compact && presetToCss(compact, 'root')).toContain('--control-h: 40px;');
-    expect(comfortable && presetToCss(comfortable, 'root')).toContain('--control-h: 44px;');
-    expect(css).toContain('--control-h-input: 44px;');
-    expect(css).toContain('--control-radius: 10px;');
+  it('emits the same compact control geometry for every preset', () => {
+    for (const preset of PRESETS) {
+      const css = presetToCss(preset, 'root');
+      expect(css).toContain('--control-h: 40px;');
+      expect(css).toContain('--control-h-input: 40px;');
+      expect(css).toContain('--control-radius: 10px;');
+    }
   });
 });

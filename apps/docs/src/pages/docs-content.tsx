@@ -135,7 +135,7 @@ export const DOCS: Record<DocSlug, DocPage> = {
           packages they need are installed with your package manager.
         </P>
         <H2 id="html">Set language and theme</H2>
-        <CodeBlock code={'<html lang="ar" dir="rtl" data-preset="sso" class="dark">'} />
+        <CodeBlock code={'<html lang="ar" dir="rtl" data-preset="hr" class="dark">'} />
         <P>
           <Code>data-preset</Code> picks the palette (all-presets mode), the <Code>dark</Code> class
           picks the mode. Base UI reads direction from its own provider: wrap your app in{' '}
@@ -168,13 +168,13 @@ export const DOCS: Record<DocSlug, DocPage> = {
             <Code>inventory</Code> — warm burgundy on charcoal.
           </li>
           <li>
-            <Code>hr</Code> — plum with a gold sidebar accent.
+            <Code>hr</Code> — the default; plum with a gold sidebar accent.
           </li>
           <li>
             <Code>accounts</Code> — deep teal with a mint sidebar accent.
           </li>
           <li>
-            <Code>sso</Code> — the default; lapis blue on charcoal with a sky accent.
+            <Code>sso</Code> — lapis blue on charcoal with a sky accent.
           </li>
         </Ul>
         <P>
