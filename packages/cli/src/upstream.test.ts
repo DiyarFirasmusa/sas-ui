@@ -43,7 +43,7 @@ function fixture() {
     alias: '~',
     directories: { ...DEFAULT_DIRECTORIES, lib: 'utils' },
     css: 'src/i.css',
-    preset: 'neutral',
+    preset: 'sso',
     presets: 'single',
     registry,
   });

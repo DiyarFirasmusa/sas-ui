@@ -75,7 +75,7 @@ const en = {
   'home.browseBlocks': 'Browse blocks',
   'home.badgeComponents': '{count} components',
   'home.badgeBlocks': '{count} blocks',
-  'home.badgePresets': '6 presets',
+  'home.badgePresets': '4 presets',
   'home.previewTitle': 'Dashboard block preview',
   'home.featuresLabel': 'Features',
   'home.feature.rtl.title': 'Right-to-left first',
@@ -86,7 +86,7 @@ const en = {
     'Components are copied into your project. Read them, change them, diff them against the registry.',
   'home.feature.themes.title': 'Themes as data',
   'home.feature.themes.text':
-    'Six presets, about 85 tokens each, WCAG AA checked in light and dark, switchable at runtime.',
+    'Four presets, about 85 tokens each, WCAG AA checked in light and dark, switchable at runtime.',
   'home.feature.erp.title': 'Built for ERP',
   'home.feature.erp.text':
     'Virtualised data table, filter builder, status bar, tree picker, wizards and approvals.',
@@ -159,9 +159,6 @@ const en = {
   'themes.sampleSave': 'Save',
   'themes.sampleCancel': 'Cancel',
   'themes.sampleActive': 'Active',
-  'preset.neutral': 'Zinc greys with an ink primary — the default for new projects.',
-  'preset.wine-lapis':
-    'Burgundy wine and lapis navy with a gold accent — the erp-tourism-react palette.',
   'preset.hr': 'Plum with a gold sidebar accent — ERP Core Figma, HR system.',
   'preset.inventory':
     'Burgundy on cool slate with a burgundy sidebar — ERP Core Figma, Inventory system.',
@@ -264,7 +261,7 @@ const ar: Record<MessageKey, string> = {
     'تُنسخ المكوّنات إلى مشروعك. اقرأها وعدّلها وقارنها بالسجل (registry) في أي وقت.',
   'home.feature.themes.title': 'السمات كبيانات',
   'home.feature.themes.text':
-    'ست سمات جاهزة، في كل منها نحو 85 رمزًا تصميميًا، مفحوصة وفق WCAG AA في الوضعين الفاتح والداكن، وقابلة للتبديل أثناء التشغيل.',
+    'أربع سمات جاهزة، في كل منها نحو 85 رمزًا تصميميًا، مفحوصة وفق WCAG AA في الوضعين الفاتح والداكن، وقابلة للتبديل أثناء التشغيل.',
   'home.feature.erp.title': 'مصمَّمة لأنظمة ERP',
   'home.feature.erp.text':
     'جدول بيانات افتراضي (Virtualised)، وبنّاء المرشّحات، وشريط الحالة، ومنتقي الشجرة، ومعالجات الخطوات ودورات الموافقة.',
@@ -336,9 +333,6 @@ const ar: Record<MessageKey, string> = {
   'themes.sampleSave': 'حفظ',
   'themes.sampleCancel': 'إلغاء',
   'themes.sampleActive': 'نشط',
-  'preset.neutral': 'رمادي Zinc مع لون أساسي بلون الحبر — الافتراضي للمشاريع الجديدة.',
-  'preset.wine-lapis':
-    'أحمر النبيذ وأزرق اللازورد الداكن مع لمسة ذهبية — لوحة ألوان مشروع erp-tourism-react.',
   'preset.hr':
     'أرجواني داكن (Plum) مع لمسة ذهبية وشريط جانبي أرجواني غامق — لوحة ألوان erp-hr-frontend.',
   'preset.inventory': 'عنّابي على رمادي بارد مع شريط جانبي عنّابي — نظام المخزون في Figma ERP Core.',

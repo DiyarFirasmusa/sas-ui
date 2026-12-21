@@ -32,7 +32,7 @@ export const DOCS_AR: Partial<Record<DocSlug, DocPage>> = {
             البحث.
           </li>
           <li>
-            <strong>السمة كبيانات.</strong> نحو 85 token للألوان، وست سمات جاهزة، مع فحص WCAG AA في
+            <strong>السمة كبيانات.</strong> نحو 85 token للألوان، وأربع سمات جاهزة، مع فحص WCAG AA في
             الوضعين الفاتح والداكن.
           </li>
           <li>
@@ -90,7 +90,7 @@ export const DOCS_AR: Partial<Record<DocSlug, DocPage>> = {
           بالـ tokens وملف <Code>sas-ui.json</Code>، ويضبط الاختصار <Code>@/</Code> في tsconfig
           وVite، ويضيف الدالة <Code>cn()</Code>.
         </P>
-        <CodeBlock code={'npx sas-ui init --preset wine-lapis --all-presets'} />
+        <CodeBlock code={'npx sas-ui init --preset sso --all-presets'} />
         <H2 id="add">إضافة المكوّنات</H2>
         <CodeBlock
           code={
@@ -102,7 +102,7 @@ export const DOCS_AR: Partial<Record<DocSlug, DocPage>> = {
           الحزم لديك.
         </P>
         <H2 id="html">ضبط اللغة والسمة</H2>
-        <CodeBlock code={'<html lang="ar" dir="rtl" data-preset="wine-lapis" class="dark">'} />
+        <CodeBlock code={'<html lang="ar" dir="rtl" data-preset="sso" class="dark">'} />
         <P>
           تختار <Code>data-preset</Code> لوحة الألوان (في وضع all-presets)، ويختار الصنف{' '}
           <Code>dark</Code> الوضع. يقرأ Base UI الاتجاه من مزوّده الخاص: غلّف تطبيقك بـ{' '}
@@ -120,7 +120,7 @@ export const DOCS_AR: Partial<Record<DocSlug, DocPage>> = {
   },
   theming: {
     title: 'السمات',
-    description: 'عقد للـ tokens، وست سمات جاهزة، وتبديل أثناء التشغيل.',
+    description: 'عقد للـ tokens، وأربع سمات جاهزة، وتبديل أثناء التشغيل.',
     body: (
       <>
         <P>
@@ -132,12 +132,6 @@ export const DOCS_AR: Partial<Record<DocSlug, DocPage>> = {
         <H2 id="presets">السمات الجاهزة</H2>
         <Ul>
           <li>
-            <Code>neutral</Code> — رماديات زنك، وهي الافتراضية.
-          </li>
-          <li>
-            <Code>wine-lapis</Code> — خمري وكحلي لازوردي مع ذهبي.
-          </li>
-          <li>
             <Code>inventory</Code> — خمري دافئ على فحمي.
           </li>
           <li>
@@ -147,7 +141,7 @@ export const DOCS_AR: Partial<Record<DocSlug, DocPage>> = {
             <Code>accounts</Code> — تركوازي داكن مع لمسة نعناعية في الشريط الجانبي.
           </li>
           <li>
-            <Code>sso</Code> — أزرق لازوردي على فحمي مع لمسة سماوية.
+            <Code>sso</Code> — الافتراضية؛ أزرق لازوردي على فحمي مع لمسة سماوية.
           </li>
         </Ul>
         <P>

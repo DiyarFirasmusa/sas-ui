@@ -6,9 +6,13 @@ All notable changes are recorded here. The format follows
 
 ## [Unreleased]
 
+### Removed
+
+- The legacy `neutral` and `wine-lapis` presets. Four presets remain, one per ERP Core Figma system (`inventory`, `hr`, `accounts`, `sso`); `sso` is the new default for `sas-ui init`, the docs and the theme provider examples. Projects that pinned `neutral` or `wine-lapis` must pick one of the four.
+
 ### Added (Figma "ERP Core — Design System" alignment)
 
-- Presets `accounts` and `sso`; `inventory` and `hr` regenerated from Figma (six presets in total, light and dark).
+- Presets `accounts` and `sso`; `inventory` and `hr` regenerated from Figma (four presets in total, light and dark).
   Mapping in [docs/FIGMA-TOKEN-MAP.md](docs/FIGMA-TOKEN-MAP.md). New slots `danger-solid`, `danger-hover`,
   `*-container`, `sidebar-muted-foreground`; solid destructive fills use `bg-danger-solid`. Figma pairs that fail WCAG
   AA are listed in `packages/tokens/src/contrast-exceptions.ts`.

@@ -66,7 +66,7 @@ export const DOCS: Record<DocSlug, DocPage> = {
             search normalisation.
           </li>
           <li>
-            <strong>Theme as data.</strong> About 85 colour tokens, six presets, WCAG AA checked in
+            <strong>Theme as data.</strong> About 85 colour tokens, four presets, WCAG AA checked in
             light and dark.
           </li>
           <li>
@@ -123,7 +123,7 @@ export const DOCS: Record<DocSlug, DocPage> = {
           token CSS and a<Code> sas-ui.json</Code>, configures the <Code>@/</Code> alias in tsconfig
           and Vite, and adds <Code>cn()</Code>.
         </P>
-        <CodeBlock code={'npx sas-ui init --preset wine-lapis --all-presets'} />
+        <CodeBlock code={'npx sas-ui init --preset sso --all-presets'} />
         <H2 id="add">Add components</H2>
         <CodeBlock
           code={
@@ -135,7 +135,7 @@ export const DOCS: Record<DocSlug, DocPage> = {
           packages they need are installed with your package manager.
         </P>
         <H2 id="html">Set language and theme</H2>
-        <CodeBlock code={'<html lang="ar" dir="rtl" data-preset="wine-lapis" class="dark">'} />
+        <CodeBlock code={'<html lang="ar" dir="rtl" data-preset="sso" class="dark">'} />
         <P>
           <Code>data-preset</Code> picks the palette (all-presets mode), the <Code>dark</Code> class
           picks the mode. Base UI reads direction from its own provider: wrap your app in{' '}
@@ -153,7 +153,7 @@ export const DOCS: Record<DocSlug, DocPage> = {
   },
   theming: {
     title: 'Theming',
-    description: 'A token contract, six presets, and runtime switching.',
+    description: 'A token contract, four presets, and runtime switching.',
     body: (
       <>
         <P>
@@ -165,12 +165,6 @@ export const DOCS: Record<DocSlug, DocPage> = {
         <H2 id="presets">Presets</H2>
         <Ul>
           <li>
-            <Code>neutral</Code> — zinc greys, the default.
-          </li>
-          <li>
-            <Code>wine-lapis</Code> — burgundy and lapis navy with gold.
-          </li>
-          <li>
             <Code>inventory</Code> — warm burgundy on charcoal.
           </li>
           <li>
@@ -180,7 +174,7 @@ export const DOCS: Record<DocSlug, DocPage> = {
             <Code>accounts</Code> — deep teal with a mint sidebar accent.
           </li>
           <li>
-            <Code>sso</Code> — lapis blue on charcoal with a sky accent.
+            <Code>sso</Code> — the default; lapis blue on charcoal with a sky accent.
           </li>
         </Ul>
         <P>

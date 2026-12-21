@@ -89,7 +89,7 @@ function project(): { cwd: string; config: ProjectConfig } {
       alias: '@',
       directories: { ...DEFAULT_DIRECTORIES },
       css: 'src/index.css',
-      preset: 'neutral',
+      preset: 'sso',
       presets: 'single',
     },
   };

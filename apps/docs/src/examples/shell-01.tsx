@@ -101,9 +101,9 @@ export const examples: Example[] = [
     fullBleed: true,
     title: 'Compact dashboard, LTR',
     description:
-      'The tourism dashboard: navy sidebar with brand row and rail toggle, workspace card, grouped accordion navigation, status footer; the 72px bar with search, theme switch, language menu, notifications and the account chip. A page header, KPI tiles and a panel fill the content.',
+      'The SSO dashboard: navy sidebar with brand row and rail toggle, workspace card, grouped accordion navigation, status footer; the 72px bar with search, theme switch, language menu, notifications and the account chip. A page header, KPI tiles and a panel fill the content.',
     wide: true,
-    render: () => <ShellDemo locale="en" preset="wine-lapis" />,
+    render: () => <ShellDemo locale="en" preset="sso" />,
   },
   {
     fullBleed: true,
@@ -111,7 +111,7 @@ export const examples: Example[] = [
     description:
       'The same shell in Arabic: the sidebar moves to the right edge, rail tooltips open towards the page, icons mirror, nothing else changes.',
     wide: true,
-    render: () => <ShellDemo locale="ar" preset="wine-lapis" />,
+    render: () => <ShellDemo locale="ar" preset="sso" />,
   },
   {
     fullBleed: true,

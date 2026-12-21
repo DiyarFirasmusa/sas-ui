@@ -56,7 +56,7 @@ export default defineConfig({
   );
   writeFileSync(join(app, 'src', 'index.css'), `@import 'tailwindcss';\n`);
 
-  console.log(run('node', [cli, 'init', '--preset', 'wine-lapis', '--all-presets']));
+  console.log(run('node', [cli, 'init', '--preset', 'sso', '--all-presets']));
   for (const file of [
     'sas-ui.json',
     'src/styles/sas-ui/theme.css',

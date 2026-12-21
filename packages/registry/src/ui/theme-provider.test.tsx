@@ -6,7 +6,7 @@ import { useLocale } from '@/lib/locale';
 import { MODE_STORAGE_KEY, PRESET_STORAGE_KEY, LOCALE_STORAGE_KEY } from '@/lib/theme';
 import { expectNoA11yViolations } from '@/test/a11y';
 
-const PRESETS = ['hr', 'inventory', 'wine-lapis'];
+const PRESETS = ['hr', 'inventory', 'accounts'];
 
 function Probe() {
   const theme = useTheme();
@@ -114,7 +114,7 @@ describe('ThemeProvider', () => {
   });
 
   it('restores stored choices', () => {
-    localStorage.setItem(PRESET_STORAGE_KEY, 'wine-lapis');
+    localStorage.setItem(PRESET_STORAGE_KEY, 'accounts');
     localStorage.setItem(MODE_STORAGE_KEY, 'dark');
     localStorage.setItem(LOCALE_STORAGE_KEY, 'ar');
     render(
@@ -122,7 +122,7 @@ describe('ThemeProvider', () => {
         <Probe />
       </ThemeProvider>,
     );
-    expect(screen.getByTestId('state')).toHaveTextContent('wine-lapis|dark|dark|ar|rtl|ar');
+    expect(screen.getByTestId('state')).toHaveTextContent('accounts|dark|dark|ar|rtl|ar');
   });
 
   it('keeps choices in memory when persist is off', async () => {

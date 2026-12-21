@@ -2,7 +2,7 @@
 
 ## The token contract
 
-Every preset (neutral, inventory, hr, accounts, sso, wine-lapis) defines the same colour tokens for **light** and **dark**, in
+Every preset (inventory, hr, accounts, sso) defines the same colour tokens for **light** and **dark**, in
 groups (`packages/tokens/src/token-names.ts`):
 
 | Group    | Tokens                                                                                                                                        |
@@ -35,16 +35,14 @@ line-height, weight and family) and the base layer (focus ring, reduced motion).
 
 | Preset       | Character                                         | Source                                                                                     |
 | ------------ | ------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| `neutral`    | zinc greys, ink primary; default for new projects | new                                                                                        |
-| `wine-lapis` | burgundy wine + lapis navy + gold                 | `erp-tourism-react` (living: re-import to follow it)                                       |
 | `inventory`  | warm burgundy on charcoal                         | `erp-Inventory-frontend`                                                                   |
 | `hr`         | plum + gold, deep plum sidebar                    | `erp-hr-frontend` (text-muted and tag-yellow nudged to pass AA — noted in the file header) |
 
 ### Using them
 
 ```sh
-npx sas-ui init --preset wine-lapis            # one preset as :root / .dark
-npx sas-ui init --preset wine-lapis --all-presets   # every preset, switch at runtime
+npx sas-ui init --preset sso            # one preset as :root / .dark
+npx sas-ui init --preset sso --all-presets   # every preset, switch at runtime
 npx sas-ui theme set hr                        # swap later
 ```
 
@@ -70,7 +68,7 @@ straight on the canvas, sidebar pairs, and the focus ring (3:1, WCAG 1.4.11).
 
 ### Creating a preset
 
-1. Copy `presets/neutral.ts`, rename, change values.
+1. Copy `presets/sso.ts`, rename, change values.
 2. Register it in `all-presets.ts`.
 3. `pnpm --filter @sas-ui/tokens test` — fix any contrast failure it names
    (`hr/light: --text-muted on --background is 4.27:1 …`).
@@ -84,7 +82,7 @@ resolved, and the dark block inherits theme-independent values from light:
 
 ```sh
 cd packages/tokens
-node scripts/import-preset.ts <path>/tokens-colors.css wine-lapis "Wine & Lapis" "نبيذي ولازوردي" "Description"
+node scripts/import-preset.ts <path>/tokens-colors.css <name> "<English label>" "<Arabic label>" "Description"
 pnpm test   # contrast gate
 ```
 
