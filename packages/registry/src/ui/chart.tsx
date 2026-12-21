@@ -269,7 +269,7 @@ function ChartTooltipContent({
           const color = typeof swatch === 'string' ? swatch : item.color;
           const Icon = series?.icon;
           return (
-            <li key={String(item.dataKey ?? index)} className="gap-field flex items-center">
+            <li key={`${String(item.dataKey ?? '')}-${index}`} className="gap-field flex items-center">
               {Icon ? (
                 <Icon />
               ) : hideIndicator ? null : (
@@ -347,7 +347,7 @@ function ChartLegendContent({
         const Icon = series?.icon;
         return (
           <li
-            key={String(item.dataKey ?? item.value ?? index)}
+            key={`${String(item.dataKey ?? item.value ?? '')}-${index}`}
             className="gap-field text-b3 text-text-secondary flex items-center"
           >
             {Icon && !hideIcon ? (
