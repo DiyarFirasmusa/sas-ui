@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { SidebarContext, type SidebarContextValue } from '@/components/ui/sidebar';
@@ -24,7 +24,6 @@ function inSidebar(value: Partial<SidebarContextValue>, locale: 'en' | 'ar' = 'e
         <SidebarTenant
           label={locale === 'ar' ? 'مساحة العمل' : 'Workspace'}
           name={locale === 'ar' ? 'المستودع الرئيسي' : 'Main depot'}
-          detail="Erbil"
         />
       </TooltipProvider>
     </SidebarContext>,
@@ -54,30 +53,16 @@ describe('SidebarTenant', () => {
     ).toBeInTheDocument();
   });
 
-  it('renders the info card with the label and detail in the hr layout', () => {
-    inSidebar({ layout: 'hr' });
-    expect(document.querySelector('[data-slot="sidebar-info-card"]')).toBeInTheDocument();
-    expect(screen.getByText('Workspace · Erbil')).toBeInTheDocument();
-    expect(screen.getByText('Main depot')).toBeInTheDocument();
-  });
-
   it('works in Arabic', () => {
     inSidebar({}, 'ar');
     expect(screen.getByText('المستودع الرئيسي')).toHaveAttribute('dir', 'auto');
   });
 
-  it('has no axe violations in the card, the rail and the hr layout', async () => {
+  it('has no axe violations in the card and the rail', async () => {
     const { unmount } = inSidebar({});
     await expectNoA11yViolations();
     unmount();
-    const rail = inSidebar({ collapsed: true });
-    await expectNoA11yViolations();
-    rail.unmount();
-    render(
-      <SidebarContext value={{ ...base, layout: 'hr' }}>
-        <SidebarTenant label="Entity" name="HQ" />
-      </SidebarContext>,
-    );
+    inSidebar({ collapsed: true });
     await expectNoA11yViolations();
   });
 });

@@ -45,17 +45,13 @@ const notifications: NotificationItem[] = [
   { id: 'n2', title: 'Stock count approved', time: 'Yesterday', read: true },
 ];
 
-function Frame({ hr = false }: { hr?: boolean }) {
+function Frame() {
   const [mode, setMode] = useState<ColorMode>('light');
   const [locale, setLocale] = useState<Locale>('en');
   return (
-    <div
-      data-preset-scope={hr ? 'hr' : undefined}
-      className="border-stroke h-[32rem] w-full overflow-hidden rounded-lg border [contain:layout]"
-    >
+    <div className="border-stroke h-[32rem] w-full overflow-hidden rounded-lg border [contain:layout]">
       <AppShell
-        mainId={hr ? 'hr-shell-demo-main' : 'shell-demo-main'}
-        variant={hr ? 'hr' : 'default'}
+        mainId="shell-demo-main"
         mobileBrand={
           <>
             <BuildingIcon />
@@ -70,7 +66,7 @@ function Frame({ hr = false }: { hr?: boolean }) {
             <SidebarContent>
               <SidebarNav items={items} currentPath="#home" />
             </SidebarContent>
-            {hr ? null : <SidebarFooter status="All systems operational" version="v1.0.0" />}
+            <SidebarFooter status="All systems operational" version="v1.0.0" />
           </>
         }
         topbar={
@@ -107,12 +103,5 @@ export const examples: Example[] = [
       'Resize the window or switch the docs language to see the drawer and RTL placement.',
     wide: true,
     render: () => <Frame />,
-  },
-  {
-    title: 'HR variant',
-    description:
-      'A fixed column with the tenant info card and flat sections, and the 62px blurred top bar, painted by the hr preset. The shell blocks add the full page.',
-    wide: true,
-    render: () => <Frame hr />,
   },
 ];

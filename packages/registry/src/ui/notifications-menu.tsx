@@ -156,11 +156,7 @@ function NotificationsMenu({
             aria-hidden="true"
             data-slot="notifications-count"
             dir="ltr"
-            className={cn(
-              'tabular-nums',
-              variant === 'hr' &&
-                'pointer-events-none absolute end-0.5 top-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-pill bg-danger-solid px-[3px] text-[9px] leading-4 font-semibold text-danger-foreground',
-            )}
+            className="tabular-nums"
           >
             {shown}
           </span>

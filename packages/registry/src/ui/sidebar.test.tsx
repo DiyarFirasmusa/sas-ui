@@ -63,7 +63,6 @@ describe('Sidebar', () => {
       'w-62',
       'px-row',
     );
-    expect(sidebar).toHaveAttribute('data-layout', 'default');
     expect(sidebar).not.toHaveAttribute('data-collapsed');
   });
 
@@ -118,40 +117,11 @@ describe('Sidebar', () => {
 
   it('exposes defaults to parts used outside a shell', () => {
     function Probe() {
-      const { inShell, collapsed, layout, collapsible, mobileHeader } = useSidebar();
-      return <p>{[inShell, collapsed, layout, collapsible, mobileHeader].join('-')}</p>;
+      const { inShell, collapsed, collapsible, mobileHeader } = useSidebar();
+      return <p>{[inShell, collapsed, collapsible, mobileHeader].join('-')}</p>;
     }
     render(<Probe />);
-    expect(screen.getByText('false-false-default-false-false')).toBeInTheDocument();
-  });
-
-  describe('hr layout', () => {
-    it('is a fixed column with no border and no rail, even when asked to collapse', () => {
-      render(
-        <SidebarContext value={{ ...base, collapsed: true, layout: 'hr' }}>
-          <Sidebar>
-            <SidebarBrand logo={<span>L</span>} title="HR" />
-          </Sidebar>
-        </SidebarContext>,
-      );
-      const sidebar = screen.getByRole('complementary');
-      expect(sidebar).toHaveAttribute('data-layout', 'hr');
-      expect(sidebar).toHaveClass('w-62', 'p-row');
-      expect(sidebar).not.toHaveClass('border-e');
-      expect(sidebar).not.toHaveAttribute('data-collapsed');
-      expect(screen.getByText('HR')).toBeInTheDocument();
-      expect(screen.queryByRole('button')).not.toBeInTheDocument();
-    });
-
-    it('can be chosen with the variant prop outside a shell', () => {
-      render(
-        <Sidebar variant="hr">
-          <SidebarBrand logo={<span>L</span>} title="HR" />
-        </Sidebar>,
-      );
-      expect(screen.getByRole('complementary')).toHaveAttribute('data-layout', 'hr');
-      expect(screen.getByText('L').parentElement).toHaveClass('size-10');
-    });
+    expect(screen.getByText('false-false-false-false')).toBeInTheDocument();
   });
 
   describe('footer', () => {

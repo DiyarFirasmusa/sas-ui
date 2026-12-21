@@ -1,7 +1,6 @@
 import { Collapsible } from '@base-ui/react/collapsible';
 import type { ComponentProps, ReactNode } from 'react';
 import { ChevronDownIcon } from '@/components/ui/icons';
-import type { SidebarLayout } from '@/components/ui/sidebar';
 import { flattenNavItems, formatBadge, totalBadge, type NavItem } from '@/lib/nav-utils';
 import { cn } from '@/lib/utils';
 
@@ -12,7 +11,6 @@ type RenderNavLink = (props: NavLinkProps, item: NavItem) => ReactNode;
 
 /** What every row of the navigation needs to know; built once by `SidebarNav`. */
 interface NavContext {
-  layout: SidebarLayout;
   activeId: string | null;
   exactActive: boolean;
   expanded: readonly string[];
@@ -28,7 +26,7 @@ const FOCUS_RING =
 const HOVER = 'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground';
 
 const ROW = `flex min-w-0 items-center border border-transparent transition-colors ${FOCUS_RING}`;
-/** Top-level row of the default layout: 40px, 10px radius, icon + label. */
+/** Top-level row: 40px, 10px radius, icon + label. */
 const TOP_ROW = `${ROW} h-10 gap-3 rounded-md px-3 text-start`;
 const TOP_IDLE = `text-body text-sidebar-foreground ${HOVER}`;
 const TOP_ACTIVE = 'text-body-strong bg-sidebar-selected text-sidebar-selected-foreground';
@@ -36,10 +34,6 @@ const TOP_ACTIVE = 'text-body-strong bg-sidebar-selected text-sidebar-selected-f
 const NESTED_ROW = `${ROW} relative h-9 gap-2 rounded-lg ps-4 pe-3 text-start`;
 const NESTED_IDLE = `text-b2 text-sidebar-foreground/70 ${HOVER}`;
 const NESTED_ACTIVE = 'text-button-2 text-sidebar-foreground';
-/** Row of the `hr` layout: 40px, flat, the current page takes the accent. */
-const FLAT_ROW = `${ROW} h-10 gap-3 rounded-md px-3 text-start`;
-const FLAT_IDLE = `text-h5 text-sidebar-foreground ${HOVER}`;
-const FLAT_ACTIVE = 'text-h5 bg-sidebar-accent text-sidebar-accent-foreground';
 const DISABLED = 'pointer-events-none opacity-50';
 
 /** True when the active item is somewhere below `item`. */
@@ -49,10 +43,7 @@ function containsActive(item: NavItem, activeId: string | null): boolean {
   );
 }
 
-function rowClasses(context: NavContext, depth: number, active: boolean): string {
-  if (context.layout === 'hr') {
-    return cn(FLAT_ROW, active ? FLAT_ACTIVE : FLAT_IDLE);
-  }
+function rowClasses(depth: number, active: boolean): string {
   if (depth === 0) {
     return cn(TOP_ROW, active ? TOP_ACTIVE : TOP_IDLE);
   }
@@ -100,8 +91,8 @@ function CurrentBar({ show }: { show: boolean }) {
 
 function ItemLink({ item, depth, context }: { item: NavItem; depth: number; context: NavContext }) {
   const active = context.activeId === item.id;
-  const className = cn(rowClasses(context, depth, active), item.disabled && DISABLED);
-  const nestedBar = context.layout !== 'hr' && depth > 0;
+  const className = cn(rowClasses(depth, active), item.disabled && DISABLED);
+  const nestedBar = depth > 0;
   if (item.href === undefined || item.disabled) {
     return (
       <span aria-disabled={item.disabled || undefined} className={className}>
@@ -141,7 +132,7 @@ function ItemGroup({
   const open = context.expanded.includes(item.id);
   const count = open ? (item.badge ?? 0) : totalBadge(item);
   const headerClass = cn(
-    rowClasses(context, depth, false),
+    rowClasses(depth, false),
     // An open group reads as the selected parent: heavier label on a tinted row.
     open && depth === 0 && 'text-h5',
   );
@@ -153,7 +144,7 @@ function ItemGroup({
       )}
     />
   );
-  const tint = open && depth === 0 && context.layout !== 'hr' ? 'bg-sidebar-accent' : undefined;
+  const tint = open && depth === 0 ? 'bg-sidebar-accent' : undefined;
 
   return (
     <Collapsible.Root

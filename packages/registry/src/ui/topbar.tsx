@@ -13,10 +13,9 @@ const messages: Messages<'menu'> = {
 /**
  * Which dashboard the bar is dressed as. `sidebar` is the navy bar of the
  * tourism app (the sidebar's colour, translucent chips); `surface` is the
- * inventory app's bar on the page surface; `hr` is the comfortable bar with a
- * title accent, bordered 36px controls and a blurred surface, hidden on phones.
+ * inventory app's bar on the page surface.
  */
-type TopbarVariant = 'sidebar' | 'surface' | 'hr';
+type TopbarVariant = 'sidebar' | 'surface';
 
 const TopbarContext = createContext<TopbarVariant>('sidebar');
 
@@ -42,15 +41,9 @@ const CHIP_TONE: Record<TopbarVariant, Record<TopbarChipKind, string>> = {
     text: `${SOLID} bg-surface text-text-primary hover:bg-hover-row hover:text-primary-text focus-visible:outline-primary-highlight`,
     account: `${SOLID} bg-primary-light py-1 text-text-primary focus-visible:outline-primary-highlight`,
   },
-  hr: {
-    icon: 'size-9 rounded-md border border-stroke bg-surface text-text-primary hover:border-primary hover:bg-hover-row hover:text-primary focus-visible:outline-primary',
-    text: 'h-9 rounded-md px-2.5 text-text-primary hover:bg-hover-row focus-visible:outline-primary',
-    account:
-      'h-11 max-w-60 gap-2.5 rounded-md border border-stroke bg-surface-dim px-2 text-text-primary hover:border-primary focus-visible:outline-primary',
-  },
 };
 
-/** Class names of a top bar control: a 44px chip (36px in the `hr` bar). Use it on any trigger you add. */
+/** Class names of a top bar control: a 40px chip. Use it on any trigger you add. */
 function topbarChip(variant: TopbarVariant, kind: TopbarChipKind = 'icon'): string {
   return cn(CHIP_BASE, CHIP_TONE[variant][kind]);
 }
@@ -58,7 +51,6 @@ function topbarChip(variant: TopbarVariant, kind: TopbarChipKind = 'icon'): stri
 const BAR: Record<TopbarVariant, string> = {
   sidebar: 'h-16 border-sidebar-border bg-sidebar text-sidebar-foreground',
   surface: 'h-16 border-stroke bg-surface text-text-primary',
-  hr: 'h-16 border-primary/5 bg-surface/92 text-text-primary backdrop-blur-sm max-md:hidden md:px-7',
 };
 
 interface TopbarProps extends Omit<ComponentProps<'header'>, 'title'> {
@@ -69,7 +61,7 @@ interface TopbarProps extends Omit<ComponentProps<'header'>, 'title'> {
   /** Content at the start before the title, such as a search field. */
   leading?: ReactNode;
   menuLabel?: string;
-  /** Look of the bar; by default `hr` in an `hr` shell and `sidebar` otherwise. */
+  /** Look of the bar; `sidebar` by default. */
   variant?: TopbarVariant;
 }
 
@@ -91,8 +83,8 @@ function Topbar({
   ...props
 }: TopbarProps) {
   const labels = useLabels(messages, menuLabel ? { menu: menuLabel } : undefined);
-  const { inShell, openMobile, mobileOpen, mobileHeader, layout } = useSidebar();
-  const look = variant ?? (layout === 'hr' ? 'hr' : 'sidebar');
+  const { inShell, openMobile, mobileOpen, mobileHeader } = useSidebar();
+  const look = variant ?? 'sidebar';
   return (
     <TopbarContext value={look}>
       <header
@@ -127,12 +119,6 @@ function Topbar({
         {leading}
         {title ? (
           <div className="gap-field flex min-w-0 flex-1 items-center">
-            {look === 'hr' ? (
-              <span
-                aria-hidden="true"
-                className="rounded-pill from-gold to-primary h-5 w-[3px] shrink-0 bg-linear-to-b"
-              />
-            ) : null}
             <div dir="auto" className="text-h4 min-w-0 truncate">
               {title}
             </div>

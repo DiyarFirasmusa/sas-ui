@@ -56,11 +56,9 @@ const items: NavItem[] = [
 function Demo({
   rail = false,
   arabic = false,
-  hr = false,
 }: {
   rail?: boolean;
   arabic?: boolean;
-  hr?: boolean;
 }) {
   const [path, setPath] = useState('/sales/orders');
   const data = arabic
@@ -77,16 +75,9 @@ function Demo({
       }))
     : items;
   return (
-    <div
-      data-preset-scope={hr ? 'hr' : undefined}
-      className="border-stroke flex h-[28rem] overflow-hidden rounded-lg border"
-    >
-      <Sidebar collapsed={rail} variant={hr ? 'hr' : undefined} className="h-full">
-        <SidebarBrand
-          title="SAS Suite"
-          subtitle={hr ? undefined : 'Admin'}
-          logo={<BuildingIcon className="size-6" />}
-        />
+    <div className="border-stroke flex h-[28rem] overflow-hidden rounded-lg border">
+      <Sidebar collapsed={rail} className="h-full">
+        <SidebarBrand title="SAS Suite" subtitle="Admin" logo={<BuildingIcon className="size-6" />} />
         <SidebarTenant
           label={arabic ? 'مساحة العمل' : 'Workspace'}
           name={arabic ? 'المستودع الرئيسي' : 'Main depot'}
@@ -109,12 +100,10 @@ function Demo({
             )}
           />
         </SidebarContent>
-        {hr ? null : (
-          <SidebarFooter
-            status={arabic ? 'كل الأنظمة تعمل' : 'All systems operational'}
-            version="v1.0.0"
-          />
-        )}
+        <SidebarFooter
+          status={arabic ? 'كل الأنظمة تعمل' : 'All systems operational'}
+          version="v1.0.0"
+        />
       </Sidebar>
       <div className="p-row text-b2 text-text-muted flex-1">Current path: {path}</div>
     </div>
@@ -135,13 +124,6 @@ export const examples: Example[] = [
       'The 64px rail: every icon has a name tooltip on the inline-end side; a group icon expands the sidebar. Hover or tab to an icon.',
     wide: true,
     render: () => <Demo rail />,
-  },
-  {
-    title: 'HR layout',
-    description:
-      '`variant="hr"` inside `data-preset-scope="hr"`: a fixed deep plum column, the tenant as an info card, groups as flat sections with the gold current page.',
-    wide: true,
-    render: () => <Demo hr />,
   },
   {
     title: 'Arabic labels',

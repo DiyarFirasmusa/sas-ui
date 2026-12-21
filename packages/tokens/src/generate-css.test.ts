@@ -42,8 +42,8 @@ describe('generate-css', () => {
 
 describe('geometry', () => {
   it('emits the same compact control geometry for every preset', () => {
-    for (const preset of PRESETS) {
-      const css = presetToCss(preset, 'root');
+    for (const entry of PRESETS) {
+      const css = presetToCss(entry, 'root');
       expect(css).toContain('--control-h: 40px;');
       expect(css).toContain('--control-h-input: 40px;');
       expect(css).toContain('--control-radius: 10px;');

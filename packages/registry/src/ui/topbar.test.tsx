@@ -111,22 +111,6 @@ describe('Topbar', () => {
       expect(screen.getByRole('banner')).toHaveClass('h-16', 'bg-surface', 'text-text-primary');
     });
 
-    it('is the 62px blurred bar with a title accent and no phone view in the hr variant', () => {
-      render(<Topbar variant="hr" title="Employees" />);
-      const bar = screen.getByRole('banner');
-      expect(bar).toHaveClass('h-16', 'bg-surface/92', 'backdrop-blur-sm', 'max-md:hidden');
-      expect(bar.querySelector('span[aria-hidden="true"]')).toHaveClass('from-gold', 'to-primary');
-    });
-
-    it('follows the hr layout of the surrounding shell', () => {
-      render(
-        <SidebarContext value={{ ...shell, layout: 'hr', mobileHeader: true }}>
-          <Topbar title="Employees" />
-        </SidebarContext>,
-      );
-      expect(screen.getByRole('banner')).toHaveAttribute('data-variant', 'hr');
-    });
-
     it('has no accent on the compact bars and passes its variant to controls inside', () => {
       function Probe() {
         return <span data-testid="probe">{useTopbarVariant()}</span>;
@@ -138,19 +122,18 @@ describe('Topbar', () => {
 
     it('lets controls dress to a variant outside a bar through the context', () => {
       render(
-        <TopbarContext value="hr">
-          <button type="button" className={topbarChip('hr')}>
+        <TopbarContext value="surface">
+          <button type="button" className={topbarChip('surface')}>
             x
           </button>
         </TopbarContext>,
       );
-      expect(screen.getByRole('button')).toHaveClass('size-9', 'rounded-md', 'border-stroke');
+      expect(screen.getByRole('button')).toHaveClass('min-h-10', 'rounded-md', 'bg-surface');
     });
 
     it('builds the three chip kinds for every variant', () => {
       expect(topbarChip('sidebar', 'icon')).toContain('bg-sidebar-foreground/8');
       expect(topbarChip('surface', 'account')).toContain('bg-primary-light');
-      expect(topbarChip('hr', 'account')).toContain('bg-surface-dim');
       expect(topbarChip('sidebar', 'text')).toContain('min-h-10');
     });
   });

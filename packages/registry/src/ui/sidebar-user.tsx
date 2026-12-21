@@ -24,7 +24,7 @@ interface SidebarUserProps {
   avatarSrc?: string;
   /** Menu entries: `DropdownMenuItem`s, separators, sub-menus. */
   children: ReactNode;
-  /** Render only in the phone drawer: the HR layout keeps the account in the topbar on desktop. */
+  /** Render only in the phone drawer, for apps that keep the account in the topbar on desktop. */
   drawerOnly?: boolean;
   /** Overrides the localised accessible name of the trigger in the rail. */
   label?: string;

@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type ComponentProps } from 'react';
+import { useEffect, useState, type ComponentProps } from 'react';
 import { useSidebar } from '@/components/ui/sidebar';
 import {
   NavNode,
@@ -16,9 +16,7 @@ import {
   normalizePath,
   splitPinned,
   toggleExpanded,
-  toNavSections,
   type NavItem,
-  type NavSection,
 } from '@/lib/nav-utils';
 import { cn } from '@/lib/utils';
 
@@ -28,28 +26,6 @@ const messages: Messages<'navigation' | 'toggleGroup'> = {
 };
 
 const defaultRenderLink: RenderNavLink = ({ children, ...props }) => <a {...props}>{children}</a>;
-
-/** One labelled run of links in the flat (`hr`) layout. */
-function FlatSection({ section, context }: { section: NavSection; context: NavContext }) {
-  const headingId = useId();
-  return (
-    <div className="gap-tight flex flex-col">
-      {section.label ? (
-        <p id={headingId} dir="auto" className="px-field text-b3 text-sidebar-foreground/70">
-          {section.label}
-        </p>
-      ) : null}
-      <ul
-        aria-labelledby={section.label ? headingId : undefined}
-        className="gap-tight flex flex-col"
-      >
-        {section.items.map((item) => (
-          <NavNode key={item.id} item={item} depth={0} context={context} />
-        ))}
-      </ul>
-    </div>
-  );
-}
 
 interface SidebarNavProps extends Omit<ComponentProps<'nav'>, 'children'> {
   /** The tree to show. Filter out what the user may not see before passing it. */
@@ -70,11 +46,9 @@ interface SidebarNavProps extends Omit<ComponentProps<'nav'>, 'children'> {
 }
 
 /**
- * Data-driven navigation. In the default layout: links and accordion groups
- * (header row with an icon, nested links with a start rule), the active branch
- * kept open, `pinned` entries at the bottom under a divider. In the `hr`
- * layout the groups become flat sections under small headings. In a collapsed
- * sidebar it shows icons only, each with a tooltip; pressing a group icon
+ * Data-driven navigation: links and accordion groups (header row with an icon,
+ * nested links with a start rule), the active branch kept open, `pinned`
+ * entries at the bottom under a divider. In a collapsed sidebar it shows icons only, each with a tooltip; pressing a group icon
  * expands the sidebar.
  */
 function SidebarNav({
@@ -123,7 +97,6 @@ function SidebarNav({
 
   const activeItem = flattenNavItems(items).find((item) => item.id === activeId);
   const context: NavContext = {
-    layout: sidebar.layout,
     activeId,
     exactActive:
       Boolean(activeItem?.href && normalizePath(activeItem.href) === path) ||
@@ -146,7 +119,7 @@ function SidebarNav({
   };
 
   const { main, pinned } = splitPinned(items);
-  const rail = sidebar.collapsed && sidebar.layout !== 'hr';
+  const rail = sidebar.collapsed;
   const navProps = {
     'data-slot': 'sidebar-nav',
     'aria-label': ariaLabel ?? labels.navigation,
@@ -167,23 +140,6 @@ function SidebarNav({
               <SidebarNavRailItem key={item.id} item={item} context={context} />
             ))}
           </ul>
-        ) : null}
-      </nav>
-    );
-  }
-
-  if (sidebar.layout === 'hr') {
-    return (
-      <nav {...navProps} className={cn('flex min-h-full flex-1 flex-col gap-6', className)}>
-        {toNavSections(main).map((section) => (
-          <FlatSection key={section.id} section={section} context={context} />
-        ))}
-        {pinned.length > 0 ? (
-          <div className="border-sidebar-border pt-row mt-auto flex flex-col gap-6 border-t">
-            {toNavSections(pinned).map((section) => (
-              <FlatSection key={section.id} section={section} context={context} />
-            ))}
-          </div>
         ) : null}
       </nav>
     );
