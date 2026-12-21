@@ -27,7 +27,6 @@ describe('shell sample data', () => {
       const workspace = sampleWorkspace(locale);
       expect(workspace.label.length).toBeGreaterThan(0);
       expect(workspace.name.length).toBeGreaterThan(0);
-      expect(workspace.status.length).toBeGreaterThan(0);
       expect(sampleUser(locale).role?.length).toBeGreaterThan(0);
       expect(
         sampleNav(locale)

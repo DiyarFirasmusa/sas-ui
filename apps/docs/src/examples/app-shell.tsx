@@ -3,7 +3,7 @@ import { AppShell } from '@/components/ui/app-shell';
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu';
 import { BuildingIcon, HomeIcon, InboxIcon, SettingsIcon } from '@/components/ui/icons';
 import { NotificationsMenu, type NotificationItem } from '@/components/ui/notifications-menu';
-import { SidebarBrand, SidebarContent, SidebarFooter } from '@/components/ui/sidebar';
+import { SidebarBrand, SidebarContent } from '@/components/ui/sidebar';
 import { SidebarNav } from '@/components/ui/sidebar-nav';
 import { SidebarTenant } from '@/components/ui/sidebar-tenant';
 import { Topbar } from '@/components/ui/topbar';
@@ -45,17 +45,16 @@ const notifications: NotificationItem[] = [
   { id: 'n2', title: 'Stock count approved', time: 'Yesterday', read: true },
 ];
 
-function Frame({ hr = false }: { hr?: boolean }) {
+function Frame({ preset }: { preset?: string }) {
   const [mode, setMode] = useState<ColorMode>('light');
   const [locale, setLocale] = useState<Locale>('en');
   return (
     <div
-      data-preset-scope={hr ? 'hr' : undefined}
+      data-preset-scope={preset}
       className="border-stroke h-[32rem] w-full overflow-hidden rounded-lg border [contain:layout]"
     >
       <AppShell
-        mainId={hr ? 'hr-shell-demo-main' : 'shell-demo-main'}
-        variant={hr ? 'hr' : 'default'}
+        mainId={preset ? `${preset}-shell-demo-main` : 'shell-demo-main'}
         mobileBrand={
           <>
             <BuildingIcon />
@@ -70,7 +69,6 @@ function Frame({ hr = false }: { hr?: boolean }) {
             <SidebarContent>
               <SidebarNav items={items} currentPath="#home" />
             </SidebarContent>
-            {hr ? null : <SidebarFooter status="All systems operational" version="v1.0.0" />}
           </>
         }
         topbar={
@@ -91,9 +89,8 @@ function Frame({ hr = false }: { hr?: boolean }) {
         }
       >
         <p className="text-b1">
-          The sidebar sits at the inline start (right in Arabic), collapses to an icon rail on
-          desktop and becomes a drawer below 768px, opened from the phone header. Tab once to reveal
-          the skip link.
+          The sidebar sits at the inline start (right in Arabic) and becomes a drawer below 768px,
+          opened from the phone header. Tab once to reveal the skip link.
         </p>
       </AppShell>
     </div>
@@ -109,10 +106,10 @@ export const examples: Example[] = [
     render: () => <Frame />,
   },
   {
-    title: 'HR variant',
+    title: 'Same shell, hr preset',
     description:
-      'A fixed column with the tenant info card and flat sections, and the 62px blurred top bar, painted by the hr preset. The shell blocks add the full page.',
+      'The identical shell painted by the hr preset: only the colours change, never the sizes.',
     wide: true,
-    render: () => <Frame hr />,
+    render: () => <Frame preset="hr" />,
   },
 ];

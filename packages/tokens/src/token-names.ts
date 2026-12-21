@@ -201,19 +201,7 @@ export interface Geometry {
   inputFont: string;
 }
 
-export const COMPACT_GEOMETRY: Geometry = {
-  controlHeight: '40px',
-  controlHeightLg: '44px',
-  controlHeightSm: '32px',
-  controlHeightXs: '28px',
-  inputHeight: '40px',
-  controlRadius: '10px',
-  buttonPaddingX: '16px',
-  buttonFont: '600 13px / 20px var(--font-sans)',
-  inputFont: '400 13px / 20px var(--font-sans)',
-};
-
-export const COMFORTABLE_GEOMETRY: Geometry = {
+export const DEFAULT_GEOMETRY: Geometry = {
   controlHeight: '44px',
   controlHeightLg: '52px',
   controlHeightSm: '40px',
@@ -232,7 +220,7 @@ export interface Preset {
   description: string;
   /** Base corner radius (--radius). */
   radius: string;
-  /** Control sizes; the compact system when omitted. */
+  /** Control sizes; the shared default geometry when omitted. */
   geometry?: Geometry;
   light: ThemeTokens;
   dark: ThemeTokens;

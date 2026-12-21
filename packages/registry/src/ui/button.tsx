@@ -5,10 +5,9 @@ import { cn } from '@/lib/utils';
 import { variants, type VariantProps } from '@/lib/variants';
 
 /*
- * The owner's button (compact system of the inventory/tourism dashboards; the
- * `hr` preset makes the same component comfortable through the geometry
- * tokens): height from the preset (40px compact; lg 44 · sm 32 · xs 28), `px-control-x`
- * (16px), `rounded-control` (10px), `text-control` (600 13/19.5), a 1px
+ * The owner's button (the same geometry for every preset, from the geometry
+ * tokens): height 44px (lg 52 · sm 40 · xs 32), `px-control-x` (20px),
+ * `rounded-control` (10px), `text-control` (500 16/1.2), a 1px
  * transparent border so outlined variants do not shift the layout, a 150ms
  * colour/shadow transition, a 2px primary-highlight focus outline and the
  * disabled-container fill for disabled buttons. A bare icon child is 18px
@@ -49,15 +48,14 @@ const buttonVariants = variants(
         xs: "h-control-xs px-inline text-label [&_svg:not([class*='size-'])]:size-3.5",
         sm: "h-control-sm gap-tight px-inline text-label [&_svg:not([class*='size-'])]:size-4",
         default: 'h-control px-control-x',
-        // 20px wide in the compact system, 24px in the comfortable one.
-        lg: 'h-control-lg px-[calc(var(--control-px,16px)+4px)]',
+        // 24px of inline padding.
+        lg: 'h-control-lg px-[calc(var(--control-px,20px)+4px)]',
         // Fully rounded 40px, for a prominent call to action in a top bar.
         pill: 'h-10 rounded-pill px-5',
-        // 40px square in the compact system, 44px in the comfortable one:
-        // `min` picks control+2px against the input height. The preset's own
+        // 44px square: `min` picks control+2px against the input height. The preset's own
         // `--control-*` variables are read (not the `--spacing-control*` theme
         // ones, which resolve once at :root and so ignore a scoped preset).
-        icon: 'size-[min(calc(var(--control-h,40px)+2px),var(--control-h-input,40px))] px-0',
+        icon: 'size-[min(calc(var(--control-h,44px)+2px),var(--control-h-input,44px))] px-0',
         'icon-xs': "size-control-xs px-0 text-label [&_svg:not([class*='size-'])]:size-3.5",
         'icon-sm': "size-control-sm px-0 [&_svg:not([class*='size-'])]:size-4",
         'icon-lg': 'size-control-lg px-0',

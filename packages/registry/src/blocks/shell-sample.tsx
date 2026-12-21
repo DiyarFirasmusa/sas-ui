@@ -28,7 +28,6 @@ interface ShellCopy {
   billing: string;
   workspaceLabel: string;
   workspaceName: string;
-  status: string;
   userRole: string;
   userName: string;
   commands: string;
@@ -52,7 +51,6 @@ const COPY: Record<Locale, ShellCopy> = {
     billing: 'Billing',
     workspaceLabel: 'Workspace',
     workspaceName: 'Northwind Trading',
-    status: 'All systems operational',
     userRole: 'Operations manager',
     userName: 'Layla Hassan',
     commands: 'Actions',
@@ -93,7 +91,6 @@ const COPY: Record<Locale, ShellCopy> = {
     billing: 'الفوترة',
     workspaceLabel: 'مساحة العمل',
     workspaceName: 'شركة الشمال للتجارة',
-    status: 'كل الأنظمة تعمل بشكل طبيعي',
     userRole: 'مديرة العمليات',
     userName: 'ليلى حسن',
     commands: 'إجراءات',
@@ -155,10 +152,10 @@ function sampleUser(locale: Locale): ShellUser {
   };
 }
 
-/** The workspace block under the brand, and the status line of the footer. */
-function sampleWorkspace(locale: Locale): { label: string; name: string; status: string } {
+/** The workspace block under the brand. */
+function sampleWorkspace(locale: Locale): { label: string; name: string } {
   const copy = COPY[locale];
-  return { label: copy.workspaceLabel, name: copy.workspaceName, status: copy.status };
+  return { label: copy.workspaceLabel, name: copy.workspaceName };
 }
 
 function sampleNotifications(locale: Locale): ShellNotification[] {

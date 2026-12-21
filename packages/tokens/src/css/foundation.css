@@ -28,15 +28,15 @@
   --spacing-section: 40px;
   --spacing-region: 48px;
 
-  /* Control geometry comes from the preset (compact for inventory/tourism,
-     comfortable for HR): h-control, h-control-lg, h-control-sm, h-control-xs
-     and h-control-input; px-control-x is the button's inline padding. */
-  --spacing-control: var(--control-h, 40px);
-  --spacing-control-lg: var(--control-h-lg, 44px);
-  --spacing-control-sm: var(--control-h-sm, 32px);
-  --spacing-control-xs: var(--control-h-xs, 28px);
-  --spacing-control-input: var(--control-h-input, 40px);
-  --spacing-control-x: var(--control-px, 16px);
+  /* Control geometry is the same for every preset: h-control, h-control-lg,
+     h-control-sm, h-control-xs and h-control-input; px-control-x is the
+     button's inline padding. */
+  --spacing-control: var(--control-h, 44px);
+  --spacing-control-lg: var(--control-h-lg, 52px);
+  --spacing-control-sm: var(--control-h-sm, 40px);
+  --spacing-control-xs: var(--control-h-xs, 32px);
+  --spacing-control-input: var(--control-h-input, 44px);
+  --spacing-control-x: var(--control-px, 20px);
 
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -157,12 +157,12 @@
 @utility text-button-2 {
   font: 600 13px / 20px var(--font-sans);
 }
-/* Button labels and typed field text follow the preset's geometry. */
+/* Button labels and typed field text follow the shared control geometry. */
 @utility text-control {
-  font: var(--type-control, 600 13px / 20px var(--font-sans));
+  font: var(--type-control, 500 16px / 1.2 var(--font-sans));
 }
 @utility text-control-input {
-  font: var(--type-control-input, 400 13px / 20px var(--font-sans));
+  font: var(--type-control-input, 400 14px / 1.5 var(--font-sans));
 }
 @utility text-table-header {
   font: 600 12px / 18px var(--font-sans);

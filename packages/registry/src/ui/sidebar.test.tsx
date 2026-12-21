@@ -1,6 +1,4 @@
 import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { useState, type ReactNode } from 'react';
 import { describe, expect, it } from 'vitest';
 import {
   Sidebar,
@@ -16,24 +14,15 @@ import { renderWithLocale } from '@/test/render';
 
 const base: SidebarContextValue = {
   inShell: true,
-  collapsed: false,
-  setCollapsed: () => {},
   variant: 'desktop',
   mobileOpen: false,
   openMobile: () => {},
   closeMobile: () => {},
 };
 
-function Harness({
-  initiallyCollapsed = false,
-  context,
-}: {
-  initiallyCollapsed?: boolean;
-  context?: Partial<SidebarContextValue>;
-}) {
-  const [collapsed, setCollapsed] = useState(initiallyCollapsed);
+function Harness() {
   return (
-    <SidebarContext value={{ ...base, collapsed, setCollapsed, ...context }}>
+    <SidebarContext value={base}>
       <Sidebar>
         <SidebarBrand logo={<span>L</span>} title="SAS Suite" subtitle="Admin" />
         <SidebarContent>
@@ -47,111 +36,40 @@ function Harness({
   );
 }
 
-function inContext(value: Partial<SidebarContextValue>, children: ReactNode) {
-  return <SidebarContext value={{ ...base, ...value }}>{children}</SidebarContext>;
-}
-
 describe('Sidebar', () => {
-  it('is a labelled complementary landmark using the sidebar tokens and the 248px column', () => {
+  it('is a labelled complementary landmark: a fixed 248px column with no border', () => {
     render(<Harness />);
     const sidebar = screen.getByRole('complementary', { name: 'Sidebar' });
-    expect(sidebar).toHaveClass(
-      'bg-sidebar',
-      'text-sidebar-foreground',
-      'border-e',
-      'border-sidebar-border',
-      'w-62',
-      'px-row',
-    );
-    expect(sidebar).toHaveAttribute('data-layout', 'default');
+    expect(sidebar).toHaveClass('bg-sidebar', 'text-sidebar-foreground', 'w-62', 'p-row');
+    expect(sidebar).not.toHaveClass('border-e');
     expect(sidebar).not.toHaveAttribute('data-collapsed');
   });
 
-  it('shows the brand title and subtitle when expanded', () => {
+  it('shows the brand mark, title and subtitle with no rail toggle', () => {
     render(<Harness />);
-    expect(screen.getByText('SAS Suite')).toBeInTheDocument();
+    expect(screen.getByText('SAS Suite')).toHaveClass('text-h5');
     expect(screen.getByText('Admin')).toBeInTheDocument();
-  });
-
-  it('puts the rail toggle in the brand row and collapses to a 64px rail that keeps only the logo', async () => {
-    render(<Harness />);
-    const brand = document.querySelector('[data-slot="sidebar-brand"]');
-    expect(brand).toContainElement(screen.getByRole('button', { name: 'Collapse sidebar' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }));
-    const sidebar = screen.getByRole('complementary');
-    expect(sidebar).toHaveClass('w-16', 'px-2');
-    expect(sidebar).toHaveAttribute('data-collapsed');
-    expect(screen.queryByText('SAS Suite')).not.toBeInTheDocument();
-    expect(screen.getByText('L')).toBeInTheDocument();
-    const expand = screen.getByRole('button', { name: 'Expand sidebar' });
-    expect(expand).toHaveAttribute('aria-expanded', 'false');
-    await userEvent.click(expand);
-    expect(screen.getByText('SAS Suite')).toBeInTheDocument();
-  });
-
-  it('can be collapsed through the prop without a shell, and then has no toggle', () => {
-    render(
-      <Sidebar collapsed>
-        <SidebarBrand title="SAS Suite" />
-      </Sidebar>,
-    );
-    expect(screen.getByRole('complementary')).toHaveAttribute('data-collapsed');
-    expect(screen.queryByText('SAS Suite')).not.toBeInTheDocument();
+    expect(screen.getByText('L').parentElement).toHaveClass('size-10');
+    expect(document.querySelector('[data-slot="sidebar-brand"]')).toHaveClass('h-10', 'gap-inline');
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
 
-  it('leaves the toggle out when the shell says it is not collapsible', () => {
-    render(<Harness context={{ collapsible: false }} />);
-    expect(screen.queryByRole('button', { name: 'Collapse sidebar' })).not.toBeInTheDocument();
-  });
-
-  it('hides the collapse button inside the drawer and reserves room for its close button', () => {
+  it('reserves room for the drawer close button in the brand row', () => {
     render(
-      inContext(
-        { variant: 'drawer', mobileOpen: true },
-        <SidebarBrand title="SAS Suite" logo={<span>L</span>} />,
-      ),
+      <SidebarContext value={{ ...base, variant: 'drawer', mobileOpen: true }}>
+        <SidebarBrand title="SAS Suite" logo={<span>L</span>} />
+      </SidebarContext>,
     );
-    expect(screen.queryByRole('button')).not.toBeInTheDocument();
     expect(document.querySelector('[data-slot="sidebar-brand"]')).toHaveClass('pe-10');
   });
 
   it('exposes defaults to parts used outside a shell', () => {
     function Probe() {
-      const { inShell, collapsed, layout, collapsible, mobileHeader } = useSidebar();
-      return <p>{[inShell, collapsed, layout, collapsible, mobileHeader].join('-')}</p>;
+      const { inShell, variant } = useSidebar();
+      return <p>{[inShell, variant].join('-')}</p>;
     }
     render(<Probe />);
-    expect(screen.getByText('false-false-default-false-false')).toBeInTheDocument();
-  });
-
-  describe('hr layout', () => {
-    it('is a fixed column with no border and no rail, even when asked to collapse', () => {
-      render(
-        <SidebarContext value={{ ...base, collapsed: true, layout: 'hr' }}>
-          <Sidebar>
-            <SidebarBrand logo={<span>L</span>} title="HR" />
-          </Sidebar>
-        </SidebarContext>,
-      );
-      const sidebar = screen.getByRole('complementary');
-      expect(sidebar).toHaveAttribute('data-layout', 'hr');
-      expect(sidebar).toHaveClass('w-62', 'p-row');
-      expect(sidebar).not.toHaveClass('border-e');
-      expect(sidebar).not.toHaveAttribute('data-collapsed');
-      expect(screen.getByText('HR')).toBeInTheDocument();
-      expect(screen.queryByRole('button')).not.toBeInTheDocument();
-    });
-
-    it('can be chosen with the variant prop outside a shell', () => {
-      render(
-        <Sidebar variant="hr">
-          <SidebarBrand logo={<span>L</span>} title="HR" />
-        </Sidebar>,
-      );
-      expect(screen.getByRole('complementary')).toHaveAttribute('data-layout', 'hr');
-      expect(screen.getByText('L').parentElement).toHaveClass('size-10');
-    });
+    expect(screen.getByText('false-desktop')).toBeInTheDocument();
   });
 
   describe('footer', () => {
@@ -162,16 +80,11 @@ describe('Sidebar', () => {
       expect(screen.getByText('Footer')).toBeInTheDocument();
     });
 
-    it('shrinks the status to a named dot in the rail', () => {
-      render(<Harness initiallyCollapsed />);
-      expect(screen.queryByText('All systems operational')).not.toBeInTheDocument();
-      expect(screen.getByRole('img', { name: 'All systems operational' })).toBeInTheDocument();
-    });
-
     it('has no top border', () => {
       render(<Harness />);
       const footer = document.querySelector('[data-slot="sidebar-footer"]');
       expect(footer).toBeInTheDocument();
+      expect(footer).toHaveClass('pt-row');
       expect(footer?.className).not.toMatch(/border-t|border-b|\bborder\b/);
     });
 
@@ -186,23 +99,13 @@ describe('Sidebar', () => {
     });
   });
 
-  it('localises labels in Arabic', () => {
+  it('localises the landmark label in Arabic', () => {
     renderWithLocale(<Harness />, { locale: 'ar' });
     expect(screen.getByRole('complementary', { name: 'الشريط الجانبي' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'طي الشريط الجانبي' })).toBeInTheDocument();
   });
 
-  it('keeps the sidebar parts logical in RTL (no physical classes) and mirrors the toggle icon', () => {
-    renderWithLocale(<Harness />, { locale: 'ar' });
-    const toggle = screen.getByRole('button', { name: 'طي الشريط الجانبي' });
-    expect(toggle.querySelector('svg')).toHaveClass('rtl:-scale-x-100');
-    expect(screen.getByRole('complementary')).toHaveClass('border-e');
-  });
-
-  it('has no axe violations expanded and collapsed', async () => {
+  it('has no axe violations', async () => {
     render(<Harness />);
-    await expectNoA11yViolations();
-    await userEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }));
     await expectNoA11yViolations();
   });
 });

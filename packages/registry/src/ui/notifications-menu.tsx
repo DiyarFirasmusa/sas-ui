@@ -2,7 +2,7 @@ import { Button } from '@/components/ui/button';
 import { CheckIcon } from '@/components/ui/icons';
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from '@/components/ui/popover';
 import { Skeleton } from '@/components/ui/skeleton';
-import { topbarChip, useTopbarVariant } from '@/components/ui/topbar';
+import { topbarChip } from '@/components/ui/topbar';
 import { BellIcon } from '@/components/ui/topbar-icons';
 import { fillTemplate } from '@/lib/format-message';
 import { useLabels, type Messages } from '@/lib/locale';
@@ -121,8 +121,7 @@ function NotificationRow({
 /**
  * Bell in the top bar with an unread count; opens a popover of the latest
  * notifications (unread ones tinted, with a dot), a "mark all as read" button
- * and designed loading, error and empty states. It dresses to the surrounding
- * `Topbar` variant.
+ * and designed loading, error and empty states.
  */
 function NotificationsMenu({
   notifications = [],
@@ -137,7 +136,6 @@ function NotificationsMenu({
   className,
 }: NotificationsMenuProps) {
   const labels = useLabels(messages, overrides);
-  const variant = useTopbarVariant();
   const unread = count ?? notifications.filter((item) => item.read !== true).length;
   const shown = formatBadge(unread);
 
@@ -148,7 +146,7 @@ function NotificationsMenu({
         aria-label={
           unread > 0 ? fillTemplate(labels.withCount, { count: shown }) : labels.notifications
         }
-        className={cn(topbarChip(variant, 'icon'), className)}
+        className={cn(topbarChip('icon'), className)}
       >
         <BellIcon className="size-4.5" />
         {unread > 0 ? (
@@ -156,11 +154,7 @@ function NotificationsMenu({
             aria-hidden="true"
             data-slot="notifications-count"
             dir="ltr"
-            className={cn(
-              'tabular-nums',
-              variant === 'hr' &&
-                'pointer-events-none absolute end-0.5 top-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-pill bg-danger-solid px-[3px] text-[9px] leading-4 font-semibold text-danger-foreground',
-            )}
+            className="rounded-pill bg-danger-solid text-danger-foreground pointer-events-none absolute end-0.5 top-0.5 inline-flex h-4 min-w-4 items-center justify-center px-[3px] text-[9px] leading-4 font-semibold tabular-nums"
           >
             {shown}
           </span>

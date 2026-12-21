@@ -33,12 +33,12 @@ export const examples: Example[] = [
   {
     title: 'Geometry: the same in every preset',
     description:
-      'Heights, padding, radius and label type come from geometry tokens and are identical in every preset: 40px / 16px / 10px / 600 13px (lg 44, sm 32, xs 28).',
+      'Heights, padding, radius and label type come from geometry tokens and are identical in every preset: 44px / 20px / 10px / 500 16px (lg 52, sm 40, xs 32).',
     wide: true,
     render: () => (
       <div className="gap-row grid w-full">
-        <System preset="inventory" title="inventory: 40px, lg 44, sm 32, xs 28" />
-        <System preset="hr" title="hr: 40px, lg 44, sm 32, xs 28" />
+        <System preset="inventory" title="inventory: 44px, lg 52, sm 40, xs 32" />
+        <System preset="hr" title="hr: 44px, lg 52, sm 40, xs 32" />
       </div>
     ),
   },

@@ -6,8 +6,13 @@ All notable changes are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Every preset (`inventory`, `hr`, `accounts`, `sso`) now uses the `hr` geometry and layout: 44px controls (lg 52, sm 40, xs 32), 20px button padding, 500 16px button type, 400 14px field type, the fixed 248px sidebar with the tenant info card and flat sections, and the blurred top bar. Only the colours differ per preset.
+
 ### Removed
 
+- The compact layout and the `variant` / `layout` props that switched it: `AppShell` `variant`, `collapsed`, `defaultCollapsed`, `onCollapsedChange` and `hideCollapseButton`; `Sidebar` `variant` and `collapsed`; `Topbar` `variant` and `menuLabel`; `Shell01` `variant`, `topbarVariant`, `status` and `version`; `SidebarTenant` `icon`; `SidebarUser` `label`. The icon rail (`SidebarCollapseButton`, `SidebarNavRailItem`, `SidebarRailTooltip`), the accordion sidebar rows, the `sidebar` and `surface` top bar looks (`TopbarContext`, `useTopbarVariant`, `TopbarVariant`) and `COMPACT_GEOMETRY` are gone. `topbarChip` now takes only the chip kind.
 - The legacy `neutral` and `wine-lapis` presets. Four presets remain, one per ERP Core Figma system (`inventory`, `hr`, `accounts`, `sso`); `hr` is the new default for `sas-ui init`, the docs and the theme provider examples. Projects that pinned `neutral` or `wine-lapis` must pick one of the four.
 
 ### Added (Figma "ERP Core — Design System" alignment)
