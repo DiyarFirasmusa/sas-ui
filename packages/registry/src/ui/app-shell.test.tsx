@@ -84,55 +84,29 @@ describe('AppShell', () => {
     expect(screen.getByRole('main')).toHaveAttribute('id', 'content');
   });
 
-  it('collapses the desktop sidebar to a rail and back', async () => {
-    const onCollapsedChange = vi.fn();
-    render(<Shell onCollapsedChange={onCollapsedChange} />);
+  it('uses a fixed sidebar column with no rail toggle and the page padding', () => {
+    render(<Shell />);
     const aside = screen.getByRole('complementary', { name: 'Navigation' });
     expect(aside).toHaveClass('w-62');
-    await userEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }));
-    expect(aside).toHaveClass('w-16');
-    expect(onCollapsedChange).toHaveBeenLastCalledWith(true);
-    expect(within(aside).queryByText('SAS Suite')).not.toBeInTheDocument();
-    expect(within(aside).getByRole('link', { name: 'Home' })).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Expand sidebar' }));
-    expect(aside).toHaveClass('w-62');
-  });
-
-  it('can start collapsed and be controlled', () => {
-    const { rerender } = render(<Shell defaultCollapsed />);
-    expect(screen.getByRole('complementary')).toHaveClass('w-16');
-    rerender(<Shell collapsed={false} />);
-    expect(screen.getByRole('complementary')).toHaveClass('w-62');
-  });
-
-  it('can omit the rail toggle of the brand row', () => {
-    render(<Shell hideCollapseButton />);
     expect(screen.queryByRole('button', { name: 'Collapse sidebar' })).not.toBeInTheDocument();
-  });
-
-  it('offers the rail toggle in the brand row at the top of the sidebar', () => {
-    render(<Shell />);
-    const aside = screen.getByRole('complementary', { name: 'Navigation' });
-    const brand = aside.querySelector('[data-slot="sidebar-brand"]');
-    expect(brand).toContainElement(within(aside).getByRole('button', { name: 'Collapse sidebar' }));
-  });
-
-  it('pads the page like the dashboards: 16px on phones, 32px from md', () => {
-    render(<Shell />);
-    expect(screen.getByRole('main')).toHaveClass('p-4', 'md:p-page');
+    expect(screen.getByRole('main')).toHaveClass('p-4', 'md:px-7.5', 'md:py-6.5');
   });
 
   describe('phone header', () => {
-    it('shows a strip in the sidebar colours with the menu button and brand, and takes the button from the topbar', async () => {
+    it('always shows a strip in the sidebar colours with the menu button and brand', async () => {
       render(<Shell mobileBrand={<span>SAS Suite mark</span>} />);
       const strip = document.querySelector('[data-slot="mobile-header"]');
       expect(strip).toHaveClass('bg-sidebar', 'h-18', 'md:hidden');
       expect(strip).toHaveTextContent('SAS Suite mark');
       expect(screen.getAllByRole('button', { name: 'Open navigation menu' })).toHaveLength(1);
       expect(strip).toContainElement(screen.getByRole('button', { name: 'Open navigation menu' }));
-      expect(screen.getByRole('banner')).toHaveClass('max-md:top-18');
       await userEvent.click(screen.getByRole('button', { name: 'Open navigation menu' }));
       expect(await screen.findByRole('dialog', { name: 'Navigation' })).toBeInTheDocument();
+    });
+
+    it('shows the strip without a brand', () => {
+      render(<Shell />);
+      expect(document.querySelector('[data-slot="mobile-header"]')).toBeInTheDocument();
     });
 
     it('is not a second banner landmark', () => {
@@ -141,44 +115,15 @@ describe('AppShell', () => {
     });
   });
 
-  describe('hr variant', () => {
-    it('uses the fixed column, no rail toggle and the comfortable page padding', () => {
-      render(<Shell variant="hr" />);
-      const aside = screen.getByRole('complementary', { name: 'Navigation' });
-      expect(aside).toHaveAttribute('data-layout', 'hr');
-      expect(aside).toHaveClass('w-62');
-      expect(screen.queryByRole('button', { name: 'Collapse sidebar' })).not.toBeInTheDocument();
-      expect(screen.getByRole('main')).toHaveClass('md:px-7.5', 'md:py-6.5');
-      expect(screen.getByRole('banner')).toHaveAttribute('data-variant', 'hr');
-    });
-
-    it('ignores a collapsed request and always shows the phone strip', () => {
-      render(<Shell variant="hr" defaultCollapsed />);
-      expect(screen.getByRole('complementary')).not.toHaveAttribute('data-collapsed');
-      expect(document.querySelector('[data-slot="mobile-header"]')).toBeInTheDocument();
-    });
-
-    it('opens a wider drawer from the strip', async () => {
-      render(<Shell variant="hr" />);
-      await userEvent.click(screen.getByRole('button', { name: 'Open navigation menu' }));
-      const drawer = await screen.findByRole('dialog', { name: 'Navigation' });
-      expect(drawer).toHaveClass('w-72', 'bg-sidebar');
-    });
-  });
-
   describe('mobile drawer', () => {
-    it('opens from the topbar menu button as a start-edge dialog with the navigation', async () => {
+    it('opens from the phone strip menu button as a start-edge dialog with the navigation', async () => {
       render(<Shell />);
       await userEvent.click(screen.getByRole('button', { name: 'Open navigation menu' }));
       const drawer = await screen.findByRole('dialog', { name: 'Navigation' });
       expect(drawer).toHaveAttribute('data-side', 'start');
-      expect(drawer).toHaveClass('bg-sidebar');
+      expect(drawer).toHaveClass('w-72', 'bg-sidebar');
       expect(within(drawer).getByRole('link', { name: 'Home' })).toBeInTheDocument();
-      // The drawer is never the collapsed rail, and has no rail toggle.
       expect(within(drawer).getByText('SAS Suite')).toBeInTheDocument();
-      expect(
-        within(drawer).queryByRole('button', { name: 'Collapse sidebar' }),
-      ).not.toBeInTheDocument();
     });
 
     it('closes with Escape', async () => {
@@ -239,7 +184,7 @@ describe('AppShell', () => {
       const main = screen.getByRole('main');
       // First in a flex row = inline start, which is the right edge under dir="rtl".
       expect(aside.compareDocumentPosition(main) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-      expect(aside).toHaveClass('border-e');
+      expect(aside).toHaveClass('w-62');
       await userEvent.click(screen.getByRole('button', { name: 'فتح قائمة التنقل' }));
       const drawer = await screen.findByRole('dialog', { name: 'التنقل' });
       expect(drawer).toHaveAttribute('data-side', 'start');

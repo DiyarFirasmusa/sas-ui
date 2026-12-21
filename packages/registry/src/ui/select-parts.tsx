@@ -36,7 +36,7 @@ function SelectRoot<Value = string, Multiple extends boolean | undefined = false
 }
 
 interface SelectTriggerProps extends SelectPrimitive.Trigger.Props {
-  /** `sm` is a 40px trigger (compact system) for toolbars and table cells; the default matches `Input`. */
+  /** `sm` is a 40px trigger for toolbars and table cells; the default matches `Input`. */
   size?: 'default' | 'sm';
 }
 

@@ -14,7 +14,7 @@ export const controlClasses = [
   'data-[disabled]:cursor-not-allowed data-[disabled]:border-stroke data-[disabled]:bg-disabled-container data-[disabled]:text-text-inactive',
 ].join(' ');
 
-/** Opt-in control heights: `default` is 40px (Figma), `sm` 38px, `lg` the large button height. */
+/** Opt-in control heights: `default` is the 44px input height, `sm` 38px, `lg` the large button height. */
 export const controlSizeClasses = {
   default: '',
   sm: 'h-[38px]',

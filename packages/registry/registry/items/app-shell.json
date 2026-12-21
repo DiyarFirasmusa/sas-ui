@@ -3,7 +3,7 @@
   "type": "ui",
   "category": "layout",
   "title": "App shell",
-  "description": "The dashboards' application frame: 244px sidebar at the inline start (rail on desktop, drawer with a phone header below md), a top bar (sidebar, surface or hr look) with title, theme switch, language menu, notifications bell and account chip, a main region with skip link.",
+  "description": "Application frame: a fixed 248px sidebar at the inline start (a drawer with a phone header below md), the blurred top bar with title, theme switch, language button, notifications bell and account chip, a main region with skip link.",
   "files": [
     "ui/app-shell.tsx",
     "ui/topbar.tsx",

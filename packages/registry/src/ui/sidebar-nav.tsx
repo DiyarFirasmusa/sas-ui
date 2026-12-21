@@ -6,7 +6,6 @@ import {
   type NavLinkProps,
   type RenderNavLink,
 } from '@/components/ui/sidebar-nav-items';
-import { SidebarNavRailItem } from '@/components/ui/sidebar-nav-rail';
 import { useLabels, type Messages } from '@/lib/locale';
 import {
   ancestorIds,
@@ -29,7 +28,7 @@ const messages: Messages<'navigation' | 'toggleGroup'> = {
 
 const defaultRenderLink: RenderNavLink = ({ children, ...props }) => <a {...props}>{children}</a>;
 
-/** One labelled run of links in the flat (`hr`) layout. */
+/** One labelled run of links under a small heading. */
 function FlatSection({ section, context }: { section: NavSection; context: NavContext }) {
   const headingId = useId();
   return (
@@ -70,12 +69,9 @@ interface SidebarNavProps extends Omit<ComponentProps<'nav'>, 'children'> {
 }
 
 /**
- * Data-driven navigation. In the default layout: links and accordion groups
- * (header row with an icon, nested links with a start rule), the active branch
- * kept open, `pinned` entries at the bottom under a divider. In the `hr`
- * layout the groups become flat sections under small headings. In a collapsed
- * sidebar it shows icons only, each with a tooltip; pressing a group icon
- * expands the sidebar.
+ * Data-driven navigation: flat sections of links under small headings (a group
+ * becomes a section), the active link highlighted, `pinned` entries at the
+ * bottom under a divider.
  */
 function SidebarNav({
   items,
@@ -123,7 +119,6 @@ function SidebarNav({
 
   const activeItem = flattenNavItems(items).find((item) => item.id === activeId);
   const context: NavContext = {
-    layout: sidebar.layout,
     activeId,
     exactActive:
       Boolean(activeItem?.href && normalizePath(activeItem.href) === path) ||
@@ -146,62 +141,23 @@ function SidebarNav({
   };
 
   const { main, pinned } = splitPinned(items);
-  const rail = sidebar.collapsed && sidebar.layout !== 'hr';
-  const navProps = {
-    'data-slot': 'sidebar-nav',
-    'aria-label': ariaLabel ?? labels.navigation,
-    ...props,
-  };
-
-  if (rail) {
-    return (
-      <nav {...navProps} className={cn('flex min-h-full flex-1 flex-col', className)}>
-        <ul className="flex flex-col items-center gap-2">
-          {main.map((item) => (
-            <SidebarNavRailItem key={item.id} item={item} context={context} />
-          ))}
-        </ul>
-        {pinned.length > 0 ? (
-          <ul className="border-sidebar-border mt-auto flex flex-col items-center gap-2 border-t pt-2">
-            {pinned.map((item) => (
-              <SidebarNavRailItem key={item.id} item={item} context={context} />
-            ))}
-          </ul>
-        ) : null}
-      </nav>
-    );
-  }
-
-  if (sidebar.layout === 'hr') {
-    return (
-      <nav {...navProps} className={cn('flex min-h-full flex-1 flex-col gap-6', className)}>
-        {toNavSections(main).map((section) => (
-          <FlatSection key={section.id} section={section} context={context} />
-        ))}
-        {pinned.length > 0 ? (
-          <div className="border-sidebar-border pt-row mt-auto flex flex-col gap-6 border-t">
-            {toNavSections(pinned).map((section) => (
-              <FlatSection key={section.id} section={section} context={context} />
-            ))}
-          </div>
-        ) : null}
-      </nav>
-    );
-  }
 
   return (
-    <nav {...navProps} className={cn('flex min-h-full flex-1 flex-col gap-row', className)}>
-      <ul className="gap-tight flex flex-col">
-        {main.map((item) => (
-          <NavNode key={item.id} item={item} depth={0} context={context} />
-        ))}
-      </ul>
+    <nav
+      data-slot="sidebar-nav"
+      aria-label={ariaLabel ?? labels.navigation}
+      className={cn('flex min-h-full flex-1 flex-col gap-6', className)}
+      {...props}
+    >
+      {toNavSections(main).map((section) => (
+        <FlatSection key={section.id} section={section} context={context} />
+      ))}
       {pinned.length > 0 ? (
-        <ul className="gap-tight border-sidebar-border pt-row mt-auto flex flex-col border-t">
-          {pinned.map((item) => (
-            <NavNode key={item.id} item={item} depth={0} context={context} />
+        <div className="border-sidebar-border pt-row mt-auto flex flex-col gap-6 border-t">
+          {toNavSections(pinned).map((section) => (
+            <FlatSection key={section.id} section={section} context={context} />
           ))}
-        </ul>
+        </div>
       ) : null}
     </nav>
   );
