@@ -50,6 +50,11 @@ describe('TopbarAccount', () => {
     expect(screen.getByRole('button')).toHaveClass('bg-primary-light');
   });
 
+  it('uses the 44px bordered chip with a square avatar in the hr bar', () => {
+    account('hr');
+    expect(screen.getByRole('button')).toHaveClass('h-11', 'border-stroke', 'bg-surface-dim');
+  });
+
   it('works in Arabic', async () => {
     account('sidebar', vi.fn(), 'ar');
     expect(screen.getByRole('button', { name: 'قائمة حساب ليلى حسن' })).toBeInTheDocument();

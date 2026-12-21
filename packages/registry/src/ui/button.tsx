@@ -5,8 +5,9 @@ import { cn } from '@/lib/utils';
 import { variants, type VariantProps } from '@/lib/variants';
 
 /*
- * The owner's button (the same size in every preset): height from the geometry
- * tokens (40px; lg 44 · sm 32 · xs 28), `px-control-x`
+ * The owner's button (compact system of the inventory/tourism dashboards; the
+ * `hr` preset makes the same component comfortable through the geometry
+ * tokens): height from the preset (40px compact; lg 44 · sm 32 · xs 28), `px-control-x`
  * (16px), `rounded-control` (10px), `text-control` (600 13/19.5), a 1px
  * transparent border so outlined variants do not shift the layout, a 150ms
  * colour/shadow transition, a 2px primary-highlight focus outline and the
@@ -48,11 +49,11 @@ const buttonVariants = variants(
         xs: "h-control-xs px-inline text-label [&_svg:not([class*='size-'])]:size-3.5",
         sm: "h-control-sm gap-tight px-inline text-label [&_svg:not([class*='size-'])]:size-4",
         default: 'h-control px-control-x',
-        // 20px wide.
+        // 20px wide in the compact system, 24px in the comfortable one.
         lg: 'h-control-lg px-[calc(var(--control-px,16px)+4px)]',
         // Fully rounded 40px, for a prominent call to action in a top bar.
         pill: 'h-10 rounded-pill px-5',
-        // 40px square:
+        // 40px square in the compact system, 44px in the comfortable one:
         // `min` picks control+2px against the input height. The preset's own
         // `--control-*` variables are read (not the `--spacing-control*` theme
         // ones, which resolve once at :root and so ignore a scoped preset).

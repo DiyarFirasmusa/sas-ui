@@ -1,6 +1,7 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { BuildingIcon } from '@/components/ui/icons';
 import { useSidebar } from '@/components/ui/sidebar';
+import { SidebarInfoCard } from '@/components/ui/sidebar-info-card';
 import { SidebarRailTooltip } from '@/components/ui/sidebar-rail-tooltip';
 import { cn } from '@/lib/utils';
 
@@ -11,14 +12,28 @@ interface SidebarTenantProps extends Omit<ComponentProps<'div'>, 'title'> {
   name: string;
   /** Glyph for the rail tile. Defaults to a building. */
   icon?: ReactNode;
+  /** Extra detail after the label in the `hr` layout, e.g. a city. */
+  detail?: string;
 }
 
 /**
- * The workspace the user is in, under the brand: a tinted card with a small label over the name, and a single icon tile with a
- * tooltip in the rail.
+ * The workspace the user is in, under the brand. The default layout shows a
+ * tinted card with a small label over the name, and a single icon tile with a
+ * tooltip in the rail; the `hr` layout shows the info card.
  */
-function SidebarTenant({ label, name, icon, className, ...props }: SidebarTenantProps) {
-  const { collapsed } = useSidebar();
+function SidebarTenant({ label, name, icon, detail, className, ...props }: SidebarTenantProps) {
+  const { collapsed, layout } = useSidebar();
+
+  if (layout === 'hr') {
+    return (
+      <SidebarInfoCard
+        className={className}
+        title={name}
+        subtitle={[label, detail].filter(Boolean).join(' · ')}
+        {...props}
+      />
+    );
+  }
 
   if (collapsed) {
     const text = `${label}: ${name}`;

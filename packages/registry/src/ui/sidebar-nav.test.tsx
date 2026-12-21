@@ -336,6 +336,100 @@ describe('SidebarNav', () => {
     });
   });
 
+  describe('hr layout', () => {
+    function flat(path = '/') {
+      return (
+        <SidebarContext
+          value={{
+            inShell: true,
+            collapsed: false,
+            setCollapsed: vi.fn(),
+            variant: 'desktop',
+            mobileOpen: false,
+            openMobile: vi.fn(),
+            closeMobile: vi.fn(),
+            layout: 'hr',
+          }}
+        >
+          <SidebarNav items={items} currentPath={path} />
+        </SidebarContext>
+      );
+    }
+
+    it('shows groups as flat sections under small headings, with no accordion', () => {
+      render(flat());
+      expect(screen.getByText('Sales')).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /Sales/ })).not.toBeInTheDocument();
+      const orders = screen.getByRole('link', { name: /Orders/ });
+      expect(orders.closest('ul')).toHaveAccessibleName('Sales');
+      expect(screen.getByRole('link', { name: 'Staff' })).toBeInTheDocument();
+    });
+
+    it('marks the current page with the accent tokens on a 40px row', () => {
+      render(flat('/sales/orders'));
+      expect(screen.getByRole('link', { name: /Orders/ })).toHaveClass(
+        'h-10',
+        'rounded-md',
+        'bg-sidebar-accent',
+        'text-sidebar-accent-foreground',
+      );
+      expect(screen.getByRole('link', { name: /Invoices/ })).not.toHaveClass('bg-sidebar-accent');
+    });
+
+    it('lists pinned groups last as their own labelled section under a divider', () => {
+      render(
+        <SidebarContext
+          value={{
+            inShell: true,
+            collapsed: false,
+            setCollapsed: vi.fn(),
+            variant: 'desktop',
+            mobileOpen: false,
+            openMobile: vi.fn(),
+            closeMobile: vi.fn(),
+            layout: 'hr',
+          }}
+        >
+          <SidebarNav
+            items={[
+              ...items,
+              {
+                id: 'entity',
+                label: 'Entity settings',
+                pinned: true,
+                children: [{ id: 'units', label: 'Units', href: '/units' }],
+              },
+            ]}
+            currentPath="/"
+          />
+        </SidebarContext>,
+      );
+      const units = screen.getByRole('link', { name: 'Units' });
+      expect(units.closest('ul')).toHaveAccessibleName('Entity settings');
+      expect(units.closest('ul')?.parentElement?.parentElement).toHaveClass('mt-auto', 'border-t');
+    });
+
+    it('does not collapse to a rail', () => {
+      render(
+        <SidebarContext
+          value={{
+            inShell: true,
+            collapsed: true,
+            setCollapsed: vi.fn(),
+            variant: 'desktop',
+            mobileOpen: false,
+            openMobile: vi.fn(),
+            closeMobile: vi.fn(),
+            layout: 'hr',
+          }}
+        >
+          <SidebarNav items={items} currentPath="/" />
+        </SidebarContext>,
+      );
+      expect(screen.getByText('People')).toBeInTheDocument();
+    });
+  });
+
   it('localises the landmark and group toggles and keeps RTL order', async () => {
     renderWithLocale(<Nav currentPath="/sales/orders" />, { locale: 'ar' });
     expect(screen.getByRole('navigation', { name: 'التنقل الرئيسي' })).toBeInTheDocument();

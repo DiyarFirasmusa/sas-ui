@@ -4,6 +4,7 @@ import {
   Sidebar,
   SidebarContext,
   type SidebarContextValue,
+  type SidebarLayout,
 } from '@/components/ui/sidebar';
 import { SidebarMobileHeader } from '@/components/ui/sidebar-mobile-header';
 import { useLabels, type Messages } from '@/lib/locale';
@@ -46,9 +47,15 @@ interface AppShellProps extends Omit<ComponentProps<'div'>, 'children'> {
   /** The page. */
   children: ReactNode;
   /**
+   * Structure of the sidebar and the page padding: `default` is the compact
+   * dashboards (collapsible rail, accordion groups), `hr` the comfortable HR
+   * one (fixed column, flat sections, tenant card). The top bar follows it.
+   */
+  variant?: SidebarLayout;
+  /**
    * Logo and name for the phone header: a strip in the sidebar's colours with
    * the menu button, shown below `md` above the top bar. Without it the top
-   * bar carries the menu button.
+   * bar carries the menu button. The `hr` variant always shows the strip.
    */
   mobileBrand?: ReactNode;
   /** Controlled desktop rail state. */
@@ -76,6 +83,7 @@ function AppShell({
   sidebar,
   topbar,
   children,
+  variant = 'default',
   mobileBrand,
   collapsed: collapsedProp,
   defaultCollapsed = false,
@@ -94,8 +102,9 @@ function AppShell({
   });
   const [internalCollapsed, setInternalCollapsed] = useState(defaultCollapsed);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const collapsed = collapsedProp ?? internalCollapsed;
-  const showMobileHeader = mobileBrand !== undefined;
+  const hr = variant === 'hr';
+  const collapsed = hr ? false : (collapsedProp ?? internalCollapsed);
+  const showMobileHeader = hr || mobileBrand !== undefined;
 
   const setCollapsed = (next: boolean) => {
     if (collapsedProp === undefined) {
@@ -116,7 +125,8 @@ function AppShell({
       setMobileOpen(true);
     },
     closeMobile,
-    collapsible: !hideCollapseButton,
+    layout: variant,
+    collapsible: !hideCollapseButton && !hr,
     mobileHeader: showMobileHeader,
   } satisfies Partial<SidebarContextValue>;
   const desktop: SidebarContextValue = {
@@ -134,6 +144,7 @@ function AppShell({
     <SidebarContext value={desktop}>
       <div
         data-slot="app-shell"
+        data-variant={variant}
         className={cn('flex min-h-dvh bg-background text-text-primary', className)}
         {...props}
       >
@@ -151,13 +162,16 @@ function AppShell({
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
           <SheetContent
             side="start"
-            className="border-sidebar-border bg-sidebar text-sidebar-foreground w-62 max-w-[85vw] p-row md:hidden"
+            className={cn(
+              'border-sidebar-border bg-sidebar text-sidebar-foreground max-w-[85vw] md:hidden',
+              hr ? 'w-72 p-row' : 'w-62 p-row',
+            )}
           >
             <SheetTitle className="sr-only">{labels.navigation}</SheetTitle>
             <SidebarContext value={drawer}>
               <div
                 data-slot="sidebar-drawer"
-                className="flex min-h-0 flex-1 flex-col gap-4"
+                className={cn('flex min-h-0 flex-1 flex-col', hr ? 'gap-row' : 'gap-4')}
               >
                 {sidebar}
               </div>
@@ -171,7 +185,11 @@ function AppShell({
           <main
             id={mainId}
             tabIndex={-1}
-            className={cn('min-w-0 flex-1 p-4 outline-none md:p-page', mainClassName)}
+            className={cn(
+              'min-w-0 flex-1 p-4 outline-none',
+              hr ? 'md:px-7.5 md:py-6.5' : 'md:p-page',
+              mainClassName,
+            )}
           >
             {children}
           </main>

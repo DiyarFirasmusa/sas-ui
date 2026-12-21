@@ -61,7 +61,7 @@ Source: Figma file "ERP Core — Design System", page "02 · Foundations" (colou
 ## Foundation
 
 - Font: Cairo first for sans and heading.
-- Radius: sm 6, md 10, lg 16, xl 20, full 999 (`--radius-sm|md|lg|xl|pill`). `--radius` per preset is 1rem (= lg). The control radius is 10px in every preset, as in Figma.
+- Radius: sm 6, md 10, lg 16, xl 20, full 999 (`--radius-sm|md|lg|xl|pill`). `--radius` per preset is 1rem (= lg). The comfortable (HR) control radius is 10px, as in Figma.
 - Spacing: 4 8 12 16 20 24 32 40 48 → `tight`, `field`, `inline`, `row`, `panel`, `card`, `page`, `section`, `region`.
 - Type: `text-display` 700 30/40, `text-heading-lg` 700 24/32, `text-heading-md` 700 20/28, `text-heading-sm` 700 18/26, `text-title` 700 16/24, `text-body-lg` 400 16/24, `text-body` 400 14/22, `text-body-strong` 600 14/22, `text-body-sm` 400 13/20, `text-label` 600 13/20, `text-caption` 400 12/18, `text-caption-strong` 600 12/18. The old `text-h1…h5`, `text-b1…b3`, `text-button-*`, `text-kpi`, `text-metric`, `text-table-header` names remain and resolve to these styles.
 

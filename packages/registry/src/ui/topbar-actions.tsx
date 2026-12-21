@@ -54,10 +54,15 @@ const SEGMENT = {
     item: 'h-7 w-10 rounded-[9px] focus-visible:outline-primary-highlight',
     idle: 'text-text-secondary hover:text-text-primary',
   },
+  hr: {
+    group: 'h-9 gap-0.5 rounded-md border border-stroke bg-surface-dim p-0.5',
+    item: 'h-full gap-1.5 rounded-sm px-2.5 text-b3 focus-visible:outline-primary',
+    idle: 'text-text-secondary hover:text-text-primary',
+  },
 } as const;
 
 /**
- * Light / dark switch: two icon buttons in a pill,
+ * Light / dark switch: two icon buttons in a pill (labelled in the `hr` bar),
  * the current one pressed. The group stays left-to-right so the sun is always
  * on the left, as in the dashboards.
  */
@@ -79,7 +84,7 @@ function TopbarThemeSwitch({
   return (
     <div
       data-slot="topbar-theme-switch"
-      dir="ltr"
+      dir={variant === 'hr' ? undefined : 'ltr'}
       role="group"
       aria-label={labels.theme}
       className={cn('inline-flex items-center', style.group, className)}
@@ -91,17 +96,22 @@ function TopbarThemeSwitch({
             key={value}
             type="button"
             aria-pressed={pressed}
-            aria-label={label}
+            aria-label={variant === 'hr' ? undefined : label}
             onClick={() => {
               onModeChange(value);
             }}
             className={cn(
               'flex items-center justify-center transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2',
               style.item,
-              pressed ? 'bg-primary-container text-primary-foreground' : style.idle,
+              pressed
+                ? variant === 'hr'
+                  ? 'bg-primary text-primary-foreground'
+                  : 'bg-primary-container text-primary-foreground'
+                : style.idle,
             )}
           >
-            <Icon aria-hidden="true" className="size-[15px]" />
+            <Icon aria-hidden="true" className={variant === 'hr' ? 'size-3.5' : 'size-[15px]'} />
+            {variant === 'hr' ? label : null}
           </button>
         );
       })}
@@ -118,7 +128,8 @@ interface TopbarLanguageMenuProps {
 
 /**
  * Language control: a chip showing the current language that opens a short
- * menu. The name collapses to an icon below `md`.
+ * menu (the `hr` bar instead shows one button that flips to the other
+ * language). The name collapses to an icon below `md`.
  */
 function TopbarLanguageMenu({
   locale,
@@ -130,6 +141,25 @@ function TopbarLanguageMenu({
   const variant = useTopbarVariant();
   const names: Record<Locale, string> = { ar: labels.arabic, en: labels.english };
   const trigger = `${labels.language}: ${names[locale]}`;
+
+  if (variant === 'hr') {
+    const other: Locale = locale === 'ar' ? 'en' : 'ar';
+    return (
+      <button
+        type="button"
+        data-slot="topbar-language"
+        aria-label={labels.language}
+        lang={locale}
+        onClick={() => {
+          onLocaleChange(other);
+        }}
+        className={cn(topbarChip(variant, 'text'), className)}
+      >
+        <GlobeIcon aria-hidden="true" />
+        {names[locale]}
+      </button>
+    );
+  }
 
   return (
     <DropdownMenu>

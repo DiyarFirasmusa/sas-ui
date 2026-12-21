@@ -53,14 +53,21 @@ interface Shell01Props extends Omit<AppShellProps, 'sidebar' | 'topbar' | 'child
   renderLink?: RenderNavLink;
   /** Product mark and name at the top of the sidebar. */
   brand?: { logo?: ReactNode; title: ReactNode; subtitle?: ReactNode };
-  /** The workspace, warehouse or tenant under the brand: a tinted card. `false` leaves it out. */
-  workspace?: { label: string; name: string; icon?: ReactNode } | false;
-  /** Status line of the sidebar footer; `false` hides it. */
+  /**
+   * The workspace, warehouse or tenant under the brand: a tinted card (the HR
+   * layout shows the info card). `false` leaves it out.
+   */
+  workspace?: { label: string; name: string; detail?: string; icon?: ReactNode } | false;
+  /** Status line of the sidebar footer; `false` hides it. Not shown in the `hr` layout. */
   status?: string | false;
   /** Version shown at the end of the status line. */
   version?: string;
   user?: ShellUser;
-  /** Where the account menu lives: the top bar, as in the dashboards, or a block at the bottom of the sidebar. */
+  /**
+   * Where the account menu lives: the top bar, as in the dashboards, or a
+   * block at the bottom of the sidebar. With the `hr` variant the sidebar
+   * block also appears in the phone drawer, where the top bar is hidden.
+   */
   userPlacement?: 'topbar' | 'sidebar';
   onProfile?: () => void;
   onSignOut?: () => void;
@@ -79,7 +86,7 @@ interface Shell01Props extends Omit<AppShellProps, 'sidebar' | 'topbar' | 'child
   title?: ReactNode;
   /** Extra controls in the topbar, before search and notifications. */
   actions?: ReactNode;
-  /** Look of the top bar; `sidebar` by default. */
+  /** Look of the top bar; by default it follows `variant`. */
   topbarVariant?: TopbarVariant;
   children: ReactNode;
 }
@@ -88,8 +95,9 @@ interface Shell01Props extends Omit<AppShellProps, 'sidebar' | 'topbar' | 'child
  * The dashboards' application layout: a collapsible sidebar (brand, workspace
  * card, grouped accordion navigation with icons, status footer; a drawer on
  * phones) and a top bar with title, command palette (⌘K / Ctrl+K), theme and
- * language controls, a notification bell and the account chip. Every system
- * (`data-preset`) shares this layout; only the colours change. `children` is the page. Every list and handler is a prop with a sample
+ * language controls, a notification bell and the account chip. `variant="hr"`
+ * switches to the HR structure: fixed column, tenant info card, flat sections.
+ * `children` is the page. Every list and handler is a prop with a sample
  * default.
  */
 function Shell01({
@@ -117,13 +125,15 @@ function Shell01({
   title,
   actions,
   topbarVariant,
+  variant = 'default',
   mobileBrand,
   children,
   ...shellProps
 }: Shell01Props) {
   const labels = useLabels(messages);
   const { locale } = useLocale();
-  const look = topbarVariant ?? 'sidebar';
+  const hr = variant === 'hr';
+  const look = topbarVariant ?? (hr ? 'hr' : 'sidebar');
   const navItems = items ?? sampleNav(locale);
   const account = user ?? sampleUser(locale);
   const sample = sampleWorkspace(locale);
@@ -148,6 +158,7 @@ function Shell01({
   return (
     <AppShell
       {...shellProps}
+      variant={variant}
       mobileBrand={
         mobileBrand ?? (
           <>
@@ -172,16 +183,21 @@ function Shell01({
             />
           </SidebarContent>
           <SidebarFooter
-            status={statusText === false ? undefined : statusText}
+            status={hr || statusText === false ? undefined : statusText}
             version={version}
             className="empty:hidden"
           >
-            {userInSidebar ? (
+            {userInSidebar || hr ? (
               <ShellUserMenu
                 variant="sidebar"
                 user={account}
+                drawerOnly={!userInSidebar}
                 onProfile={onProfile}
                 onSignOut={onSignOut}
+                // The phone drawer has no top bar in the HR layout, so it carries these entries.
+                onLocaleChange={hr ? onLocaleChange : undefined}
+                mode={mode}
+                onModeChange={hr ? onModeChange : undefined}
               />
             ) : null}
           </SidebarFooter>

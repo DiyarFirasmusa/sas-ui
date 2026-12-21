@@ -28,7 +28,8 @@
   --spacing-section: 40px;
   --spacing-region: 48px;
 
-  /* Control geometry is the same in every preset: h-control, h-control-lg, h-control-sm, h-control-xs
+  /* Control geometry comes from the preset (compact for inventory/tourism,
+     comfortable for HR): h-control, h-control-lg, h-control-sm, h-control-xs
      and h-control-input; px-control-x is the button's inline padding. */
   --spacing-control: var(--control-h, 40px);
   --spacing-control-lg: var(--control-h-lg, 44px);

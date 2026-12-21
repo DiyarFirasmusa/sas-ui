@@ -12,6 +12,7 @@ import { expectNoA11yViolations } from '@/test/a11y';
 
 function context(overrides: Partial<NavContext> = {}): NavContext {
   return {
+    layout: 'default',
     activeId: null,
     exactActive: true,
     expanded: [],

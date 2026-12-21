@@ -26,6 +26,7 @@ interface DemoProps {
   locale: Locale;
   /** Preset painted on this subtree only, whatever the docs page uses. */
   preset: string;
+  variant?: Shell01Props['variant'];
   userPlacement?: Shell01Props['userPlacement'];
   topbarVariant?: Shell01Props['topbarVariant'];
 }
@@ -33,9 +34,9 @@ interface DemoProps {
 /**
  * One full-page shell: pinned to a language (so left-to-right and
  * right-to-left sit side by side) and painted by one preset through
- * `data-preset-scope`, so every system can be shown beside the others.
+ * `data-preset-scope`, so the HR sidebar can be shown beside the navy one.
  */
-function ShellDemo({ locale, preset, userPlacement, topbarVariant }: DemoProps) {
+function ShellDemo({ locale, preset, variant, userPlacement, topbarVariant }: DemoProps) {
   const [path, setPath] = useState('/customers');
   const [mode, setMode] = useState<ColorMode>('light');
   const [lang, setLang] = useState<Locale>(locale);
@@ -59,6 +60,7 @@ function ShellDemo({ locale, preset, userPlacement, topbarVariant }: DemoProps) 
         className="bg-background text-text-primary"
       >
         <Shell01
+          variant={variant}
           userPlacement={userPlacement}
           topbarVariant={topbarVariant}
           title={TITLES[lang]}
@@ -113,26 +115,26 @@ export const examples: Example[] = [
   },
   {
     fullBleed: true,
-    title: 'Same shell, inventory preset',
+    title: 'Compact dashboard, inventory preset',
     description:
-      'The identical shell under the inventory preset: the sizes, icons, sidebar and top bar are the same, only the colours change.',
+      'The inventory dashboard: a white sidebar with a wine selected item and the bar on the page surface (`topbarVariant="surface"`).',
     wide: true,
-    render: () => <ShellDemo locale="en" preset="inventory" />,
+    render: () => <ShellDemo locale="en" preset="inventory" topbarVariant="surface" />,
   },
   {
     fullBleed: true,
-    title: 'Same shell, hr preset',
+    title: 'HR dashboard, hr preset',
     description:
-      'The identical shell under the hr preset: only the colours change.',
+      'The HR dashboard through `data-preset-scope="hr"` and `variant="hr"`: a fixed deep plum column with the logo, a tenant info card and flat sections with a gold current page, the blurred 62px bar with a title accent. The account sits in the top bar on desktop and in the drawer on phones.',
     wide: true,
-    render: () => <ShellDemo locale="en" preset="hr" />,
+    render: () => <ShellDemo locale="en" preset="hr" variant="hr" />,
   },
   {
     fullBleed: true,
-    title: 'Same shell, accounts preset',
-    description: 'The identical shell under the accounts preset: only the colours change.',
+    title: 'HR dashboard, RTL',
+    description: 'The HR shell in Arabic, with the plum column on the right.',
     wide: true,
-    render: () => <ShellDemo locale="en" preset="accounts" />,
+    render: () => <ShellDemo locale="ar" preset="hr" variant="hr" />,
   },
   systemExample('SSO, list page, light', { system: 'sso', locale: 'ar' }),
   systemExample('Accounts, list page, light', { system: 'accounts', locale: 'ar' }),

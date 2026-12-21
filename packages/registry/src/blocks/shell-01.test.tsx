@@ -157,6 +157,47 @@ describe('Shell01', () => {
     expect(screen.getByRole('banner')).toHaveAttribute('data-variant', 'sidebar');
   });
 
+  describe('hr variant', () => {
+    it('shows the tenant info card, flat sections and the hr topbar', () => {
+      renderWithLocale(
+        <Shell01 variant="hr" title="Employees" currentPath="/customers">
+          <p>content</p>
+        </Shell01>,
+      );
+      const sidebar = screen.getByRole('complementary', { name: 'Navigation' });
+      expect(sidebar).toHaveAttribute('data-layout', 'hr');
+      expect(sidebar.querySelector('[data-slot="sidebar-info-card"]')).toBeInTheDocument();
+      expect(within(sidebar).queryByRole('button', { name: /Projects/ })).not.toBeInTheDocument();
+      expect(within(sidebar).getByRole('link', { name: 'All projects' })).toBeInTheDocument();
+      expect(within(sidebar).queryByText('All systems operational')).not.toBeInTheDocument();
+      expect(screen.getByRole('banner')).toHaveAttribute('data-variant', 'hr');
+    });
+
+    it('keeps language and theme reachable in the phone drawer, where the topbar is hidden', async () => {
+      const onLocaleChange = vi.fn();
+      renderWithLocale(
+        <Shell01 variant="hr" onLocaleChange={onLocaleChange} onModeChange={() => {}}>
+          <p>content</p>
+        </Shell01>,
+      );
+      await userEvent.click(screen.getByRole('button', { name: 'Open navigation menu' }));
+      const drawer = await screen.findByRole('dialog');
+      await userEvent.click(within(drawer).getByText('Layla Hassan'));
+      expect(await screen.findByRole('menuitem', { name: /Language/ })).toBeInTheDocument();
+      expect(screen.getByRole('menuitem', { name: /Theme/ })).toBeInTheDocument();
+    });
+
+    it('does not repeat the user block in the desktop sidebar', () => {
+      renderWithLocale(
+        <Shell01 variant="hr">
+          <p>content</p>
+        </Shell01>,
+      );
+      const sidebar = screen.getByRole('complementary', { name: 'Navigation' });
+      expect(within(sidebar).queryByText('Layla Hassan')).not.toBeInTheDocument();
+    });
+  });
+
   it('opens the navigation drawer from the topbar menu button', async () => {
     renderWithLocale(
       <Shell01>
@@ -204,9 +245,9 @@ describe('Shell01', () => {
     await expectNoA11yViolations(container);
   });
 
-  it('has no axe violations in Arabic', async () => {
+  it('has no axe violations in the hr variant, in Arabic', async () => {
     const { container } = renderWithLocale(
-      <Shell01 title="الموظفون" currentPath="/customers">
+      <Shell01 variant="hr" title="الموظفون" currentPath="/customers">
         <h1>الموظفون</h1>
       </Shell01>,
       { locale: 'ar' },

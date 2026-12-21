@@ -31,6 +31,16 @@ describe('TopbarThemeSwitch', () => {
     expect(screen.getByRole('button', { name: 'Light' })).toHaveAttribute('aria-pressed', 'true');
   });
 
+  it('shows labels in a bordered 36px segment in the hr bar', () => {
+    inBar('hr', <TopbarThemeSwitch mode="dark" onModeChange={() => {}} />);
+    const group = screen.getByRole('group', { name: 'Theme' });
+    expect(group).not.toHaveAttribute('dir');
+    expect(group).toHaveClass('h-9', 'rounded-md', 'bg-surface-dim');
+    const dark = screen.getByRole('button', { name: 'Dark' });
+    expect(dark).toHaveClass('bg-primary', 'text-primary-foreground');
+    expect(dark).toHaveAttribute('aria-pressed', 'true');
+  });
+
   it('is labelled in Arabic', () => {
     inBar('sidebar', <TopbarThemeSwitch mode="light" onModeChange={() => {}} />, 'ar');
     expect(screen.getByRole('group', { name: 'المظهر' })).toBeInTheDocument();
@@ -38,7 +48,7 @@ describe('TopbarThemeSwitch', () => {
   });
 
   it('has no axe violations in every variant', async () => {
-    for (const variant of ['sidebar', 'surface'] as const) {
+    for (const variant of ['sidebar', 'surface', 'hr'] as const) {
       const { unmount } = inBar(
         variant,
         <TopbarThemeSwitch mode="light" onModeChange={() => {}} />,
@@ -70,6 +80,15 @@ describe('TopbarLanguageMenu', () => {
     await userEvent.click(screen.getByRole('button', { name: 'اللغة: العربية' }));
     await userEvent.click(await screen.findByRole('menuitemradio', { name: 'العربية' }));
     expect(onLocaleChange).not.toHaveBeenCalled();
+  });
+
+  it('is a single toggle to the other language in the hr bar', async () => {
+    const onLocaleChange = vi.fn();
+    inBar('hr', <TopbarLanguageMenu locale="ar" onLocaleChange={onLocaleChange} />, 'ar');
+    const button = screen.getByRole('button', { name: 'اللغة' });
+    expect(button).toHaveClass('h-9', 'rounded-md');
+    await userEvent.click(button);
+    expect(onLocaleChange).toHaveBeenCalledWith('en');
   });
 
   it('has no axe violations closed and open', async () => {

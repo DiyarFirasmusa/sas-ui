@@ -17,6 +17,14 @@ const messages: Messages<'sidebar' | 'collapse' | 'expand'> = {
 };
 
 /**
+ * How the sidebar is built. `default` is the compact dashboards' sidebar: brand
+ * row with the rail toggle, a workspace card, grouped accordion navigation and
+ * a status footer. `hr` is the comfortable (HR) sidebar: a fixed column with
+ * the logo, a tenant info card and flat navigation under small headings. The
+ * layout is independent of the colour preset.
+ */
+type SidebarLayout = 'default' | 'hr';
+
 /**
  * What the sidebar parts need to know about the shell around them. `AppShell`
  * provides it; outside one, parts behave as a plain expanded desktop sidebar.
@@ -32,7 +40,9 @@ interface SidebarContextValue {
   openMobile: () => void;
   /** Closes the drawer; a no-op on desktop. Call it after a navigation. */
   closeMobile: () => void;
-  /** Whether the brand row offers the rail toggle. Default: in a shell. */
+  /** Structure of the sidebar. Default `default`. */
+  layout?: SidebarLayout;
+  /** Whether the brand row offers the rail toggle. Default: in a shell, except in the `hr` layout. */
   collapsible?: boolean;
   /** True when the shell draws its own phone header (menu button and brand), so the topbar skips its menu button. */
   mobileHeader?: boolean;
@@ -40,6 +50,7 @@ interface SidebarContextValue {
 
 /** The context with every optional field resolved. */
 interface SidebarState extends SidebarContextValue {
+  layout: SidebarLayout;
   collapsible: boolean;
   mobileHeader: boolean;
 }
@@ -58,9 +69,11 @@ const SidebarContext = createContext<SidebarContextValue>({
 
 function useSidebar(): SidebarState {
   const value = useContext(SidebarContext);
+  const layout = value.layout ?? 'default';
   return {
     ...value,
-    collapsible: value.collapsible ?? value.inShell,
+    layout,
+    collapsible: value.collapsible ?? (value.inShell && layout !== 'hr'),
     mobileHeader: value.mobileHeader ?? false,
   };
 }
@@ -71,6 +84,8 @@ const FOCUS_RING =
 interface SidebarProps extends ComponentProps<'aside'> {
   /** Narrow icon rail instead of the full sidebar. Defaults to the shell's collapsed state. */
   collapsed?: boolean;
+  /** Structure of the sidebar; defaults to the shell's. */
+  variant?: SidebarLayout;
 }
 
 /**
@@ -81,28 +96,35 @@ interface SidebarProps extends ComponentProps<'aside'> {
 function Sidebar({
   className,
   collapsed,
+  variant,
   children,
   'aria-label': ariaLabel,
   ...props
 }: SidebarProps) {
   const labels = useLabels(messages);
   const context = useSidebar();
-  const rail = collapsed ?? context.collapsed;
+  const layout = variant ?? context.layout;
+  const rail = layout === 'hr' ? false : (collapsed ?? context.collapsed);
   return (
     <aside
       data-slot="sidebar"
+      data-layout={layout}
       data-collapsed={rail || undefined}
       aria-label={ariaLabel ?? labels.sidebar}
       className={cn(
         'flex shrink-0 flex-col overflow-x-hidden bg-sidebar text-sidebar-foreground',
-        'gap-row border-e border-sidebar-border py-row',
-        'transition-[width] duration-200 motion-reduce:transition-none',
-        rail ? 'w-16 px-2' : 'w-62 px-row',
+        layout === 'hr'
+          ? 'w-62 gap-tight p-row'
+          : [
+              'gap-row border-e border-sidebar-border py-row',
+              'transition-[width] duration-200 motion-reduce:transition-none',
+              rail ? 'w-16 px-2' : 'w-62 px-row',
+            ],
         className,
       )}
       {...props}
     >
-      <SidebarContext value={{ ...context, collapsed: rail }}>{children}</SidebarContext>
+      <SidebarContext value={{ ...context, collapsed: rail, layout }}>{children}</SidebarContext>
     </aside>
   );
 }
@@ -145,15 +167,22 @@ interface SidebarBrandProps extends Omit<ComponentProps<'div'>, 'title'> {
 }
 
 /**
- * Product mark and name at the top. The rail toggle sits
- * at the end of the row (under the mark in the rail). Only the logo shows when
- * the sidebar is a rail.
+ * Product mark and name at the top. In the default layout the rail toggle sits
+ * at the end of the row (under the mark in the rail); the `hr` layout has
+ * none. Only the logo shows when the sidebar is a rail.
  */
 function SidebarBrand({ logo, title, subtitle, className, ...props }: SidebarBrandProps) {
-  const { collapsed, variant, collapsible } = useSidebar();
+  const { collapsed, variant, layout, collapsible } = useSidebar();
   const toggle = collapsible && variant === 'desktop' ? <SidebarCollapseButton /> : null;
   const mark = logo ? (
-    <span className="flex size-6 shrink-0 items-center justify-center">{logo}</span>
+    <span
+      className={cn(
+        'flex shrink-0 items-center justify-center',
+        layout === 'hr' ? 'size-10' : 'size-6',
+      )}
+    >
+      {logo}
+    </span>
   ) : null;
 
   if (collapsed) {
@@ -173,7 +202,8 @@ function SidebarBrand({ logo, title, subtitle, className, ...props }: SidebarBra
     <div
       data-slot="sidebar-brand"
       className={cn(
-        'flex shrink-0 items-center gap-2',
+        'flex shrink-0 items-center',
+        layout === 'hr' ? 'h-10 gap-inline' : 'gap-2',
         // The drawer's close button sits at the end of this row.
         variant === 'drawer' && 'pe-10',
         className,
@@ -182,7 +212,7 @@ function SidebarBrand({ logo, title, subtitle, className, ...props }: SidebarBra
     >
       {mark}
       <span className="flex min-w-0 flex-1 flex-col">
-        <span dir="auto" className="text-h4 truncate">
+        <span dir="auto" className={cn('truncate', layout === 'hr' ? 'text-h5' : 'text-h4')}>
           {title}
         </span>
         {subtitle ? (
@@ -220,12 +250,13 @@ interface SidebarFooterProps extends ComponentProps<'div'> {
  * render as given, so read `useSidebar().collapsed` to shorten them for the rail.
  */
 function SidebarFooter({ status, version, className, children, ...props }: SidebarFooterProps) {
-  const { collapsed } = useSidebar();
+  const { collapsed, layout } = useSidebar();
   return (
     <div
       data-slot="sidebar-footer"
       className={cn(
-        'mt-auto flex shrink-0 flex-col gap-field pt-3',
+        'mt-auto flex shrink-0 flex-col gap-field',
+        layout === 'hr' ? 'pt-row' : 'pt-3',
         collapsed && 'items-center',
         className,
       )}
@@ -271,6 +302,7 @@ export type {
   SidebarBrandProps,
   SidebarContextValue,
   SidebarFooterProps,
+  SidebarLayout,
   SidebarProps,
   SidebarState,
 };

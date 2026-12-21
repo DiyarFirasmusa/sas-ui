@@ -12,6 +12,7 @@ Figma wins. The dashboards' own code is the second reference:
 | System          | Apps                                                                           | Sheets and components                                                                                                                                                                      |
 | --------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Compact**     | `erp-Inventory-frontend`, `erp-tourism-react` (their CSS sheets are identical) | `src/style/{button,input,select,badge,tabs,steps,pagination,actions,topbar,attachments,datepicker}.css`, `tokens-type.css`, `src/layout/dashboard/**`                                      |
+| **Comfortable** | `erp-hr-frontend`                                                              | the same file names under its `src/style` (larger buttons, HR palette), `src/layout/dashboard/sidebar/components/{sidebar,sidebar-nav,sidebar-tenant,sidebar-user,sidebar-info-card}.tsx` |
 
 All paths are under `/Users/diyarfiras/Desktop/project/SAS/`.
 

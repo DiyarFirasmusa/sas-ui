@@ -141,6 +141,31 @@ describe('AppShell', () => {
     });
   });
 
+  describe('hr variant', () => {
+    it('uses the fixed column, no rail toggle and the comfortable page padding', () => {
+      render(<Shell variant="hr" />);
+      const aside = screen.getByRole('complementary', { name: 'Navigation' });
+      expect(aside).toHaveAttribute('data-layout', 'hr');
+      expect(aside).toHaveClass('w-62');
+      expect(screen.queryByRole('button', { name: 'Collapse sidebar' })).not.toBeInTheDocument();
+      expect(screen.getByRole('main')).toHaveClass('md:px-7.5', 'md:py-6.5');
+      expect(screen.getByRole('banner')).toHaveAttribute('data-variant', 'hr');
+    });
+
+    it('ignores a collapsed request and always shows the phone strip', () => {
+      render(<Shell variant="hr" defaultCollapsed />);
+      expect(screen.getByRole('complementary')).not.toHaveAttribute('data-collapsed');
+      expect(document.querySelector('[data-slot="mobile-header"]')).toBeInTheDocument();
+    });
+
+    it('opens a wider drawer from the strip', async () => {
+      render(<Shell variant="hr" />);
+      await userEvent.click(screen.getByRole('button', { name: 'Open navigation menu' }));
+      const drawer = await screen.findByRole('dialog', { name: 'Navigation' });
+      expect(drawer).toHaveClass('w-72', 'bg-sidebar');
+    });
+  });
+
   describe('mobile drawer', () => {
     it('opens from the topbar menu button as a start-edge dialog with the navigation', async () => {
       render(<Shell />);

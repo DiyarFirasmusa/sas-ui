@@ -48,6 +48,7 @@ function TopbarAccount({
 }: TopbarAccountProps) {
   const labels = useLabels(messages);
   const variant = useTopbarVariant();
+  const hr = variant === 'hr';
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -55,7 +56,12 @@ function TopbarAccount({
         aria-label={label ?? fillTemplate(labels.accountOf, { name })}
         className={cn(topbarChip(variant, 'account'), 'min-w-0 text-start', className)}
       >
-        <Avatar name={name} src={avatarSrc} size="sm" className="rounded-lg" />
+        <Avatar
+          name={name}
+          src={avatarSrc}
+          size="sm"
+          className={hr ? 'rounded-md' : 'rounded-lg'}
+        />
         <span className="flex min-w-0 flex-col leading-tight max-md:sr-only">
           <span dir="auto" className="text-button-2 truncate">
             {name}

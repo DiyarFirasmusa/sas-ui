@@ -180,8 +180,9 @@ export const ALIAS_TOKENS: Record<string, CoreTokenName> = {
 };
 
 /**
- * Component geometry: how tall, round and large-typed controls are. Every
- * preset uses the same compact geometry. Components read these through the
+ * Component geometry: how tall, round and large-typed controls are. Two house
+ * systems exist — the compact one of the inventory/tourism dashboards and the
+ * comfortable one of the HR dashboard. Components read these through the
  * `h-control*`, `rounded-control` and `text-control*` utilities.
  */
 export interface Geometry {
@@ -210,6 +211,18 @@ export const COMPACT_GEOMETRY: Geometry = {
   buttonPaddingX: '16px',
   buttonFont: '600 13px / 20px var(--font-sans)',
   inputFont: '400 13px / 20px var(--font-sans)',
+};
+
+export const COMFORTABLE_GEOMETRY: Geometry = {
+  controlHeight: '44px',
+  controlHeightLg: '52px',
+  controlHeightSm: '40px',
+  controlHeightXs: '32px',
+  inputHeight: '44px',
+  controlRadius: '10px',
+  buttonPaddingX: '20px',
+  buttonFont: '500 16px / 1.2 var(--font-sans)',
+  inputFont: '400 14px / 1.5 var(--font-sans)',
 };
 
 export interface Preset {

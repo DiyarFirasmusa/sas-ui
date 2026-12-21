@@ -41,6 +41,15 @@ describe('NotificationsMenu', () => {
     expect(screen.getByText('99+')).toBeInTheDocument();
   });
 
+  it('floats the count as a danger badge on the hr icon button', () => {
+    menu({}, 'hr');
+    expect(screen.getByRole('button')).toHaveClass('size-9');
+    expect(document.querySelector('[data-slot="notifications-count"]')).toHaveClass(
+      'bg-danger-solid',
+      'absolute',
+    );
+  });
+
   it('lists unread items tinted with a dot, selects one and marks all as read', async () => {
     const onSelect = vi.fn();
     const onMarkAllRead = vi.fn();
