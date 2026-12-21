@@ -18,7 +18,7 @@ All paths are under `/Users/diyarfiras/Desktop/project/SAS/`.
 
 ## Presets
 
-Six presets ship in `@sas-ui/tokens`: `neutral` (the default), `inventory`, `hr`, `accounts`, `sso` and `wine-lapis`.
+Four presets ship in `@sas-ui/tokens`, one per ERP Core Figma system: `sso` (the default), `inventory`, `hr` and `accounts`.
 Each is data: a light and a dark map of the 85 core tokens, a base `--radius`, and optionally a geometry. `hr` uses
 the comfortable geometry; every other preset uses the compact one.
 

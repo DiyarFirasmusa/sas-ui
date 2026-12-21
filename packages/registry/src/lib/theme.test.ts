@@ -85,8 +85,8 @@ describe('resolveMode', () => {
 
 describe('DOM application', () => {
   it('writes data-preset', () => {
-    applyPreset('wine-lapis');
-    expect(document.documentElement.dataset.preset).toBe('wine-lapis');
+    applyPreset('accounts');
+    expect(document.documentElement.dataset.preset).toBe('accounts');
   });
 
   it('toggles the dark class and colour scheme', () => {

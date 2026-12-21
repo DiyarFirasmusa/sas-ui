@@ -4,8 +4,7 @@
  *
  *   node scripts/import-preset.ts <tokens.css> <name> "<English label>" "<Arabic label>" "<description>"
  *
- * Re-run it to refresh a preset whose source palette changed — that is how
- * `wine-lapis` follows erp-tourism-react/src/style/tokens-colors.css.
+ * Re-run it to refresh a preset whose source palette changed.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { importPresetFromCss } from '../src/import-css.ts';

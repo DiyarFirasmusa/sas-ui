@@ -9,7 +9,7 @@ describe('Settings01PreferencesSection', () => {
   it('shows the current choices as pressed segments', () => {
     renderWithLocale(<Settings01PreferencesSection />);
     expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('button', { name: 'Neutral' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'SSO' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('button', { name: 'System' })).toHaveAttribute('aria-pressed', 'true');
   });
 
@@ -17,7 +17,7 @@ describe('Settings01PreferencesSection', () => {
     const onChange = vi.fn();
     renderWithLocale(<Settings01PreferencesSection onChange={onChange} />);
     await userEvent.click(screen.getByRole('button', { name: 'Dark' }));
-    expect(onChange).toHaveBeenLastCalledWith({ language: 'en', preset: 'neutral', mode: 'dark' });
+    expect(onChange).toHaveBeenLastCalledWith({ language: 'en', preset: 'sso', mode: 'dark' });
     await userEvent.click(screen.getByRole('button', { name: 'HR' }));
     expect(onChange).toHaveBeenLastCalledWith({ language: 'en', preset: 'hr', mode: 'dark' });
     await userEvent.click(screen.getByRole('button', { name: 'العربية' }));

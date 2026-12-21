@@ -56,7 +56,7 @@ Source: Figma file "ERP Core — Design System", page "02 · Foundations" (colou
 
 ## Presets
 
-`inventory`, `hr`, `accounts` and `sso` are the four Figma systems. `neutral` and `wine-lapis` are not in Figma and differ from them (neutral: ink primary on zinc; wine-lapis: burgundy/lapis), so they stay as they were, with the new slots filled from their own colours. Inventory and Accounts/SSO share the Light/Dark neutrals of the Figma columns and only differ in brand and navigation values.
+`inventory`, `hr`, `accounts` and `sso` are the four Figma systems and the only presets. Inventory and Accounts/SSO share the Light/Dark neutrals of the Figma columns and only differ in brand and navigation values.
 
 ## Foundation
 

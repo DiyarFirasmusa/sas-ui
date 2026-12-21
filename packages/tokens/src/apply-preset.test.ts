@@ -19,11 +19,11 @@ describe('apply-preset', () => {
   it('writes data-preset and remembers it', () => {
     applyPreset('hr');
     expect(document.documentElement.dataset.preset).toBe('hr');
-    expect(getStoredPreset('neutral')).toBe('hr');
+    expect(getStoredPreset('sso')).toBe('hr');
   });
 
   it('falls back when nothing is stored', () => {
-    expect(getStoredPreset('neutral')).toBe('neutral');
+    expect(getStoredPreset('sso')).toBe('sso');
     expect(getStoredMode()).toBe('system');
   });
 
@@ -50,6 +50,6 @@ describe('apply-preset', () => {
   });
 
   it('emits a no-flash script that names the default preset', () => {
-    expect(noFlashScript('neutral')).toContain("'neutral'");
+    expect(noFlashScript('sso')).toContain("'sso'");
   });
 });

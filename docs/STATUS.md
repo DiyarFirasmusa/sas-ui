@@ -6,7 +6,7 @@ Pre-1.0. Everything below is from the first build session.
 
 | Area                                                                                                      | State                                                                 |
 | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| Token system + 6 presets (`neutral`, `wine-lapis`, `inventory`, `hr`, `accounts`, `sso`)                  | done; AA contrast gate in both themes; importer for existing palettes |
+| Token system + 4 presets (`inventory`, `hr`, `accounts`, `sso`)                  | done; AA contrast gate in both themes; importer for existing palettes |
 | Registry: 87 items (≈ 60 components, helpers, hooks, test utilities)                                      | done; manifests, derived dependencies, house-rule tests               |
 | CLI `init · add · diff · list · theme`                                                                    | done; end-to-end checked against a real scratch Vite app              |
 | Docs app: examples for every component, preset/mode/language/direction switches, token and contrast pages | done                                                                  |

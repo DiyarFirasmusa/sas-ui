@@ -4,7 +4,7 @@ import { ThemeProvider, useTheme } from '@/components/ui/theme-provider';
 import { noFlashScript } from '@/lib/theme';
 import type { Example } from '../example-types';
 
-const PRESETS = ['neutral', 'hr', 'inventory', 'accounts', 'sso', 'wine-lapis'];
+const PRESETS = ['sso', 'hr', 'inventory', 'accounts'];
 
 /** The provider owns <html>; put back what the docs page had when the demo unmounts. */
 function RestoreRoot({ children }: { children: ReactNode }) {
@@ -78,7 +78,7 @@ export const examples: Example[] = [
       'Writes data-preset, the dark class, dir and lang on <html> and persists them. This demo changes the whole docs page and restores it when you leave.',
     render: () => (
       <RestoreRoot>
-        <ThemeProvider presets={PRESETS} defaultPreset="neutral" persist={false}>
+        <ThemeProvider presets={PRESETS} defaultPreset="sso" persist={false}>
           <Readout />
         </ThemeProvider>
       </RestoreRoot>
@@ -92,7 +92,7 @@ export const examples: Example[] = [
         className="border-stroke bg-surface-dim p-row text-b3 max-w-full overflow-x-auto rounded-lg border"
         dir="ltr"
       >
-        {noFlashScript('neutral', 'en')}
+        {noFlashScript('sso', 'en')}
       </pre>
     ),
   },

@@ -33,7 +33,7 @@ the local file, `sas-ui add` the library one, fix imports_.
 ## Step 0 — Install and tokens
 
 ```sh
-npx sas-ui init --preset <wine-lapis|inventory|hr> --all-presets --css src/style/styles.css
+npx sas-ui init --preset <sso|inventory|hr|accounts> --all-presets --css src/style/styles.css
 ```
 
 - `init` writes `src/style/sas-ui/theme.css` + `preset.css`, imports them into the
@@ -145,6 +145,6 @@ Sentry. Feature code calls the library; the library never knows about them.
 | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Visual drift (button heights, radii)   | Library defaults were taken from the apps (38px control, radius 0.75rem, same spacing roles). Compare screenshots per page before deleting the old files |
 | `tailwind-merge` changes class output  | Only affects conflicting classes; `cn` tests cover the SAS type ramp and spacing roles                                                                   |
-| Palette still moving (wine-lapis)      | Re-import it: `node packages/tokens/scripts/import-preset.ts …` — the contrast test names any pair that regressed                                        |
+| Palette still moving                   | Re-import it: `node packages/tokens/scripts/import-preset.ts …` — the contrast test names any pair that regressed                                        |
 | Apps pin different dependency versions | `sas-ui add` lists the versions it installs; align `@base-ui/react`, `tailwind-merge`, `sonner` before migrating                                         |
 | Local tweaks overwritten               | `add` never overwrites a changed file without `--overwrite`; use `diff` first                                                                            |

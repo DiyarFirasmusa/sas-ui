@@ -25,7 +25,7 @@ export interface InitOptions {
   skipAliasSetup?: boolean;
 }
 
-export const DEFAULT_PRESET = 'neutral';
+export const DEFAULT_PRESET = 'sso';
 /** Foundation items every project needs: they hold cn() and the variants helper. */
 const FOUNDATION_ITEMS = ['utils', 'variants'];
 

@@ -73,13 +73,13 @@ interface Settings01Preset {
 }
 
 const SAMPLE_PRESETS: readonly Settings01Preset[] = [
-  { name: 'neutral', label: 'Neutral', swatch: 'oklch(0.21 0.006 285)' },
+  { name: 'sso', label: 'SSO', swatch: 'oklch(0.52 0.13 235)' },
   { name: 'hr', label: 'HR', swatch: 'oklch(0.47 0.2 295)' },
 ];
 
 const DEFAULT_PREFERENCES: Settings01Preferences = {
   language: 'en',
-  preset: 'neutral',
+  preset: 'sso',
   mode: 'system',
 };
 

@@ -41,7 +41,7 @@ export function HomePage() {
             {t('home.browseBlocks')}
           </Button>
         </div>
-        <CommandChip command="npx sas-ui init --preset wine-lapis" />
+        <CommandChip command="npx sas-ui init --preset sso" />
         <div className="gap-field text-b2 text-text-muted flex flex-wrap justify-center">
           <Badge tone="primary">{t('home.badgeComponents', { count: components })}</Badge>
           <Badge tone="purple">{t('home.badgeBlocks', { count: blocks.length })}</Badge>

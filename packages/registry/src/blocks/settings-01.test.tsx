@@ -51,7 +51,7 @@ describe('Settings01', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Light' }));
     expect(onPreferencesChange).toHaveBeenCalledWith({
       language: 'en',
-      preset: 'neutral',
+      preset: 'sso',
       mode: 'light',
     });
 
