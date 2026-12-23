@@ -18,7 +18,7 @@ const packageJson: {
 
 function walk(directory: string): string[] {
   return readdirSync(directory).flatMap((entry) => {
-    const path = join(directory, entry);
+    const path = join(directory, entry).replaceAll('\\', '/');
     return statSync(path).isDirectory() ? walk(path) : [path];
   });
 }

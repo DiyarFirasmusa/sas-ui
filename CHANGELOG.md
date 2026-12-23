@@ -15,6 +15,10 @@ All notable changes are recorded here. The format follows
 - The compact layout and the `variant` / `layout` props that switched it: `AppShell` `variant`, `collapsed`, `defaultCollapsed`, `onCollapsedChange` and `hideCollapseButton`; `Sidebar` `variant` and `collapsed`; `Topbar` `variant` and `menuLabel`; `Shell01` `variant`, `topbarVariant`, `status` and `version`; `SidebarTenant` `icon`; `SidebarUser` `label`. The icon rail (`SidebarCollapseButton`, `SidebarNavRailItem`, `SidebarRailTooltip`), the accordion sidebar rows, the `sidebar` and `surface` top bar looks (`TopbarContext`, `useTopbarVariant`, `TopbarVariant`) and `COMPACT_GEOMETRY` are gone. `topbarChip` now takes only the chip kind.
 - The legacy `neutral` and `wine-lapis` presets. Four presets remain, one per ERP Core Figma system (`inventory`, `hr`, `accounts`, `sso`); `hr` is the new default for `sas-ui init`, the docs and the theme provider examples. Projects that pinned `neutral` or `wine-lapis` must pick one of the four.
 
+### Added
+
+- `app-shell-skeleton`: the loading frame of `AppShell` with the same sidebar, phone header, top bar and page padding, with slots for the sidebar's header and footer blocks and for the page; `appearAfter` keeps it hidden on a fast start.
+
 ### Added (Figma "ERP Core — Design System" alignment)
 
 - Presets `accounts` and `sso`; `inventory` and `hr` regenerated from Figma (four presets in total, light and dark).
