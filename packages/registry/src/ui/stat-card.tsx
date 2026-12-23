@@ -137,6 +137,9 @@ function DeltaBadge({ delta }: { delta: StatDelta }) {
 // The dashboards' KPI tile: 16px radius, a stroke, 20px padding, no shadow.
 const cardClass =
   'block w-full rounded-[var(--radius-kpi,16px)] border border-stroke bg-surface text-start';
+// A card with an icon tile measures itself, to drop the tile when it has no room beside the
+// figure. The size stands in for the content where the card is as wide as its content (a flex row).
+const measuredClass = '@container [contain-intrinsic-inline-size:14rem]';
 const interactiveClass =
   'cursor-pointer outline-none transition-colors hover:bg-hover-row focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background';
 
@@ -164,17 +167,28 @@ function StatCard({
   ...props
 }: StatCardProps) {
   const labels = useLabels(messages);
-  const shown = value === undefined || value === null || value === '' ? emptyValue : value;
-  const figure =
-    typeof shown === 'string' || typeof shown === 'number' ? (
-      <span dir="auto" className="inline-block">
-        {shown}
-      </span>
-    ) : (
-      shown
-    );
-
   const metric = variant === 'metric';
+  const shown = value === undefined || value === null || value === '' ? emptyValue : value;
+  const plain = typeof shown === 'string' || typeof shown === 'number';
+  // A long amount gets a smaller type and may wrap; it is never cut, because in
+  // Arabic the cut side is the one with the leading digits.
+  const length = plain ? String(shown).length : 0;
+  const figureSize =
+    length > 18
+      ? 'text-h4'
+      : length > 12
+        ? 'text-h3'
+        : metric || length > 8
+          ? 'text-h2'
+          : 'text-kpi';
+  const tileRoom =
+    length > 12
+      ? '@max-[14rem]:hidden'
+      : length > 8
+        ? '@max-[12rem]:hidden'
+        : length > 4
+          ? '@max-[11.5rem]:hidden'
+          : '@max-[8rem]:hidden';
   const figureLine = loading ? (
     <Skeleton className={metric ? 'my-0.5 h-7 w-20' : 'my-1 h-8 w-28'} />
   ) : (
@@ -182,18 +196,19 @@ function StatCard({
       data-slot="stat-card-value"
       data-tone={valueTone}
       className={cn(
-        'block truncate tabular-nums',
-        metric ? 'text-h2' : 'text-kpi',
+        'flex items-center tabular-nums',
+        metric ? 'min-h-8' : 'min-h-10',
+        figureSize,
         TEXT_TONE_CLASS[valueTone],
       )}
     >
-      {figure}
+      <span dir={plain ? 'auto' : undefined} className="min-w-0 break-words">
+        {shown}
+      </span>
     </span>
   );
   const labelLine = (
-    <span className={cn('block text-text-secondary', metric ? 'truncate text-b3' : 'text-b2')}>
-      {label}
-    </span>
+    <span className={cn('block text-text-secondary', metric ? 'text-b3' : 'text-b2')}>{label}</span>
   );
   const iconSlot = icon ? (
     <span
@@ -203,7 +218,7 @@ function StatCard({
       className={
         metric
           ? cn('inline-flex shrink-0 [&>svg]:size-5', TEXT_TONE_CLASS[iconTone])
-          : tileVariants({ tone })
+          : cn(tileVariants({ tone }), tileRoom)
       }
     >
       {icon}
@@ -243,7 +258,11 @@ function StatCard({
     </span>
   );
 
-  const cardClasses = cn(cardClass, metric ? 'px-panel py-row' : 'p-panel');
+  const cardClasses = cn(
+    cardClass,
+    metric ? 'px-panel py-row' : 'p-panel',
+    icon && !metric ? measuredClass : null,
+  );
   const shared = {
     'data-slot': 'stat-card',
     'data-variant': variant,

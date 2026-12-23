@@ -24,13 +24,14 @@ All notable changes are recorded here. The format follows
 - `RowActions` takes `onOpenChange`; an action takes `tone` (`primary`, `success`, `warning`), `title` and `separatorBefore`, and the `primary` action can be `destructive`.
 - `Badge` takes `shape` (`pill` or `tag`).
 - New `search-input`: the search box of `FilterBar` on its own, with a one-key `shortcut` and a read-only form.
-- `StatCard` has a compact `variant="metric"` (label above a figure in `valueTone`, bare icon in `iconTone`) and a `caption` with its own tone. Figures and deltas use `dir="auto"`, so a figure with an Arabic unit reads right to left and a sign still stays in front. The loading card is as tall as the loaded one.
+- `StatCard` has a compact `variant="metric"` (label above a figure in `valueTone`, bare icon in `iconTone`) and a `caption` with its own tone. Figures and deltas use `dir="auto"`, so a figure with an Arabic unit reads right to left and a sign still stays in front. The loading card is as tall as the loaded one. A long amount gets a smaller type and stays whole, and the icon tile steps aside when the card is too narrow for both.
 - `FilterBar` with `inlineFilters` also shows a filter that was set in the all-filters form, for as long as it is active; `hideSearch` leaves the search box out; text filters take an `inputMode`.
 - `FilterBarChip` can be used without `FilterBar`: its labels have defaults, a single choice is a list named by its label that closes after choosing, and filters take `disabled`, `required` (a sort order), `anyLabel`, a `count` on booleans, `presets` and an Apply `footer` on date ranges, and `loading` with `onOpenChange` for options that are fetched when the list opens.
 
 ### Fixed
 
 - `Steps`: upcoming steps use a readable text colour, and the scrolling row is reachable by keyboard when no step can be clicked.
+- Arabic filter chips keep a date in order ("من 2026-01-05"), and a range reads "من … إلى …".
 - `RowActions` keeps "Actions" as the button text when `label` names the row; the label is only read out.
 - `sidebar-nav`: the current page takes the `sidebar-selected` pill; it was painted like a hovered row.
 - `FilterBarChip` shows the chosen date or date range; it stayed empty. Chips are as tall as the search box.

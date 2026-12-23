@@ -20,6 +20,20 @@ describe('StatCard', () => {
     expect(screen.getByText('0')).toBeInTheDocument();
   });
 
+  it('never cuts a long amount: it gets a smaller type and may wrap', () => {
+    const { container, rerender } = render(<StatCard label="Revenue" value="1,250,000,000 IQD" />);
+    const figure = container.querySelector('[data-slot="stat-card-value"]');
+    expect(figure).toHaveTextContent('1,250,000,000 IQD');
+    expect(figure).toHaveClass('text-h3', 'min-h-10');
+    expect(figure?.innerHTML).not.toContain('truncate');
+    rerender(<StatCard label="Revenue" value="1,250,000,000,000.00 IQD" />);
+    expect(figure).toHaveClass('text-h4', 'min-h-10');
+    rerender(<StatCard label="Revenue" value="1,250,000" />);
+    expect(figure).toHaveClass('text-h2', 'min-h-10');
+    rerender(<StatCard label="Revenue" value="1,250" />);
+    expect(figure).toHaveClass('text-kpi', 'min-h-10');
+  });
+
   it('shows the empty value when there is none', () => {
     render(<StatCard label="Open" />);
     expect(screen.getByText('—')).toBeInTheDocument();
