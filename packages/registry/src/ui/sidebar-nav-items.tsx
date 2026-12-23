@@ -26,10 +26,10 @@ const FOCUS_RING =
 const HOVER = 'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground';
 
 const ROW = `flex min-w-0 items-center border border-transparent transition-colors ${FOCUS_RING}`;
-/** Row: 40px, flat, the current page takes the accent. */
+/** Row: 40px, flat, the current page takes the selected pill. */
 const FLAT_ROW = `${ROW} h-10 gap-3 rounded-md px-3 text-start`;
 const FLAT_IDLE = `text-h5 text-sidebar-foreground ${HOVER}`;
-const FLAT_ACTIVE = 'text-h5 bg-sidebar-accent text-sidebar-accent-foreground';
+const FLAT_ACTIVE = 'text-h5 bg-sidebar-selected text-sidebar-selected-foreground';
 const DISABLED = 'pointer-events-none opacity-50';
 
 function rowClasses(active: boolean): string {

@@ -173,16 +173,16 @@ describe('SidebarNav', () => {
   });
 
   describe('styling', () => {
-    it('draws rows as flat 40px rows and the active one from the accent tokens', () => {
+    it('draws rows as flat 40px rows and the active one from the selected tokens', () => {
       render(<Nav currentPath="/sales/orders" />);
       expect(screen.getByRole('link', { name: /Orders/ })).toHaveClass(
         'h-10',
         'rounded-md',
         'text-h5',
-        'bg-sidebar-accent',
-        'text-sidebar-accent-foreground',
+        'bg-sidebar-selected',
+        'text-sidebar-selected-foreground',
       );
-      expect(screen.getByRole('link', { name: /Invoices/ })).not.toHaveClass('bg-sidebar-accent');
+      expect(screen.getByRole('link', { name: /Invoices/ })).not.toHaveClass('bg-sidebar-selected');
       expect(screen.getByRole('link', { name: 'Home' })).toHaveClass('h-10', 'text-h5');
     });
   });
