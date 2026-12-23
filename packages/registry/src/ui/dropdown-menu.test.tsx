@@ -217,3 +217,18 @@ describe('DropdownMenu', () => {
     await expectNoA11yViolations();
   });
 });
+
+describe('DropdownMenuContent anchor', () => {
+  it('opens without a trigger next to the given element', async () => {
+    const row = document.body.appendChild(document.createElement('div'));
+    render(
+      <DropdownMenu open>
+        <DropdownMenuContent anchor={row}>
+          <DropdownMenuItem>Edit</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    );
+    expect(await screen.findByRole('menuitem', { name: 'Edit' })).toBeInTheDocument();
+    row.remove();
+  });
+});
