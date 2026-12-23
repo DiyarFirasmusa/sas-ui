@@ -4,6 +4,7 @@ export interface FilterOption {
   value: string;
   label: string;
   count?: number;
+  disabled?: boolean;
 }
 
 interface FilterBase {
@@ -13,11 +14,28 @@ interface FilterBase {
   /** Section heading in the filters panel. Filters without one share the first section. */
   group?: string;
   inlineOnly?: boolean;
+  disabled?: boolean;
+}
+
+/** A named range offered above the from/to pickers, for example "This month". Dates are `YYYY-MM-DD`. */
+export interface FilterDatePreset {
+  label: string;
+  from: string;
+  to: string;
 }
 
 export type FilterDefinition =
   | (FilterBase & { type: 'text'; placeholder?: string })
-  | (FilterBase & { type: 'select'; options: readonly FilterOption[] })
+  | (FilterBase & {
+      type: 'select';
+      options: readonly FilterOption[];
+      /** The options are still being fetched, for example since the chip opened. */
+      loading?: boolean;
+      /** Text of the choice that clears the filter. Default "Any". */
+      anyLabel?: string;
+      /** Always has a value (a sort order): no "Any" choice, no clear button, never counted as active. */
+      required?: boolean;
+    })
   | (FilterBase & {
       type: 'multi-select';
       options: readonly FilterOption[];
@@ -25,7 +43,12 @@ export type FilterDefinition =
       searchable?: boolean;
       footer?: boolean;
     })
-  | (FilterBase & { type: 'boolean'; display?: 'select' | 'checkbox' })
+  | (FilterBase & {
+      type: 'boolean';
+      display?: 'select' | 'checkbox';
+      /** Shown after the label of an inline chip ("Awaiting my approval 3"). */
+      count?: number;
+    })
   | (FilterBase & { type: 'number-range'; min?: number; max?: number })
   | (FilterBase & { type: 'date'; picker?: boolean })
   | (FilterBase & {
@@ -33,6 +56,7 @@ export type FilterDefinition =
       picker?: boolean;
       startLabel?: string;
       endLabel?: string;
+      presets?: readonly FilterDatePreset[];
     });
 
 export type FilterValues = Record<string, unknown>;
@@ -88,7 +112,7 @@ function isNumberRange(value: unknown): value is NumberRangeValue {
   );
 }
 
-function isDateRange(value: unknown): value is DateRangeValue {
+export function isDateRange(value: unknown): value is DateRangeValue {
   return (
     isRecord(value) &&
     (value.from === undefined || typeof value.from === 'string') &&
@@ -158,8 +182,12 @@ export function sanitizeFilterValue(definition: FilterDefinition, raw: unknown):
   }
 }
 
+function isRequired(definition: FilterDefinition): boolean {
+  return definition.type === 'select' && definition.required === true;
+}
+
 export function isFilterActive(definition: FilterDefinition, raw: unknown): boolean {
-  return sanitizeFilterValue(definition, raw) !== undefined;
+  return !isRequired(definition) && sanitizeFilterValue(definition, raw) !== undefined;
 }
 
 /** How many filters are set. The search text is not a filter. */
@@ -193,12 +221,16 @@ export function applyFilterValues(
   return next;
 }
 
-/** Removes every filter but keeps the search text and any other keys. */
+/** Removes every filter but keeps the search text, required choices and any other keys. */
 export function clearFilters(
   definitions: readonly FilterDefinition[],
   values: FilterValues,
 ): FilterValues {
-  return applyFilterValues(definitions, values, {});
+  return applyFilterValues(
+    definitions.filter((definition) => !isRequired(definition)),
+    values,
+    {},
+  );
 }
 
 /** Removes one filter by key. */
@@ -287,7 +319,7 @@ export function getFilterChips(
   const chips: FilterChip[] = [];
   for (const definition of definitions) {
     const clean = sanitizeFilterValue(definition, values[definition.key]);
-    if (clean === undefined) {
+    if (clean === undefined || isRequired(definition)) {
       continue;
     }
     const base = { key: definition.key, label: definition.label };

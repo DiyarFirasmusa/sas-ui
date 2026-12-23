@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { FilterBar } from '@/components/ui/filter-bar';
+import { FilterBarChip } from '@/components/ui/filter-bar-chip';
 import {
   parseFilters,
   serializeFilters,
@@ -94,6 +95,53 @@ function Inline({ panel }: { panel?: 'popover' | 'drawer' }) {
   );
 }
 
+const chips: FilterDefinition[] = [
+  {
+    key: 'order',
+    type: 'select',
+    label: 'Sort',
+    required: true,
+    options: [
+      { value: 'newest', label: 'Newest first' },
+      { value: 'oldest', label: 'Oldest first' },
+    ],
+  },
+  { key: 'mine', type: 'boolean', label: 'Awaiting my approval', display: 'checkbox', count: 3 },
+  {
+    key: 'period',
+    type: 'date-range',
+    label: 'Period',
+    picker: true,
+    presets: [
+      { label: 'January 2026', from: '2026-01-01', to: '2026-01-31' },
+      { label: 'Year 2026', from: '2026-01-01', to: '2026-12-31' },
+    ],
+  },
+  {
+    key: 'branch',
+    type: 'select',
+    label: 'Branch',
+    disabled: true,
+    options: [],
+  },
+];
+
+function Chips() {
+  const [value, setValue] = useState<FilterValues>({ order: 'newest' });
+  return (
+    <div className="gap-field flex flex-wrap items-center">
+      {chips.map((definition) => (
+        <FilterBarChip
+          key={definition.key}
+          definition={definition}
+          value={value[definition.key]}
+          onChange={(next) => setValue((current) => ({ ...current, [definition.key]: next }))}
+        />
+      ))}
+    </div>
+  );
+}
+
 export const examples: Example[] = [
   {
     title: 'Default',
@@ -111,7 +159,7 @@ export const examples: Example[] = [
   {
     title: 'Single row',
     description:
-      'Search, dropdown chips (40px, menu 280px wide), a toggle chip, the all-filters button and clear all in one row. Choosing in a chip applies at once.',
+      'Search, dropdown chips (as tall as the search box, menu 280px wide), a toggle chip, the all-filters button and clear all in one row. Choosing in a chip applies at once.',
     wide: true,
     render: () => <Inline />,
   },
@@ -120,6 +168,13 @@ export const examples: Example[] = [
     description: 'The all-filters button opens the 400px drawer from the end edge.',
     wide: true,
     render: () => <Inline panel="drawer" />,
+  },
+  {
+    title: 'Chips on their own',
+    description:
+      'A required choice that cannot be cleared, a checkbox tile with a count, date presets and a disabled filter.',
+    wide: true,
+    render: () => <Chips />,
   },
   {
     title: 'Metadata loading',

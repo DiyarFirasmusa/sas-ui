@@ -24,6 +24,7 @@ export const filterBarMessages: Messages<
   | 'chipUpTo'
   | 'chipBetween'
   | 'loading'
+  | 'loadingOptions'
   | 'loadError'
   | 'retry'
   | 'showResults'
@@ -52,6 +53,7 @@ export const filterBarMessages: Messages<
     chipUpTo: 'Up to {value}',
     chipBetween: '{from} – {to}',
     loading: 'Loading filters',
+    loadingOptions: 'Loading…',
     loadError: 'Could not load the filters.',
     retry: 'Retry',
     showResults: 'Show {count} results',
@@ -80,6 +82,7 @@ export const filterBarMessages: Messages<
     chipUpTo: 'حتى {value}',
     chipBetween: '{from} – {to}',
     loading: 'جارٍ تحميل عوامل التصفية',
+    loadingOptions: 'جارٍ التحميل…',
     loadError: 'تعذر تحميل عوامل التصفية.',
     retry: 'إعادة المحاولة',
     showResults: 'عرض {count} نتيجة',

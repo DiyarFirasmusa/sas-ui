@@ -23,11 +23,14 @@ All notable changes are recorded here. The format follows
 - `DataTable` takes `rowClassName`, `highlightedRowId` (tints a row that was just saved and scrolls it into view), `skeletonRows`, `titleActions`, `selectColumn="end"` and `selectAll={false}`; a click on a `label`, on a `role="button"` or inside `data-no-row-click` no longer opens the row.
 - `RowActions` takes `onOpenChange`; an action takes `tone` (`primary`, `success`, `warning`), `title` and `separatorBefore`, and the `primary` action can be `destructive`.
 - `Badge` takes `shape` (`pill` or `tag`).
+- New `search-input`: the search box of `FilterBar` on its own, with a one-key `shortcut` and a read-only form.
+- `FilterBarChip` can be used without `FilterBar`: its labels have defaults, a single choice is a list named by its label that closes after choosing, and filters take `disabled`, `required` (a sort order), `anyLabel`, a `count` on booleans, `presets` on date ranges and `loading` with `onOpenChange` for options that are fetched when the list opens.
 
 ### Fixed
 
 - `RowActions` keeps "Actions" as the button text when `label` names the row; the label is only read out.
 - `sidebar-nav`: the current page takes the `sidebar-selected` pill; it was painted like a hovered row.
+- `FilterBarChip` shows the chosen date or date range; it stayed empty. Chips are as tall as the search box.
 - CLI on Windows: `init` writes CSS `@import` paths with forward slashes, and dependency installation runs package-manager `.cmd` shims.
 
 ### Changed

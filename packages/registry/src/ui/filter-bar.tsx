@@ -4,9 +4,9 @@ import { Button } from '@/components/ui/button';
 import { FilterBarChip } from '@/components/ui/filter-bar-chip';
 import { FilterField } from '@/components/ui/filter-bar-fields';
 import { filterBarMessages as messages } from '@/components/ui/filter-bar-messages';
-import { CloseIcon, FilterIcon, SearchIcon } from '@/components/ui/icons';
-import { Input } from '@/components/ui/input';
+import { CloseIcon, FilterIcon } from '@/components/ui/icons';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { SearchInput } from '@/components/ui/search-input';
 import {
   Sheet,
   SheetBody,
@@ -236,38 +236,20 @@ function FilterBar({
   return (
     <div data-slot="filter-bar" className={cn('flex w-full flex-col gap-field', className)}>
       <div className="gap-field flex flex-wrap items-center">
-        <div
-          className={cn(
-            'relative min-w-48',
-            inline ? 'w-70 max-w-full flex-none' : 'flex-1 sm:max-w-sm',
-          )}
-        >
-          <SearchIcon className="text-text-muted pointer-events-none absolute start-3 top-1/2 -translate-y-1/2" />
-          <Input
-            type="search"
-            aria-label={labels.search}
-            placeholder={searchPlaceholder ?? labels.search}
-            value={text}
-            className="ps-9 pe-9 [&::-webkit-search-cancel-button]:hidden"
-            onChange={(event) => setText(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter') {
-                event.preventDefault();
-                commitSearch(text);
-              }
-            }}
-          />
-          {text !== '' ? (
-            <button
-              type="button"
-              aria-label={labels.clearSearch}
-              className="text-text-muted hover:bg-hover-row focus-visible:ring-ring absolute end-2 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-sm outline-none focus-visible:ring-2"
-              onClick={() => commitSearch('')}
-            >
-              <CloseIcon />
-            </button>
-          ) : null}
-        </div>
+        <SearchInput
+          value={text}
+          labels={{ search: labels.search, clear: labels.clearSearch }}
+          placeholder={searchPlaceholder}
+          className={inline ? 'w-70 max-w-full flex-none' : 'flex-1 sm:max-w-sm'}
+          onValueChange={setText}
+          onClear={() => commitSearch('')}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter') {
+              event.preventDefault();
+              commitSearch(text);
+            }
+          }}
+        />
 
         {inline
           ? inlineFilters.map((key) => {
@@ -277,11 +259,8 @@ function FilterBar({
                   key={key}
                   definition={definition}
                   value={value[key]}
-                  labels={{ ...labels, clearAll: labels.clear }}
+                  labels={labels}
                   defaultOpen={defaultOpenChip === key}
-                  formatRemove={(label, chipText) =>
-                    fillTemplate(labels.removeChip, { label, text: chipText })
-                  }
                   onChange={(next) =>
                     onChange(applyFilterValues(filters, value, { ...value, [key]: next }))
                   }
