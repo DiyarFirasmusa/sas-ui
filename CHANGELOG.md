@@ -6,10 +6,6 @@ All notable changes are recorded here. The format follows
 
 ## [Unreleased]
 
-### Fixed
-
-- `Steps`: upcoming steps use a readable text colour, and the scrolling row is reachable by keyboard when no step can be clicked.
-
 ### Added
 
 - New `search-select`: a button that opens a searchable list (single or multiple, client or server search, paging, clear).
@@ -34,6 +30,7 @@ All notable changes are recorded here. The format follows
 
 ### Fixed
 
+- `Steps`: upcoming steps use a readable text colour, and the scrolling row is reachable by keyboard when no step can be clicked.
 - `RowActions` keeps "Actions" as the button text when `label` names the row; the label is only read out.
 - `sidebar-nav`: the current page takes the `sidebar-selected` pill; it was painted like a hovered row.
 - `FilterBarChip` shows the chosen date or date range; it stayed empty. Chips are as tall as the search box.
