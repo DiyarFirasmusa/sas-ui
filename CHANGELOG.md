@@ -11,6 +11,7 @@ All notable changes are recorded here. The format follows
 - New `search-select`: a button that opens a searchable list (single or multiple, client or server search, paging, clear).
 - `SelectTrigger` takes `onClear` and `canClear` for a clear button.
 - `NumberInput` passes `aria-describedby` and `aria-required` to its text box, so a field's hint and error reach screen readers.
+- `DropdownMenuContent` takes `anchor`, for a menu opened without a trigger (a row's context menu).
 - `form-parts`: composable react-hook-form fields (`FormItem`, `FormLabel`, `FormControl`, `FormDescription`, `FormMessage` with `formatError`).
 - `Input` and `Textarea` take `dir` to force a direction; `SkeletonGroup` is exported; `Steps` and `TabBar` accept any icon component that takes `className`; `chart` re-exports the `ChartConfig` type.
 

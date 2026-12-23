@@ -26,6 +26,8 @@ interface DropdownMenuContentProps extends MenuPrimitive.Popup.Props {
   alignOffset?: number;
   side?: MenuPrimitive.Positioner.Props['side'];
   sideOffset?: number;
+  /** Element to position against when the menu is opened without a trigger. */
+  anchor?: MenuPrimitive.Positioner.Props['anchor'];
 }
 
 function DropdownMenuContent({
@@ -34,11 +36,13 @@ function DropdownMenuContent({
   alignOffset,
   side = 'bottom',
   sideOffset = 4,
+  anchor,
   ...props
 }: DropdownMenuContentProps) {
   return (
     <MenuPrimitive.Portal>
       <MenuPrimitive.Positioner
+        anchor={anchor}
         align={align}
         alignOffset={alignOffset}
         side={side}
