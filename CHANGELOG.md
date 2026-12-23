@@ -30,6 +30,7 @@ All notable changes are recorded here. The format follows
 
 - `TabBar` exports its look (`tabBarTrackVariants`, `tabBarTabVariants`) for tabs that are links to other pages.
 - Date filters (`FilterBar`, `FilterBarChip`) have a month and a year list in the calendar.
+- `NotificationsMenu` takes `open` and `onOpenChange`, a `label` per notification (its kind or sender), a reason for an error, `hasMore` with `onLoadMore`, and `viewAllHref` with `renderLink` for a link to the page with all of them.
 
 ### Fixed
 

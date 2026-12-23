@@ -1,5 +1,6 @@
+import { useState, type ComponentProps, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
-import { CheckIcon } from '@/components/ui/icons';
+import { CheckIcon, ChevronRightIcon } from '@/components/ui/icons';
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from '@/components/ui/popover';
 import { Skeleton } from '@/components/ui/skeleton';
 import { topbarChip } from '@/components/ui/topbar';
@@ -19,6 +20,8 @@ const messages: Messages<
   | 'loading'
   | 'error'
   | 'retry'
+  | 'loadMore'
+  | 'viewAll'
 > = {
   en: {
     notifications: 'Notifications',
@@ -30,6 +33,8 @@ const messages: Messages<
     loading: 'Loading notifications',
     error: 'Notifications could not be loaded.',
     retry: 'Try again',
+    loadMore: 'Load more',
+    viewAll: 'View all notifications',
   },
   ar: {
     notifications: 'الإشعارات',
@@ -41,6 +46,8 @@ const messages: Messages<
     loading: 'جارٍ تحميل الإشعارات',
     error: 'تعذّر تحميل الإشعارات.',
     retry: 'أعد المحاولة',
+    loadMore: 'تحميل المزيد',
+    viewAll: 'عرض كل الإشعارات',
   },
 };
 
@@ -50,34 +57,49 @@ interface NotificationItem {
   description?: string;
   /** Display text such as "5 min ago"; the app formats it. */
   time?: string;
+  /** Kind or sender, in front of the time: plain text or a small `Badge`. */
+  label?: ReactNode;
   read?: boolean;
 }
 
-interface NotificationsMenuProps {
-  notifications?: readonly NotificationItem[];
+type ViewAllLinkProps = ComponentProps<'a'> & { href: string };
+
+interface NotificationsMenuProps<TItem extends NotificationItem = NotificationItem> {
+  notifications?: readonly TItem[];
   /** Overrides the badge when the total is known server-side. Defaults to the unread count. */
   count?: number;
   /** Shows skeleton rows in the list. */
   loading?: boolean;
-  /** Shows an error with a retry button in the list. */
-  error?: boolean;
+  /** Shows an error with a retry button in the list; a string adds the reason. */
+  error?: boolean | string;
   onRetry?: () => void;
-  onSelect?: (notification: NotificationItem) => void;
+  onSelect?: (notification: TItem) => void;
   onMarkAllRead?: () => void;
   /** Disables "mark all as read" while the request runs. */
   markingAllRead?: boolean;
+  /** Controlled open state, for an app that loads the list when it opens. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** Shows a button for older notifications under the list. */
+  hasMore?: boolean;
+  onLoadMore?: () => void;
+  loadingMore?: boolean;
+  /** Address of the page with every notification; adds a link under the list. */
+  viewAllHref?: string;
+  /** Renders that link with the app's router. */
+  renderLink?: (props: ViewAllLinkProps) => ReactNode;
   labels?: Partial<Record<keyof (typeof messages)['en'], string>>;
   className?: string;
 }
 
-function NotificationRow({
+function NotificationRow<TItem extends NotificationItem>({
   item,
   unreadLabel,
   onSelect,
 }: {
-  item: NotificationItem;
+  item: TItem;
   unreadLabel: string;
-  onSelect?: (notification: NotificationItem) => void;
+  onSelect?: (notification: TItem) => void;
 }) {
   const unread = item.read !== true;
   return (
@@ -99,9 +121,18 @@ function NotificationRow({
         )}
       />
       <span className="flex min-w-0 flex-1 flex-col gap-1">
-        {item.time ? (
-          <span className="flex justify-end">
-            <span className="text-b3 text-text-muted shrink-0 tabular-nums">{item.time}</span>
+        {item.time || item.label ? (
+          <span className="gap-field flex items-center">
+            {item.label ? (
+              <span dir="auto" className="text-b3 text-text-secondary min-w-0 truncate">
+                {item.label}
+              </span>
+            ) : null}
+            {item.time ? (
+              <span dir="auto" className="text-b3 text-text-muted ms-auto shrink-0 tabular-nums">
+                {item.time}
+              </span>
+            ) : null}
           </span>
         ) : null}
         <span dir="auto" className={cn('text-text-primary', unread ? 'text-h5' : 'text-b2')}>
@@ -120,10 +151,11 @@ function NotificationRow({
 
 /**
  * Bell in the top bar with an unread count; opens a popover of the latest
- * notifications (unread ones tinted, with a dot), a "mark all as read" button
- * and designed loading, error and empty states.
+ * notifications (unread ones tinted, with a dot), a "mark all as read" button,
+ * an optional link to the page with all of them, and designed loading, error
+ * and empty states.
  */
-function NotificationsMenu({
+function NotificationsMenu<TItem extends NotificationItem = NotificationItem>({
   notifications = [],
   count,
   loading = false,
@@ -132,15 +164,27 @@ function NotificationsMenu({
   onSelect,
   onMarkAllRead,
   markingAllRead = false,
+  open,
+  onOpenChange,
+  hasMore = false,
+  onLoadMore,
+  loadingMore = false,
+  viewAllHref,
+  renderLink = ({ children, ...props }) => <a {...props}>{children}</a>,
   labels: overrides,
   className,
-}: NotificationsMenuProps) {
+}: NotificationsMenuProps<TItem>) {
   const labels = useLabels(messages, overrides);
+  const [innerOpen, setInnerOpen] = useState(false);
+  const changeOpen = (next: boolean) => {
+    setInnerOpen(next);
+    onOpenChange?.(next);
+  };
   const unread = count ?? notifications.filter((item) => item.read !== true).length;
   const shown = formatBadge(unread);
 
   return (
-    <Popover>
+    <Popover open={open ?? innerOpen} onOpenChange={changeOpen}>
       <PopoverTrigger
         data-slot="notifications-menu"
         aria-label={
@@ -207,6 +251,11 @@ function NotificationsMenu({
               className="gap-inline px-row py-panel flex flex-col items-center text-center"
             >
               <p className="text-b2 text-text-secondary">{labels.error}</p>
+              {typeof error === 'string' ? (
+                <p dir="auto" className="text-b3 text-text-muted">
+                  {error}
+                </p>
+              ) : null}
               {onRetry ? (
                 <Button type="button" variant="outline" size="sm" onClick={onRetry}>
                   {labels.retry}
@@ -222,9 +271,38 @@ function NotificationsMenu({
                   <NotificationRow item={item} unreadLabel={labels.unread} onSelect={onSelect} />
                 </li>
               ))}
+              {hasMore ? (
+                <li className="flex justify-center p-1">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    disabled={loadingMore}
+                    onClick={onLoadMore}
+                  >
+                    {labels.loadMore}
+                  </Button>
+                </li>
+              ) : null}
             </ul>
           )}
         </div>
+        {viewAllHref === undefined
+          ? null
+          : renderLink({
+              href: viewAllHref,
+              className:
+                'flex min-h-11 items-center justify-between gap-inline border-t border-stroke-subtle px-row py-field text-h5 text-text-primary outline-none hover:bg-hover-row focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-highlight',
+              onClick: () => {
+                changeOpen(false);
+              },
+              children: (
+                <>
+                  {labels.viewAll}
+                  <ChevronRightIcon className="text-text-secondary size-4 shrink-0" />
+                </>
+              ),
+            })}
       </PopoverContent>
     </Popover>
   );
