@@ -21,6 +21,7 @@ All notable changes are recorded here. The format follows
 
 ### Fixed
 
+- `sidebar-nav`: the current page takes the `sidebar-selected` pill; it was painted like a hovered row.
 - CLI on Windows: `init` writes CSS `@import` paths with forward slashes, and dependency installation runs package-manager `.cmd` shims.
 
 ### Changed
