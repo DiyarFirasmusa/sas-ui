@@ -50,6 +50,8 @@ type InputProps = Omit<React.ComponentProps<'input'>, 'dir' | 'size'> & {
    * value is always left-to-right while the placeholder keeps the UI direction.
    */
   kind?: 'text' | 'latin';
+  /** Forces a direction, winning over `kind` and the automatic one. */
+  dir?: string;
 };
 
 /**
@@ -62,6 +64,7 @@ function Input({
   kind = 'text',
   size = 'default',
   autoDirection = true,
+  dir,
   type = 'text',
   value,
   defaultValue,
@@ -84,7 +87,7 @@ function Input({
       data-slot="input"
       data-size={size}
       type={type}
-      dir={direction}
+      dir={dir ?? direction}
       value={value}
       defaultValue={defaultValue}
       onChange={handleChange}

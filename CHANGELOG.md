@@ -8,6 +8,8 @@ All notable changes are recorded here. The format follows
 
 ### Added
 
+- `form-parts`: composable react-hook-form fields (`FormItem`, `FormLabel`, `FormControl`, `FormDescription`, `FormMessage` with `formatError`).
+- `Input` and `Textarea` take `dir` to force a direction; `SkeletonGroup` is exported; `Steps` and `TabBar` accept any icon component that takes `className`; `chart` re-exports the `ChartConfig` type.
 - `dms` preset (soft yellow on matte charcoal), imported from the DMS dashboard tokens; passes the AA contrast gate in light and dark with no exceptions.
 
 ### Fixed
