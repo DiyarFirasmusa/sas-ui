@@ -1,0 +1,8 @@
+{
+  "name": "search-select",
+  "type": "ui",
+  "category": "form",
+  "title": "Search select",
+  "description": "A button that opens a searchable list: single or multiple choice, client or server search, paging on scroll and an optional clear button.",
+  "files": ["ui/search-select.tsx"]
+}
