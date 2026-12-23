@@ -1,6 +1,6 @@
 import { Select as SelectPrimitive } from '@base-ui/react/select';
-import type { ReactNode } from 'react';
-import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from '@/components/ui/icons';
+import { useRef, type ReactNode } from 'react';
+import { CheckIcon, ChevronDownIcon, ChevronUpIcon, CloseIcon } from '@/components/ui/icons';
 import { controlClasses, controlSizeClasses, optionClasses } from '@/components/ui/input';
 import { useLabels, type Messages } from '@/lib/locale';
 import { cn } from '@/lib/utils';
@@ -12,9 +12,9 @@ import { cn } from '@/lib/utils';
  * count), when options are grouped, or when items are built from your own data.
  */
 
-const messages: Messages<'empty'> = {
-  en: { empty: 'No options' },
-  ar: { empty: 'لا توجد خيارات' },
+const messages: Messages<'empty' | 'clear'> = {
+  en: { empty: 'No options', clear: 'Clear selection' },
+  ar: { empty: 'لا توجد خيارات', clear: 'إلغاء التحديد' },
 };
 
 const popupClasses = [
@@ -38,28 +38,77 @@ function SelectRoot<Value = string, Multiple extends boolean | undefined = false
 interface SelectTriggerProps extends SelectPrimitive.Trigger.Props {
   /** `sm` is a 40px trigger for toolbars and table cells; the default matches `Input`. */
   size?: 'default' | 'sm';
+  /** Adds a clear button (and Backspace/Delete on the trigger) while `canClear` is true. */
+  onClear?: () => void;
+  canClear?: boolean;
 }
 
 /** The control that opens the list. The chevron sits at the end edge in both directions. */
-function SelectTrigger({ className, size = 'default', children, ...props }: SelectTriggerProps) {
-  return (
+function SelectTrigger({
+  className,
+  size = 'default',
+  children,
+  onClear,
+  canClear = false,
+  onKeyDown,
+  ...props
+}: SelectTriggerProps) {
+  const labels = useLabels(messages);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const clearable = onClear !== undefined;
+  const showClear = clearable && canClear && !props.disabled;
+  const trigger = (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       data-size={size}
+      onKeyDown={(event) => {
+        onKeyDown?.(event);
+        if (showClear && (event.key === 'Backspace' || event.key === 'Delete')) {
+          event.preventDefault();
+          onClear();
+        }
+      }}
       className={cn(
         controlClasses,
         'cursor-pointer justify-between whitespace-nowrap data-[popup-open]:border-primary-highlight',
         size === 'sm' && controlSizeClasses.sm,
         '[&_svg]:pointer-events-none [&_svg]:shrink-0',
-        className,
+        clearable ? 'w-full' : className,
       )}
       {...props}
     >
       {children}
+      {showClear ? <span aria-hidden className="w-7 shrink-0" /> : null}
       <SelectPrimitive.Icon className="text-text-secondary">
         <ChevronDownIcon className="size-5" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
+  );
+  if (!clearable) {
+    return trigger;
+  }
+  return (
+    <div
+      ref={wrapperRef}
+      data-slot="select-clearable"
+      className={cn('relative w-full', typeof className === 'string' && className)}
+    >
+      {trigger}
+      {showClear ? (
+        <button
+          type="button"
+          aria-label={labels.clear}
+          title={labels.clear}
+          className="absolute end-10 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-md text-text-secondary outline-none hover:bg-hover-row hover:text-text-primary focus-visible:bg-hover-row [&_svg]:size-4"
+          onClick={() => {
+            onClear();
+            wrapperRef.current?.querySelector<HTMLElement>('[data-slot="select-trigger"]')?.focus();
+          }}
+        >
+          <CloseIcon />
+        </button>
+      ) : null}
+    </div>
   );
 }
 
