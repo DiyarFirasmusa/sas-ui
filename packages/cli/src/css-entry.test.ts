@@ -23,4 +23,10 @@ describe('css entry', () => {
       '../styles/sas-ui/theme.css',
     );
   });
+
+  it('writes forward slashes for Windows paths', () => {
+    expect(cssImportPath('src\\style\\styles.css', 'src\\styles\\sas-ui\\theme.css')).toBe(
+      '../styles/sas-ui/theme.css',
+    );
+  });
 });
