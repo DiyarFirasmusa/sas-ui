@@ -126,7 +126,7 @@ export const ITEMS_AR: Record<string, { title: string; description: string }> = 
       'نوع الخيار ودوال نقية مشتركة بين Combobox والتحديد المتعدد (قوالب النصوص، وتذكّر الخيارات في القوائم غير المتزامنة).',
   },
   combobox: {
-    title: 'ÙØ§Ø¦ÙØ© Ø¨Ø­Ø« (Combobox)',
+    title: 'قائمة بحث (Combobox)',
     description:
       'قائمة اختيار مفرد قابلة للبحث بخيارات ثابتة أو غير متزامنة أو مقسّمة إلى صفحات، مع حالات التحميل والخطأ والفراغ.',
   },
@@ -468,7 +468,7 @@ export const ITEMS_AR: Record<string, { title: string; description: string }> = 
     description: 'شريط بقيمة واحدة أو نطاق مع تسمية قيمة اختيارية، ويراعي الاتجاه.',
   },
   slot: {
-    title: 'ØªØºÙÙÙ Slot',
+    title: 'تغليف Slot',
     description: 'دمج خصائص بأسلوب asChild لتغليف الروابط والعناصر المخصصة.',
   },
   spinner: {
@@ -604,12 +604,12 @@ export const ITEMS_AR: Record<string, { title: string; description: string }> = 
     description: 'يعيد القيمة بعد أن تتوقف عن التغيّر لمدة محددة.',
   },
   utils: {
-    title: 'Ø¯Ø§ÙØ© cn()',
+    title: 'دالة cn()',
     description:
       'دالة لدمج أسماء الأصناف: clsx مع tailwind-merge، مهيّأة لسلّم الخطوط والمسافات الدلالية في SAS.',
   },
   variants: {
-    title: 'Ø¯Ø§ÙØ© variants()',
+    title: 'دالة variants()',
     description: 'أصناف متغيّرة مضبوطة الأنواع بقيم افتراضية ومتغيّرات مركّبة (نسخة صغيرة من cva).',
   },
   'wizard-01': {
