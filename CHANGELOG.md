@@ -6,6 +6,11 @@ All notable changes are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `form-parts`: composable react-hook-form fields (`FormItem`, `FormLabel`, `FormControl`, `FormDescription`, `FormMessage` with `formatError`).
+- `Input` and `Textarea` take `dir` to force a direction; `SkeletonGroup` is exported; `Steps` and `TabBar` accept any icon component that takes `className`; `chart` re-exports the `ChartConfig` type.
+
 ### Fixed
 
 - CLI on Windows: `init` writes CSS `@import` paths with forward slashes, and dependency installation runs package-manager `.cmd` shims.

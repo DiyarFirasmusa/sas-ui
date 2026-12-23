@@ -1,0 +1,8 @@
+{
+  "name": "form-parts",
+  "type": "ui",
+  "category": "form",
+  "title": "Form parts",
+  "description": "Composable react-hook-form fields: Form, FormField, FormItem, FormLabel, FormControl, FormDescription and FormMessage with the ids and ARIA wired between them.",
+  "files": ["ui/form-parts.tsx"]
+}
