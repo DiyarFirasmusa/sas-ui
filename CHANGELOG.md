@@ -6,6 +6,10 @@ All notable changes are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- `Steps`: upcoming steps use a readable text colour, and the scrolling row is reachable by keyboard when no step can be clicked.
+
 ### Added
 
 - `DropdownMenuContent` takes `anchor`, for a menu opened without a trigger (a row's context menu).
