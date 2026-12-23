@@ -179,10 +179,10 @@ describe('SidebarNav', () => {
         'h-10',
         'rounded-md',
         'text-h5',
-        'bg-sidebar-accent',
+        'bg-sidebar-selected',
         'text-sidebar-accent-foreground',
       );
-      expect(screen.getByRole('link', { name: /Invoices/ })).not.toHaveClass('bg-sidebar-accent');
+      expect(screen.getByRole('link', { name: /Invoices/ })).not.toHaveClass('bg-sidebar-selected');
       expect(screen.getByRole('link', { name: 'Home' })).toHaveClass('h-10', 'text-h5');
     });
   });
