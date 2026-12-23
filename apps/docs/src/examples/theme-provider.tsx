@@ -4,7 +4,7 @@ import { ThemeProvider, useTheme } from '@/components/ui/theme-provider';
 import { noFlashScript } from '@/lib/theme';
 import type { Example } from '../example-types';
 
-const PRESETS = ['sso', 'hr', 'inventory', 'accounts'];
+const PRESETS = ['sso', 'hr', 'inventory', 'accounts', 'dms'];
 
 /** The provider owns <html>; put back what the docs page had when the demo unmounts. */
 function RestoreRoot({ children }: { children: ReactNode }) {

@@ -105,7 +105,7 @@ function DialogHeading({
       ) : null}
       <div className="flex min-w-0 flex-col gap-1">
         <DialogTitle>{title}</DialogTitle>
-        {description ? <DialogDescription>{description}</DialogDescription> : null}
+        {description ? <DialogDescription render={<div />}>{description}</DialogDescription> : null}
       </div>
     </DialogHeader>
   );

@@ -10,6 +10,11 @@ All notable changes are recorded here. The format follows
 
 - `form-parts`: composable react-hook-form fields (`FormItem`, `FormLabel`, `FormControl`, `FormDescription`, `FormMessage` with `formatError`).
 - `Input` and `Textarea` take `dir` to force a direction; `SkeletonGroup` is exported; `Steps` and `TabBar` accept any icon component that takes `className`; `chart` re-exports the `ChartConfig` type.
+- `dms` preset (soft yellow on matte charcoal), imported from the DMS dashboard tokens; passes the AA contrast gate in light and dark with no exceptions.
+- `app-shell-skeleton`: the loading frame of `AppShell` with the same sidebar, phone header, top bar and page padding, with slots for the sidebar's header and footer blocks and for the page; `appearAfter` keeps it hidden on a fast start.
+- `dialog-layout`: a dialog with a heading, a scrolling body and a footer that stays in view; `openAtTop` focuses the dialog instead of its first field.
+- `ConfirmDialog` takes `isPending` for a request that lives in the parent, which then closes the dialog itself.
+- `FormDialog` takes `canSubmit`, `submitVariant`, `footerExtra`, `formId` and `discardLabels`.
 
 ### Fixed
 

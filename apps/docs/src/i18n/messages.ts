@@ -164,6 +164,7 @@ const en = {
     'Burgundy on cool slate with a burgundy sidebar — ERP Core Figma, Inventory system.',
   'preset.accounts': 'Deep teal with a mint sidebar accent — ERP Core Figma, Accounts system.',
   'preset.sso': 'Lapis blue on charcoal with a sky accent — ERP Core Figma, SSO system.',
+  'preset.dms': 'Soft yellow on matte charcoal — the DMS document system.',
 
   'tokens.title': 'Tokens & presets',
   'tokens.showing':
@@ -339,6 +340,7 @@ const ar: Record<MessageKey, string> = {
   'preset.accounts':
     'تركوازي داكن مع لمسة نعناعية في الشريط الجانبي — نظام الحسابات في Figma ERP Core.',
   'preset.sso': 'أزرق لازوردي على فحمي مع لمسة سماوية — نظام الدخول الموحد في Figma ERP Core.',
+  'preset.dms': 'أصفر هادئ على فحمي مطفي — نظام إدارة الوثائق.',
 
   'tokens.title': 'الرموز التصميمية (Tokens) والسمات',
   'tokens.showing':
