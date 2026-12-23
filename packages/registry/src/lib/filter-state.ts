@@ -57,6 +57,8 @@ export type FilterDefinition =
       startLabel?: string;
       endLabel?: string;
       presets?: readonly FilterDatePreset[];
+      /** In an inline chip: keep the dates as a draft until Apply is pressed. */
+      footer?: boolean;
     });
 
 export type FilterValues = Record<string, unknown>;

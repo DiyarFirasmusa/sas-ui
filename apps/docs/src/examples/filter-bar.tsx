@@ -112,6 +112,7 @@ const chips: FilterDefinition[] = [
     type: 'date-range',
     label: 'Period',
     picker: true,
+    footer: true,
     presets: [
       { label: 'January 2026', from: '2026-01-01', to: '2026-01-31' },
       { label: 'Year 2026', from: '2026-01-01', to: '2026-12-31' },
@@ -172,7 +173,7 @@ export const examples: Example[] = [
   {
     title: 'Chips on their own',
     description:
-      'A required choice that cannot be cleared, a checkbox tile with a count, date presets and a disabled filter.',
+      'A required choice that cannot be cleared, a checkbox tile with a count, date presets with a draft range, and a disabled filter.',
     wide: true,
     render: () => <Chips />,
   },

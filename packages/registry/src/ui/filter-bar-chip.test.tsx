@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { FilterBarChip } from '@/components/ui/filter-bar-chip';
@@ -102,6 +102,24 @@ describe('FilterBarChip', () => {
     setup({ ...select, disabled: true }, 'a');
     expect(screen.getByRole('combobox', { name: 'Branch' })).toBeDisabled();
     expect(screen.queryByRole('button', { name: /Remove filter/ })).not.toBeInTheDocument();
+  });
+
+  it('keeps a date range as a draft until it is applied', async () => {
+    const onChange = setup(
+      { key: 'date', type: 'date-range', label: 'Date', footer: true },
+      { from: '2026-01-05', to: '2026-01-31' },
+    );
+    await userEvent.click(screen.getByRole('button', { name: /^Date:/ }));
+    fireEvent.change(await screen.findByLabelText('From'), { target: { value: '2026-01-10' } });
+    expect(onChange).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole('button', { name: 'Apply' }));
+    expect(onChange).toHaveBeenLastCalledWith({ from: '2026-01-10', to: '2026-01-31' });
+    await waitFor(() =>
+      expect(screen.queryByRole('button', { name: 'Apply' })).not.toBeInTheDocument(),
+    );
+    await userEvent.click(screen.getByRole('button', { name: /^Date:/ }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Clear' }));
+    expect(onChange).toHaveBeenLastCalledWith(undefined);
   });
 
   it('offers date presets and names the one that is applied', async () => {

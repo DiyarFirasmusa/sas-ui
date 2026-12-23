@@ -225,6 +225,25 @@ function SelectChip({
   );
 }
 
+interface MenuFooterProps {
+  labels: Labels;
+  onClear: () => void;
+  onApply: () => void;
+}
+
+function MenuFooter({ labels, onClear, onApply }: MenuFooterProps) {
+  return (
+    <div className="gap-field pt-field mt-2 flex items-center justify-end">
+      <Button size="sm" variant="ghost" type="button" onClick={onClear}>
+        {labels.clear}
+      </Button>
+      <Button size="sm" type="button" onClick={onApply}>
+        {labels.apply}
+      </Button>
+    </div>
+  );
+}
+
 function MultiSelectMenu({
   definition,
   value,
@@ -274,22 +293,68 @@ function MultiSelectMenu({
           ))}
       </ul>
       {definition.footer ? (
-        <div className="gap-field pt-field mt-2 flex items-center justify-end">
-          <Button
-            size="sm"
-            variant="ghost"
-            type="button"
-            onClick={() => {
-              onChange(undefined);
-              onClose();
-            }}
-          >
-            {labels.clear}
-          </Button>
-          <Button size="sm" type="button" onClick={onClose}>
-            {labels.apply}
-          </Button>
-        </div>
+        <MenuFooter
+          labels={labels}
+          onApply={onClose}
+          onClear={() => {
+            onChange(undefined);
+            onClose();
+          }}
+        />
+      ) : null}
+    </>
+  );
+}
+
+function FieldMenu({
+  definition,
+  value,
+  onChange,
+  labels,
+  onClose,
+}: Pick<FilterBarChipProps, 'definition' | 'value' | 'onChange'> & {
+  labels: Labels;
+  onClose: () => void;
+}) {
+  const [draft, setDraft] = useState(value);
+  const { presets = [], footer = false } = definition.type === 'date-range' ? definition : {};
+  const range = isDateRange(value) ? value : {};
+  const choose = (next: unknown) => {
+    onChange(next);
+    onClose();
+  };
+  return (
+    <>
+      {presets.length > 0 ? (
+        <ul className="border-stroke mb-2 flex flex-col border-b pb-2">
+          {presets.map(({ label, from, to }) => (
+            <li key={label}>
+              <button
+                type="button"
+                aria-pressed={from === range.from && to === range.to}
+                className="text-body hover:bg-hover-row focus-visible:ring-ring aria-pressed:bg-primary-light aria-pressed:text-primary-text flex h-10 w-full items-center rounded-md px-3 text-start outline-none focus-visible:ring-2"
+                onClick={() => choose({ from, to })}
+              >
+                {label}
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <div className="p-inline">
+        <FilterField
+          definition={definition}
+          value={footer ? draft : value}
+          labels={labels}
+          onChange={footer ? setDraft : onChange}
+        />
+      </div>
+      {footer ? (
+        <MenuFooter
+          labels={labels}
+          onApply={() => choose(sanitizeFilterValue(definition, draft))}
+          onClear={() => choose(undefined)}
+        />
       ) : null}
     </>
   );
@@ -310,7 +375,6 @@ function MenuChip({
   const active = isFilterActive(definition, value);
   const text = useChipText(definition, value, labels);
   const extra = Array.isArray(value) && active ? value.length - 1 : 0;
-  const presets = definition.type === 'date-range' ? (definition.presets ?? []) : [];
   return (
     <ChipFrame
       active={active}
@@ -359,35 +423,13 @@ function MenuChip({
               onClose={() => setOpen(false)}
             />
           ) : (
-            <>
-              {presets.length > 0 ? (
-                <ul className="border-stroke mb-2 flex flex-col border-b pb-2">
-                  {presets.map((preset) => (
-                    <li key={preset.label}>
-                      <button
-                        type="button"
-                        aria-pressed={text === preset.label}
-                        className="text-body hover:bg-hover-row focus-visible:ring-ring aria-pressed:bg-primary-light aria-pressed:text-primary-text flex h-10 w-full items-center rounded-md px-3 text-start outline-none focus-visible:ring-2"
-                        onClick={() => {
-                          onChange({ from: preset.from, to: preset.to });
-                          setOpen(false);
-                        }}
-                      >
-                        {preset.label}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-              <div className="p-inline">
-                <FilterField
-                  definition={definition}
-                  value={value}
-                  labels={labels}
-                  onChange={onChange}
-                />
-              </div>
-            </>
+            <FieldMenu
+              definition={definition}
+              value={value}
+              onChange={onChange}
+              labels={labels}
+              onClose={() => setOpen(false)}
+            />
           )}
         </PopoverContent>
       </Popover>

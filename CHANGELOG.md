@@ -24,7 +24,7 @@ All notable changes are recorded here. The format follows
 - `RowActions` takes `onOpenChange`; an action takes `tone` (`primary`, `success`, `warning`), `title` and `separatorBefore`, and the `primary` action can be `destructive`.
 - `Badge` takes `shape` (`pill` or `tag`).
 - New `search-input`: the search box of `FilterBar` on its own, with a one-key `shortcut` and a read-only form.
-- `FilterBarChip` can be used without `FilterBar`: its labels have defaults, a single choice is a list named by its label that closes after choosing, and filters take `disabled`, `required` (a sort order), `anyLabel`, a `count` on booleans, `presets` on date ranges and `loading` with `onOpenChange` for options that are fetched when the list opens.
+- `FilterBarChip` can be used without `FilterBar`: its labels have defaults, a single choice is a list named by its label that closes after choosing, and filters take `disabled`, `required` (a sort order), `anyLabel`, a `count` on booleans, `presets` and an Apply `footer` on date ranges, and `loading` with `onOpenChange` for options that are fetched when the list opens.
 
 ### Fixed
 
