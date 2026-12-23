@@ -738,6 +738,23 @@ describe('Calendar with dropdown captions', () => {
     expect(byDate('2030-03-01')).toHaveAttribute('tabindex', '0');
   });
 
+  it('keeps the focus on the select after a choice', async () => {
+    const user = userEvent.setup();
+    renderWithLocale(<Calendar captionLayout="dropdowns" defaultMonth="2026-11-10" />);
+    const year = screen.getByRole('combobox', { name: 'Year' });
+    const month = screen.getByRole('combobox', { name: 'Month' });
+
+    await user.click(year);
+    await user.selectOptions(year, '2024');
+    expect(year).toHaveFocus();
+    expect(year).toHaveValue('2024');
+
+    await user.click(month);
+    await user.selectOptions(month, '2');
+    expect(month).toHaveFocus();
+    expect(screen.getByRole('grid', { name: 'February 2024' })).toBeInTheDocument();
+  });
+
   it('limits the years to min/max and disables months outside them', async () => {
     renderWithLocale(
       <Calendar

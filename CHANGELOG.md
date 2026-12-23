@@ -28,6 +28,9 @@ All notable changes are recorded here. The format follows
 - `FilterBar` with `inlineFilters` also shows a filter that was set in the all-filters form, for as long as it is active; `hideSearch` leaves the search box out; text filters take an `inputMode`.
 - `FilterBarChip` can be used without `FilterBar`: its labels have defaults, a single choice is a list named by its label that closes after choosing, and filters take `disabled`, `required` (a sort order), `anyLabel`, a `count` on booleans, `presets` and an Apply `footer` on date ranges, and `loading` with `onOpenChange` for options that are fetched when the list opens.
 
+- `TabBar` exports its look (`tabBarTrackVariants`, `tabBarTabVariants`) for tabs that are links to other pages.
+- Date filters (`FilterBar`, `FilterBarChip`) have a month and a year list in the calendar.
+
 ### Fixed
 
 - Dark `danger-solid` (hr, inventory, accounts) is darker, so white text on destructive buttons passes AA.
@@ -35,6 +38,7 @@ All notable changes are recorded here. The format follows
 - Arabic filter chips keep a date in order ("من 2026-01-05"), and a range reads "من … إلى …".
 - `RowActions` keeps "Actions" as the button text when `label` names the row; the label is only read out.
 - `sidebar-nav`: the current page takes the `sidebar-selected` pill; it was painted like a hovered row.
+- `Calendar` with `captionLayout="dropdowns"`: choosing a month or a year keeps the focus on that list; the lists were drawn anew and the keyboard lost its place.
 - `FilterBarChip` shows the chosen date or date range; it stayed empty. Chips are as tall as the search box.
 - CLI on Windows: `init` writes CSS `@import` paths with forward slashes, and dependency installation runs package-manager `.cmd` shims.
 
