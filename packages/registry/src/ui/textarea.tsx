@@ -42,14 +42,14 @@ function Textarea({
 
   return (
     <FieldPrimitive.Control
+      {...(props as FieldPrimitive.Control.Props)}
       render={(controlProps) => (
         <textarea
-          {...props}
-          {...controlProps}
+          {...(controlProps as React.ComponentProps<'textarea'>)}
           // Both the Field registration and the caller's ref (react-hook-form focuses
           // an invalid field through it) must receive the element.
           ref={(node) => {
-            assignRef(controlProps.ref, node);
+            assignRef(controlProps.ref as Ref<HTMLTextAreaElement>, node);
             assignRef(props.ref, node);
           }}
           disabled={props.disabled}

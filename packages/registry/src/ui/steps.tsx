@@ -55,7 +55,7 @@ interface StepItem<TId extends string = string> {
   id: TId;
   label: string;
   /** Shown instead of the step number while the step is not complete. */
-  icon?: ComponentType<{ className?: string }>;
+  icon?: ComponentType<{ className?: string; 'aria-hidden'?: boolean }>;
   /** Blocks selecting this step even once it is complete. */
   disabled?: boolean;
 }
@@ -120,7 +120,7 @@ function Steps<TId extends string = string>({
             {state === 'complete' ? (
               <CheckIcon />
             ) : Icon ? (
-              <Icon />
+              <Icon aria-hidden />
             ) : (
               <span dir="ltr" className={numberVariants({ current: state === 'current' })}>
                 {index + 1}

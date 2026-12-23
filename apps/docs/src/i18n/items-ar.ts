@@ -264,6 +264,11 @@ export const ITEMS_AR: Record<string, { title: string; description: string }> = 
     description:
       'تُحوّل applyServerErrors() حمولة التحقق القادمة من الخادم إلى أخطاء حقول react-hook-form ورسالة على مستوى النموذج.',
   },
+  'form-parts': {
+    title: 'أجزاء النموذج',
+    description:
+      'أجزاء حقل react-hook-form: التسمية والعنصر والوصف ورسالة الخطأ مربوطة ببعضها لقارئ الشاشة.',
+  },
   'form-fields': {
     title: 'حقول النموذج',
     description:

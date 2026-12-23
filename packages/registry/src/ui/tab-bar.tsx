@@ -93,7 +93,7 @@ interface TabBarItem<TId extends string = string> {
   /** Number shown in a badge after the label (unread, pending…). */
   count?: number;
   disabled?: boolean;
-  icon?: ComponentType<{ className?: string }>;
+  icon?: ComponentType<{ className?: string; 'aria-hidden'?: boolean }>;
 }
 
 interface TabBarProps<TId extends string = string> {
@@ -212,7 +212,7 @@ function TabBar<TId extends string = string>({
               handleKeyDown(event, index);
             }}
           >
-            {Icon ? <Icon /> : null}
+            {Icon ? <Icon aria-hidden /> : null}
             {item.label}
             {item.count === undefined ? null : (
               <span

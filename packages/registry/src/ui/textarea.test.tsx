@@ -60,3 +60,19 @@ describe('Textarea', () => {
     await expectNoA11yViolations(container);
   });
 });
+
+it('keeps an id, a label and a blur handler given from outside', async () => {
+  const onBlur = vi.fn();
+  render(
+    <>
+      <label htmlFor="notes">Notes</label>
+      <Textarea id="notes" aria-describedby="hint" onBlur={onBlur} />
+      <p id="hint">Optional</p>
+    </>,
+  );
+  const box = screen.getByLabelText('Notes');
+  expect(box).toHaveAccessibleDescription('Optional');
+  await userEvent.click(box);
+  await userEvent.tab();
+  expect(onBlur).toHaveBeenCalledTimes(1);
+});
