@@ -205,6 +205,11 @@ export const ITEMS_AR: Record<string, { title: string; description: string }> = 
     title: 'نافذة حوار',
     description: 'نافذة حوار نمطية (Modal) بأجزاء للرأس والمحتوى والتذييل وزر إغلاق مترجم.',
   },
+  'dialog-layout': {
+    title: 'تخطيط نافذة الحوار',
+    description:
+      'نافذة حوار بعنوان ومحتوى قابل للتمرير وتذييل اختياري يبقى ظاهراً، للمحتوى الذي ليس نموذجاً واحداً.',
+  },
   'dropdown-menu': {
     title: 'قائمة منسدلة',
     description:
