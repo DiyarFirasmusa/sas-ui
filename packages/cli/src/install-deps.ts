@@ -34,6 +34,12 @@ export function installPackages(cwd: string, specs: Record<string, string>, dev:
     return true;
   }
   const { command, args } = installCommand(detectPackageManager(cwd), packages, dev);
-  const result = spawnSync(command, args, { cwd, stdio: 'inherit' });
+  // Package managers are .cmd shims on Windows, which only a shell can start; the quotes keep `^`.
+  const windows = process.platform === 'win32';
+  const result = spawnSync(command, windows ? args.map((arg) => `"${arg}"`) : args, {
+    cwd,
+    stdio: 'inherit',
+    shell: windows,
+  });
   return result.status === 0;
 }
