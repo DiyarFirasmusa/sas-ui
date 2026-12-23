@@ -26,6 +26,36 @@ function AsyncDelete() {
   );
 }
 
+function PendingFromTheParent() {
+  const [open, setOpen] = useState(false);
+  const [isPending, setIsPending] = useState(false);
+
+  async function archive() {
+    setIsPending(true);
+    await wait(1200);
+    setIsPending(false);
+    setOpen(false);
+  }
+
+  return (
+    <>
+      <Button variant="outline" onClick={() => setOpen(true)}>
+        Archive
+      </Button>
+      <ConfirmDialog
+        open={open}
+        onOpenChange={setOpen}
+        title="Archive this client?"
+        confirmLabel="Archive"
+        isPending={isPending}
+        onConfirm={() => {
+          void archive();
+        }}
+      />
+    </>
+  );
+}
+
 export const examples: Example[] = [
   {
     title: 'Default',
@@ -58,6 +88,12 @@ export const examples: Example[] = [
     description:
       'Confirm shows a spinner and is single-flight; the dialog stays open until the promise resolves.',
     render: () => <AsyncDelete />,
+  },
+  {
+    title: 'Pending state from the parent',
+    description:
+      'For a mutation that lives in the page: pass its isPending and close the dialog when it succeeds.',
+    render: () => <PendingFromTheParent />,
   },
   {
     title: 'Failure keeps it open',
