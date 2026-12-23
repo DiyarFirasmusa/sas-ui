@@ -55,6 +55,13 @@ interface ConfirmDialogProps {
    * stays open and shows an error so the user can retry.
    */
   onConfirm: () => void | Promise<void>;
+  /**
+   * For a request that lives in the parent, e.g. a mutation's `isPending`.
+   * While true the confirm button shows its spinner and the dialog cannot be
+   * dismissed. Passing it, true or false, also stops the dialog from closing
+   * itself: set `open` to false once the request succeeded.
+   */
+  isPending?: boolean;
   /** Message shown after a failed confirm. Defaults to the rejection's message. */
   error?: ReactNode;
 }
@@ -82,6 +89,7 @@ function ConfirmDialog({
   cancelLabel,
   destructive = false,
   onConfirm,
+  isPending,
   error,
 }: ConfirmDialogProps) {
   const labels = useLabels(messages, {
@@ -94,12 +102,13 @@ function ConfirmDialog({
   const inFlight = useRef(false);
   const actions = useRef<DialogPrimitive.Root.Actions | null>(null);
   const cancelButton = useRef<HTMLButtonElement | null>(null);
+  const busy = pending || isPending === true;
 
   const handleOpenChange: NonNullable<DialogPrimitive.Root.Props['onOpenChange']> = (
     next,
     details,
   ) => {
-    if (!next && inFlight.current) {
+    if (!next && (inFlight.current || isPending)) {
       details.cancel();
       return;
     }
@@ -110,7 +119,7 @@ function ConfirmDialog({
   };
 
   const confirm = async () => {
-    if (inFlight.current) {
+    if (inFlight.current || isPending) {
       return;
     }
     inFlight.current = true;
@@ -120,7 +129,9 @@ function ConfirmDialog({
       await onConfirm();
       inFlight.current = false;
       setPending(false);
-      actions.current?.close();
+      if (isPending === undefined) {
+        actions.current?.close();
+      }
     } catch (thrown) {
       inFlight.current = false;
       setPending(false);
@@ -162,7 +173,7 @@ function ConfirmDialog({
           <Button
             type="button"
             variant={destructive ? 'destructive' : 'default'}
-            loading={pending}
+            loading={busy}
             onClick={() => {
               void confirm();
             }}
@@ -173,7 +184,7 @@ function ConfirmDialog({
             ref={cancelButton}
             type="button"
             variant="outline"
-            disabled={pending}
+            disabled={busy}
             onClick={() => {
               actions.current?.close();
             }}

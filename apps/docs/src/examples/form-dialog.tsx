@@ -53,6 +53,25 @@ export const examples: Example[] = [
     render: () => <NewClient confirmDiscard />,
   },
   {
+    title: 'Destructive submit and an extra action',
+    description:
+      'submitVariant sets the look of the submit button; footerExtra comes after Cancel.',
+    render: () => (
+      <FormDialog
+        trigger={<Button variant="outline">Reject request</Button>}
+        title="Reject this request?"
+        submitLabel="Reject"
+        submitVariant="destructive"
+        footerExtra={<Button variant="ghost">Ask for changes</Button>}
+        onSubmit={() => {}}
+      >
+        <Field label="Reason" required>
+          <Input name="reason" />
+        </Field>
+      </FormDialog>
+    ),
+  },
+  {
     title: 'Arabic',
     render: () => (
       <FormDialog
