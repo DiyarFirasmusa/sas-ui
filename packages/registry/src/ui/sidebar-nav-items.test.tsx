@@ -84,10 +84,10 @@ describe('sidebar nav rows', () => {
     expect(screen.getByRole('link', { name: 'Alpha' })).toHaveClass(
       'h-10',
       'text-h5',
-      'bg-sidebar-accent',
+      'bg-sidebar-selected',
     );
     expect(screen.getByRole('link', { name: 'Beta' })).toHaveClass('h-10', 'text-h5');
-    expect(screen.getByRole('link', { name: 'Beta' })).not.toHaveClass('bg-sidebar-accent');
+    expect(screen.getByRole('link', { name: 'Beta' })).not.toHaveClass('bg-sidebar-selected');
   });
 
   it('renders an item without a link as non-interactive text', () => {
