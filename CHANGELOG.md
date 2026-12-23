@@ -6,6 +6,10 @@ All notable changes are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- `Steps`: upcoming steps use a readable text colour, and the scrolling row is reachable by keyboard when no step can be clicked.
+
 ### Added
 
 - New `search-select`: a button that opens a searchable list (single or multiple, client or server search, paging, clear).
