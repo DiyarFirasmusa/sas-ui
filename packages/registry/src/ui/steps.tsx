@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ComponentType } from 'react';
-import { CheckIcon, ChevronRightIcon, type IconProps } from '@/components/ui/icons';
+import { CheckIcon, ChevronRightIcon } from '@/components/ui/icons';
 import { useLabels, type Messages } from '@/lib/locale';
 import { cn } from '@/lib/utils';
 import { variants } from '@/lib/variants';
@@ -55,7 +55,7 @@ interface StepItem<TId extends string = string> {
   id: TId;
   label: string;
   /** Shown instead of the step number while the step is not complete. */
-  icon?: ComponentType<IconProps>;
+  icon?: ComponentType<{ className?: string }>;
   /** Blocks selecting this step even once it is complete. */
   disabled?: boolean;
 }

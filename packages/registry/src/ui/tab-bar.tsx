@@ -10,7 +10,6 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react';
-import type { IconProps } from '@/components/ui/icons';
 import { useLocale, type Direction } from '@/lib/locale';
 import { nextTabIndex, panelDomId, tabDomId } from '@/lib/tab-bar';
 import { cn } from '@/lib/utils';
@@ -94,7 +93,7 @@ interface TabBarItem<TId extends string = string> {
   /** Number shown in a badge after the label (unread, pending…). */
   count?: number;
   disabled?: boolean;
-  icon?: ComponentType<IconProps>;
+  icon?: ComponentType<{ className?: string }>;
 }
 
 interface TabBarProps<TId extends string = string> {
