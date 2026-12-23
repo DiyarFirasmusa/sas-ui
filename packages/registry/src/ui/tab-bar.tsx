@@ -279,5 +279,11 @@ function TabPanel<TId extends string = string>({
   );
 }
 
-export { TabBar, TabBarProvider, TabPanel };
+export {
+  TabBar,
+  TabBarProvider,
+  TabPanel,
+  tabVariants as tabBarTabVariants,
+  trackVariants as tabBarTrackVariants,
+};
 export type { TabBarItem, TabBarProps, TabBarVariant, TabPanelProps };
