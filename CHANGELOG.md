@@ -10,6 +10,10 @@ All notable changes are recorded here. The format follows
 
 - `dms` preset (soft yellow on matte charcoal), imported from the DMS dashboard tokens; passes the AA contrast gate in light and dark with no exceptions.
 
+### Fixed
+
+- CLI on Windows: `init` writes CSS `@import` paths with forward slashes, and dependency installation runs package-manager `.cmd` shims.
+
 ### Changed
 
 - Every preset (`inventory`, `hr`, `accounts`, `sso`) now uses the `hr` geometry and layout: 44px controls (lg 52, sm 40, xs 32), 20px button padding, 500 16px button type, 400 14px field type, the fixed 248px sidebar with the tenant info card and flat sections, and the blurred top bar. Only the colours differ per preset.
