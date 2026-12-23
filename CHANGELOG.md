@@ -16,9 +16,13 @@ All notable changes are recorded here. The format follows
 - `dialog-layout`: a dialog with a heading, a scrolling body and a footer that stays in view; `openAtTop` focuses the dialog instead of its first field.
 - `ConfirmDialog` takes `isPending` for a request that lives in the parent, which then closes the dialog itself.
 - `FormDialog` takes `canSubmit`, `submitVariant`, `footerExtra`, `formId` and `discardLabels`.
+- `DataTable` takes `rowClassName`, `highlightedRowId` (tints a row that was just saved and scrolls it into view), `skeletonRows`, `titleActions`, `selectColumn="end"` and `selectAll={false}`; a click on a `label`, on a `role="button"` or inside `data-no-row-click` no longer opens the row.
+- `RowActions` takes `onOpenChange`; an action takes `tone` (`primary`, `success`, `warning`), `title` and `separatorBefore`, and the `primary` action can be `destructive`.
+- `Badge` takes `shape` (`pill` or `tag`).
 
 ### Fixed
 
+- `RowActions` keeps "Actions" as the button text when `label` names the row; the label is only read out.
 - CLI on Windows: `init` writes CSS `@import` paths with forward slashes, and dependency installation runs package-manager `.cmd` shims.
 
 ### Changed

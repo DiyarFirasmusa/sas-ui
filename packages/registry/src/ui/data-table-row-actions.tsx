@@ -1,5 +1,5 @@
 import type { ColumnDef } from '@tanstack/react-table';
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { Button, buttonVariants } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -24,16 +24,30 @@ interface RowAction {
   onSelect: () => void;
   /** Styles the action as destructive (delete, revoke…) and groups it last. */
   destructive?: boolean;
+  /** Text colour of a regular action, for one that approves, warns or is the main step. */
+  tone?: 'primary' | 'success' | 'warning';
   disabled?: boolean;
+  /** Hover text, for example why the action is disabled. */
+  title?: string;
+  /** Starts a new group in the menu. */
+  separatorBefore?: boolean;
 }
+
+const actionTone = {
+  primary: 'text-primary-text',
+  success: 'text-success',
+  warning: 'text-warning',
+} as const;
 
 interface RowActionsProps {
   /** Only list actions the user may run: a missing action is better than a disabled one. */
   actions: readonly RowAction[];
   /** The row's main action (for example View), shown by name beside the menu instead of inside it. */
-  primary?: Pick<RowAction, 'id' | 'label' | 'onSelect' | 'disabled'>;
+  primary?: Pick<RowAction, 'id' | 'label' | 'onSelect' | 'disabled' | 'destructive' | 'title'>;
   /** Accessible name of the menu button; name the row ("Actions for Ali"). */
   label?: string;
+  /** Runs when the menu opens or closes, for actions that are only read on demand. */
+  onOpenChange?: (open: boolean) => void;
   className?: string;
 }
 
@@ -41,24 +55,30 @@ interface RowActionsProps {
  * The "…" menu at the end of a row. Renders nothing when there are no actions.
  * Destructive actions are separated and listed last, whatever order they were given in.
  */
-function RowActions({ actions, primary, label, className }: RowActionsProps) {
-  const labels = useLabels(messages, label ? { actions: label } : undefined);
+function RowActions({ actions, primary, label, onOpenChange, className }: RowActionsProps) {
+  const labels = useLabels(messages);
   if (actions.length === 0 && !primary) {
     return null;
   }
   const regular = actions.filter((action) => !action.destructive);
   const destructive = actions.filter((action) => action.destructive);
-  const item = (action: RowAction) => (
-    <DropdownMenuItem
-      key={action.id}
-      destructive={action.destructive}
-      disabled={action.disabled}
-      className="text-b1 min-h-9 px-3"
-      onClick={action.onSelect}
-    >
-      {action.icon}
-      {action.label}
-    </DropdownMenuItem>
+  const item = (action: RowAction, index: number) => (
+    <Fragment key={action.id}>
+      {action.separatorBefore && index > 0 ? <DropdownMenuSeparator /> : null}
+      <DropdownMenuItem
+        destructive={action.destructive}
+        disabled={action.disabled}
+        title={action.title}
+        className={cn(
+          'text-b1 min-h-9 px-3',
+          !action.destructive && action.tone && actionTone[action.tone],
+        )}
+        onClick={action.onSelect}
+      >
+        {action.icon}
+        {action.label}
+      </DropdownMenuItem>
+    </Fragment>
   );
   return (
     <div
@@ -66,12 +86,19 @@ function RowActions({ actions, primary, label, className }: RowActionsProps) {
       className={cn('inline-flex items-center gap-tight', className)}
     >
       {primary ? (
-        <Button variant="ghost" size="sm" disabled={primary.disabled} onClick={primary.onSelect}>
+        <Button
+          variant="ghost"
+          size="sm"
+          disabled={primary.disabled}
+          title={primary.title}
+          className={cn(primary.destructive && 'text-danger')}
+          onClick={primary.onSelect}
+        >
           {primary.label}
         </Button>
       ) : null}
       {actions.length > 0 ? (
-        <DropdownMenu>
+        <DropdownMenu onOpenChange={onOpenChange}>
           <DropdownMenuTrigger
             aria-label={label}
             data-slot="row-actions"

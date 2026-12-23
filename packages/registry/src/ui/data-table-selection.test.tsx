@@ -24,6 +24,7 @@ const items: Item[] = [
 ];
 
 const labels = {
+  selection: 'Selection',
   selectAll: 'Select all rows on this page',
   selectRow: 'Select row {number}',
   selectNamedRow: 'Select {name}',

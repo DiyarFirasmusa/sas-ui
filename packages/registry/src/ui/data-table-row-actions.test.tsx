@@ -49,6 +49,55 @@ describe('RowActions', () => {
     expect(onEdit).not.toHaveBeenCalled();
   });
 
+  it('keeps the button text short when the label names the row', () => {
+    render(<RowActions label="Actions for Ali" actions={actions()} />);
+    expect(screen.getByRole('button', { name: 'Actions for Ali' }).textContent).toBe('Actions');
+  });
+
+  it('colours an action by its tone, explains it with a title and starts a group on request', async () => {
+    render(
+      <RowActions
+        actions={[
+          {
+            id: 'approve',
+            label: 'Approve',
+            tone: 'success',
+            separatorBefore: true,
+            onSelect: () => {},
+          },
+          { id: 'hold', label: 'Hold', tone: 'warning', separatorBefore: true, onSelect: () => {} },
+          {
+            id: 'pay',
+            label: 'Pay',
+            tone: 'primary',
+            disabled: true,
+            title: 'Not approved yet',
+            onSelect: () => {},
+          },
+        ]}
+      />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Actions' }));
+    expect(await screen.findByRole('menuitem', { name: 'Approve' })).toHaveClass('text-success');
+    expect(screen.getByRole('menuitem', { name: 'Hold' })).toHaveClass('text-warning');
+    expect(screen.getByRole('menuitem', { name: 'Pay' })).toHaveClass('text-primary-text');
+    expect(screen.getByRole('menuitem', { name: 'Pay' })).toHaveAttribute(
+      'title',
+      'Not approved yet',
+    );
+    expect(screen.getAllByRole('separator')).toHaveLength(1);
+  });
+
+  it('reports when the menu opens and closes', async () => {
+    const onOpenChange = vi.fn();
+    render(<RowActions actions={actions()} onOpenChange={onOpenChange} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Actions' }));
+    await screen.findByRole('menu');
+    expect(onOpenChange.mock.calls.at(-1)?.[0]).toBe(true);
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(onOpenChange.mock.calls.at(-1)?.[0]).toBe(false));
+  });
+
   it('renders nothing without actions', () => {
     const { container } = render(<RowActions actions={[]} />);
     expect(container).toBeEmptyDOMElement();
@@ -96,6 +145,27 @@ describe('actionsColumn', () => {
   });
 });
 
+describe('RowActions primary action', () => {
+  it('shows a destructive primary action in the danger colour', () => {
+    render(
+      <RowActions
+        actions={[]}
+        primary={{
+          id: 'delete',
+          label: 'Delete',
+          destructive: true,
+          title: 'Remove it',
+          onSelect: () => {},
+        }}
+      />,
+    );
+    const button = screen.getByRole('button', { name: 'Delete' });
+    expect(button).toHaveClass('text-danger');
+    expect(button).toHaveAttribute('title', 'Remove it');
+    expect(screen.queryByRole('button', { name: 'Actions' })).not.toBeInTheDocument();
+  });
+});
+
 describe('RowActions look', () => {
   it('draws the 32px secondary "Actions" button with a chevron that tints while open', () => {
     renderWithLocale(<RowActions actions={actions()} />);
@@ -118,6 +188,7 @@ describe('RowActions look', () => {
     );
     await userEvent.click(screen.getByRole('button', { name: 'View' }));
     expect(onView).toHaveBeenCalledOnce();
+    expect(screen.getByRole('button', { name: 'View' })).not.toHaveClass('text-danger');
     expect(screen.getByRole('button', { name: 'إجراءات' })).toBeInTheDocument();
   });
 });

@@ -17,6 +17,8 @@ interface DataTableCardsProps<TData> {
   /** Replaces the default card built from the column metadata. */
   renderMobileCard?: (row: TData, context: MobileCardContext<TData>) => ReactNode;
   onRowClick?: (row: TData) => void;
+  /** Extra classes for a row's card. */
+  rowClassName?: (row: TData) => string | undefined;
   /** Accessible name of a row's selection checkbox; omit when rows are not selectable. */
   getSelectLabel?: (row: Row<TData>) => string;
   className?: string;
@@ -30,14 +32,19 @@ function columnName<TData>(cell: Cell<TData, unknown>): string {
   return readColumnMeta(columnDef.meta).label ?? (typeof header === 'string' ? header : id);
 }
 
-/** True when the click came from a control inside the card rather than the card itself. */
+const CONTROLS =
+  'button, a, input, select, textarea, label, [role="button"], [role="checkbox"], [role="menuitem"], [data-no-row-click]';
+
+/**
+ * True when the click came from a control inside the row or card rather than from the row itself.
+ * Put `data-no-row-click` on any other element whose clicks should not open the row.
+ */
 function isFromControl(event: MouseEvent<HTMLElement>): boolean {
   const target = event.target;
   return (
     !(target instanceof Element) ||
     !event.currentTarget.contains(target) ||
-    target.closest('button, a, input, select, textarea, [role="checkbox"], [role="menuitem"]') !==
-      null
+    target.closest(CONTROLS) !== null
   );
 }
 
@@ -50,6 +57,7 @@ function DataTableCards<TData>({
   table,
   renderMobileCard,
   onRowClick,
+  rowClassName,
   getSelectLabel,
   className,
 }: DataTableCardsProps<TData>) {
@@ -85,6 +93,7 @@ function DataTableCards<TData>({
               'rounded-lg border border-stroke bg-surface p-row',
               'data-[state=selected]:border-primary-highlight data-[state=selected]:bg-primary-tint',
               onRowClick && 'cursor-pointer',
+              rowClassName?.(row.original),
             )}
             onClick={(event) => {
               if (onRowClick && !isFromControl(event)) {

@@ -215,6 +215,37 @@ function ServerTable({
   );
 }
 
+/** Saves a booking, returns to the list and points at the row for a moment. */
+function SavedRowTable() {
+  const [savedId, setSavedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!savedId) {
+      return;
+    }
+    const timer = setTimeout(() => setSavedId(null), 4000);
+    return () => clearTimeout(timer);
+  }, [savedId]);
+
+  return (
+    <DataTable
+      title="Bookings"
+      titleActions={
+        <Button size="sm" onClick={() => setSavedId('b3')}>
+          Save BK-2002
+        </Button>
+      }
+      caption="Bookings"
+      columns={columns}
+      data={allBookings.slice(0, 5)}
+      getRowId={(booking) => booking.id}
+      state={{ status: 'success' }}
+      highlightedRowId={savedId}
+      rowClassName={(booking) => (booking.status === 'cancelled' ? 'opacity-60' : undefined)}
+    />
+  );
+}
+
 export const examples: Example[] = [
   {
     title: 'Server-driven',
@@ -229,6 +260,32 @@ export const examples: Example[] = [
       'The table sits in the dashboards’ panel by default (20px radius and padding); `title` adds a heading with the row count and `embedded` drops the panel when it is already inside a card.',
     wide: true,
     render: () => <ServerTable title="Bookings" />,
+  },
+  {
+    title: 'Saved row and title actions',
+    description:
+      'highlightedRowId tints a row that was just saved and scrolls it into view; clear it after a few seconds and the tint fades out. rowClassName marks rows by their data (cancelled bookings are dimmed) and titleActions puts buttons at the end of the title row.',
+    wide: true,
+    render: () => <SavedRowTable />,
+  },
+  {
+    title: 'Selection at the end',
+    description:
+      'selectColumn="end" moves the checkboxes to the end of the row and selectAll={false} drops the header checkbox, for lists where every row is chosen on its own.',
+    wide: true,
+    render: () => (
+      <DataTable
+        caption="Bookings"
+        columns={columns.slice(0, 5)}
+        data={allBookings.slice(0, 4)}
+        getRowId={(booking) => booking.id}
+        state={{ status: 'success' }}
+        selectable
+        selectColumn="end"
+        selectAll={false}
+        getRowLabel={(booking) => booking.reference}
+      />
+    ),
   },
   {
     title: 'Compact density',

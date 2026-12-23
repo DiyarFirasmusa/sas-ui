@@ -47,6 +47,18 @@ export const examples: Example[] = [
     ),
   },
   {
+    title: 'Shapes',
+    description: 'A pill for a status; `shape="tag"` has square corners, for a version or a code.',
+    render: () => (
+      <>
+        <Badge tone="blue">Published</Badge>
+        <Badge tone="neutral" shape="tag">
+          v2.1
+        </Badge>
+      </>
+    ),
+  },
+  {
     title: 'Status dot',
     description: 'A 6px dot in the tone colour before the label, inside the tinted container.',
     render: () => (

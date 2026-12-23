@@ -38,8 +38,14 @@ interface DataTableBodyProps<TData> {
   emptyPanel: ReactNode;
   showEmpty: boolean;
   onRowClick?: (row: TData) => void;
+  rowClassName?: (row: TData) => string | undefined;
+  highlightedRowId?: string | null;
   stickyOf: (columnId: string, meta: DataTableColumnMeta) => StickyResult;
   display?: DataTableBodyDisplay<TData>;
+}
+
+function scrollRowIntoView(row: HTMLTableRowElement | null) {
+  row?.scrollIntoView?.({ block: 'nearest' });
 }
 
 /** The table body: skeleton rows, the error or empty row, and the data rows with their click handling. */
@@ -52,6 +58,8 @@ function DataTableBody<TData>({
   emptyPanel,
   showEmpty,
   onRowClick,
+  rowClassName,
+  highlightedRowId,
   stickyOf,
   display,
 }: DataTableBodyProps<TData>) {
@@ -115,14 +123,19 @@ function DataTableBody<TData>({
       );
     }
     const { row } = item;
+    const highlighted = row.id === highlightedRowId;
     return (
       <TableRow
         key={row.id}
+        ref={highlighted ? scrollRowIntoView : undefined}
+        data-highlighted={highlighted ? '' : undefined}
         selected={row.getIsSelected()}
         tabIndex={rowTabStop ? 0 : undefined}
         className={cn(
           onRowClick &&
             'cursor-pointer outline-none focus-visible:bg-hover-row focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring/40',
+          'data-highlighted:bg-primary-light',
+          rowClassName?.(row.original),
         )}
         onClick={(event) => {
           if (onRowClick && !isFromControl(event)) {

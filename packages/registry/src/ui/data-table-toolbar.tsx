@@ -216,20 +216,30 @@ function DataTableTopBar<TData>({
   );
 }
 
-/** Panel heading: the title and the row count beside it. */
+/** Panel heading: the title with the row count beside it, and buttons at the end. */
 function DataTableTitle({
   title,
   count,
+  actions,
   className,
 }: {
-  title: ReactNode;
+  title?: ReactNode;
   count: number;
+  actions?: ReactNode;
   className?: string;
 }) {
   return (
-    <div data-slot="data-table-title" className={cn('gap-field flex items-center', className)}>
-      <h2 className="text-title text-text-primary">{title}</h2>
-      <Badge className="tabular-nums">{formatCount(count)}</Badge>
+    <div
+      data-slot="data-table-title"
+      className={cn('gap-field flex flex-wrap items-center', className)}
+    >
+      {title ? (
+        <>
+          <h2 className="text-title text-text-primary">{title}</h2>
+          <Badge className="tabular-nums">{formatCount(count)}</Badge>
+        </>
+      ) : null}
+      {actions ? <div className="gap-field ms-auto flex items-center">{actions}</div> : null}
     </div>
   );
 }
