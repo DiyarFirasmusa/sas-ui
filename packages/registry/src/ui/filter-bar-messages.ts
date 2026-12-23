@@ -78,9 +78,10 @@ export const filterBarMessages: Messages<
     max: 'الحد الأقصى',
     from: 'من',
     to: 'إلى',
-    chipFrom: 'من {value}',
-    chipUpTo: 'حتى {value}',
-    chipBetween: '{from} – {to}',
+    // The marks keep 2025-03-07 in order; next to Arabic letters it would turn around.
+    chipFrom: 'من \u2068{value}\u2069',
+    chipUpTo: 'حتى \u2068{value}\u2069',
+    chipBetween: 'من \u2068{from}\u2069 إلى \u2068{to}\u2069',
     loading: 'جارٍ تحميل عوامل التصفية',
     loadingOptions: 'جارٍ التحميل…',
     loadError: 'تعذر تحميل عوامل التصفية.',

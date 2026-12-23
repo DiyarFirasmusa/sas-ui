@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { FilterBarChip } from '@/components/ui/filter-bar-chip';
 import type { FilterDefinition } from '@/lib/filter-state';
+import { renderWithLocale } from '@/test/render';
 
 const select: FilterDefinition = {
   key: 'branch',
@@ -140,6 +141,18 @@ describe('FilterBarChip', () => {
     cleanup();
     setup(range, { from: '2026-01-05' });
     expect(screen.getByRole('button', { name: /^Date: From .*2026/ })).toBeInTheDocument();
+  });
+
+  it('keeps a date in order inside Arabic text', () => {
+    renderWithLocale(
+      <FilterBarChip
+        definition={{ key: 'date', type: 'date-range', label: 'التاريخ' }}
+        value={{ from: '2026-01-05' }}
+        onChange={() => {}}
+      />,
+      { locale: 'ar' },
+    );
+    expect(screen.getByText(/^من \u2068[^\u2069]*2026\u2069$/)).toBeInTheDocument();
   });
 
   it('searches, counts and applies in a multi-select menu', async () => {
