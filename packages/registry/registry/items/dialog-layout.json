@@ -1,0 +1,8 @@
+{
+  "name": "dialog-layout",
+  "type": "ui",
+  "category": "overlay",
+  "title": "Dialog layout",
+  "description": "Dialog with a heading, a scrolling body and an optional footer that stays in view, for content that is not one form.",
+  "files": ["ui/dialog-layout.tsx"]
+}

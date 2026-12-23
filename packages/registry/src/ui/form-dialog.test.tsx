@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -43,6 +43,20 @@ describe('FormDialog', () => {
     expect(onSubmit.mock.calls[0]?.[0].defaultPrevented).toBe(true);
   });
 
+  it('lets an empty required field reach the form instead of the browser bubble', async () => {
+    const onSubmit = vi.fn();
+    render(
+      <FormDialog open title="New client" onSubmit={onSubmit}>
+        <label>
+          Name
+          <input name="name" required />
+        </label>
+      </FormDialog>,
+    );
+    await userEvent.click(await screen.findByRole('button', { name: 'Save' }));
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+  });
+
   it('does not close by itself after submit', async () => {
     render(<Harness />);
     await userEvent.click(await screen.findByRole('button', { name: 'Save' }));
@@ -62,6 +76,29 @@ describe('FormDialog', () => {
     expect(onSubmit).not.toHaveBeenCalled();
     expect(onOpenChange).not.toHaveBeenCalled();
     expect(screen.getByRole('dialog')).toBeInTheDocument();
+  });
+
+  it('disables submit and ignores Enter while canSubmit is false', async () => {
+    const onSubmit = vi.fn();
+    render(<Harness canSubmit={false} onSubmit={onSubmit} />);
+    expect(await screen.findByRole('button', { name: 'Save' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Cancel' })).toBeEnabled();
+    fireEvent.submit(screen.getByLabelText('Name'));
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it('takes a submit look, extra footer content and a form id', async () => {
+    render(
+      <Harness
+        submitVariant="destructive"
+        footerExtra={<button type="button">Remove</button>}
+        formId="client-form"
+      />,
+    );
+    expect(await screen.findByRole('button', { name: 'Save' })).toHaveClass('bg-danger-solid');
+    const buttons = screen.getAllByRole('button').map((button) => button.textContent);
+    expect(buttons).toEqual(['Save', 'Cancel', 'Remove']);
+    expect(screen.getByLabelText('Name').closest('form')).toHaveAttribute('id', 'client-form');
   });
 
   it('shows a form-level error', async () => {
@@ -126,6 +163,21 @@ describe('FormDialog', () => {
       await waitFor(() => {
         expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
       });
+    });
+
+    it('asks in the wording of the app', async () => {
+      render(
+        <Harness
+          confirmDiscard
+          isDirty
+          discardLabels={{ discardTitle: 'Leave the form?', discard: 'Leave', keepEditing: 'Stay' }}
+        />,
+      );
+      await userEvent.click(await screen.findByRole('button', { name: 'Cancel' }));
+      const question = await screen.findByRole('dialog', { name: 'Leave the form?' });
+      expect(question).toHaveAccessibleDescription('Your unsaved changes will be lost.');
+      expect(screen.getByRole('button', { name: 'Leave' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Stay' })).toBeInTheDocument();
     });
 
     it('asks in Arabic', async () => {

@@ -171,6 +171,63 @@ describe('ConfirmDialog', () => {
     });
   });
 
+  describe('isPending owned by the parent', () => {
+    it('leaves closing to the parent, also after a synchronous confirm', async () => {
+      const onConfirm = vi.fn();
+      const onOpenChange = vi.fn();
+      render(
+        <ConfirmDialog
+          open
+          isPending={false}
+          onOpenChange={onOpenChange}
+          title="Pay?"
+          onConfirm={onConfirm}
+        />,
+      );
+      await userEvent.click(await screen.findByRole('button', { name: 'Confirm' }));
+      expect(onConfirm).toHaveBeenCalledTimes(1);
+      expect(onOpenChange).not.toHaveBeenCalled();
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
+    });
+
+    it('shows loading, ignores confirm and cannot be dismissed while true', async () => {
+      const onConfirm = vi.fn();
+      const onOpenChange = vi.fn();
+      render(
+        <ConfirmDialog
+          open
+          isPending
+          onOpenChange={onOpenChange}
+          title="Pay?"
+          onConfirm={onConfirm}
+        />,
+      );
+      const confirm = await screen.findByRole('button', { name: 'Confirm' });
+      expect(confirm).toHaveAttribute('aria-busy', 'true');
+      expect(screen.getByRole('button', { name: 'Cancel' })).toBeDisabled();
+      await userEvent.click(confirm);
+      await userEvent.click(screen.getByRole('button', { name: 'Close' }));
+      await userEvent.keyboard('{Escape}');
+      expect(onConfirm).not.toHaveBeenCalled();
+      expect(onOpenChange).not.toHaveBeenCalled();
+    });
+
+    it('still closes from Cancel once the request ended', async () => {
+      const onOpenChange = vi.fn();
+      render(
+        <ConfirmDialog
+          open
+          isPending={false}
+          onOpenChange={onOpenChange}
+          title="Pay?"
+          onConfirm={() => {}}
+        />,
+      );
+      await userEvent.click(await screen.findByRole('button', { name: 'Cancel' }));
+      expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything());
+    });
+  });
+
   it('uses Arabic labels', async () => {
     renderWithLocale(<ConfirmDialog open title="حذف الفاتورة؟" onConfirm={() => {}} />, {
       locale: 'ar',
