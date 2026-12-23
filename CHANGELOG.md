@@ -36,6 +36,7 @@ All notable changes are recorded here. The format follows
 - Dark `danger-solid` (hr, inventory, accounts) is darker, so white text on destructive buttons passes AA.
 - `Steps`: upcoming steps use a readable text colour, and the scrolling row is reachable by keyboard when no step can be clicked.
 - Arabic filter chips keep a date in order ("من 2026-01-05"), and a range reads "من … إلى …".
+- `PageHeader`: on narrow screens the actions wrap under the title instead of squeezing it.
 - `RowActions` keeps "Actions" as the button text when `label` names the row; the label is only read out.
 - `sidebar-nav`: the current page takes the `sidebar-selected` pill; it was painted like a hovered row.
 - `Calendar` with `captionLayout="dropdowns"`: choosing a month or a year keeps the focus on that list; the lists were drawn anew and the keyboard lost its place.
