@@ -43,8 +43,8 @@ export function addCssImports(css: string, imports: readonly string[]): string |
 
 /** Relative CSS import path from one stylesheet to another file. */
 export function cssImportPath(fromFile: string, toFile: string): string {
-  const fromParts = fromFile.split('/').slice(0, -1);
-  const toParts = toFile.split('/');
+  const fromParts = fromFile.split(/[\\/]/).slice(0, -1);
+  const toParts = toFile.split(/[\\/]/);
   let shared = 0;
   while (shared < fromParts.length && fromParts[shared] === toParts[shared]) {
     shared += 1;

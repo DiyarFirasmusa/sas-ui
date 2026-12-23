@@ -377,4 +377,5 @@ export {
   ChartTooltipContent,
   useChartAxes,
 };
+export type { ChartConfig } from '@/lib/chart';
 export type { ChartContainerProps, ChartDataTable };

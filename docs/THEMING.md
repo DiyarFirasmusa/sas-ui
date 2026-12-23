@@ -2,7 +2,7 @@
 
 ## The token contract
 
-Every preset (inventory, hr, accounts, sso) defines the same colour tokens for **light** and **dark**, in
+Every preset (inventory, hr, accounts, sso, dms) defines the same colour tokens for **light** and **dark**, in
 groups (`packages/tokens/src/token-names.ts`):
 
 | Group    | Tokens                                                                                                                                        |
@@ -37,6 +37,7 @@ line-height, weight and family) and the base layer (focus ring, reduced motion).
 | ------------ | ------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | `inventory`  | warm burgundy on charcoal                         | `erp-Inventory-frontend`                                                                   |
 | `hr`         | plum + gold, deep plum sidebar                    | `erp-hr-frontend` (text-muted and tag-yellow nudged to pass AA — noted in the file header) |
+| `dms`        | soft yellow on matte charcoal                     | `erp-DMS-frontend` (imported as is; `danger-hover` added one step off `danger`) |
 
 ### Using them
 

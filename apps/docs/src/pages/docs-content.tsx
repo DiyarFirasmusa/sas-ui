@@ -66,7 +66,7 @@ export const DOCS: Record<DocSlug, DocPage> = {
             search normalisation.
           </li>
           <li>
-            <strong>Theme as data.</strong> About 85 colour tokens, four presets, WCAG AA checked in
+            <strong>Theme as data.</strong> About 85 colour tokens, five presets, WCAG AA checked in
             light and dark.
           </li>
           <li>
@@ -153,7 +153,7 @@ export const DOCS: Record<DocSlug, DocPage> = {
   },
   theming: {
     title: 'Theming',
-    description: 'A token contract, four presets, and runtime switching.',
+    description: 'A token contract, five presets, and runtime switching.',
     body: (
       <>
         <P>
@@ -175,6 +175,9 @@ export const DOCS: Record<DocSlug, DocPage> = {
           </li>
           <li>
             <Code>sso</Code> — lapis blue on charcoal with a sky accent.
+          </li>
+          <li>
+            <Code>dms</Code> — soft yellow on matte charcoal.
           </li>
         </Ul>
         <P>

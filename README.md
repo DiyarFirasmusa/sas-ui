@@ -16,8 +16,8 @@ your project — in the spirit of shadcn/ui, extended for data-heavy admin apps.
   every component ships with Testing Library + axe tests.
 - **RTL is not a patch.** Logical CSS only (enforced by a test), mirrored icons,
   inputs that follow the typed language, Latin digits by default, labels in `ar` and `en`.
-- **Theme as data.** ~85 colour tokens, four presets, one per ERP Core Figma system
-  (`inventory`, `hr`, `accounts`, `sso`), contrast-checked to WCAG AA, switchable at runtime or by CLI.
+- **Theme as data.** ~85 colour tokens, five presets, one per ERP system
+  (`inventory`, `hr`, `accounts`, `sso`, `dms`), contrast-checked to WCAG AA, switchable at runtime or by CLI.
 - **Wider than shadcn.** Data table (server paging/sort/filters, bulk select,
   mobile cards), metadata-driven filter bar, tree picker, async combobox, date /
   range / time pickers, file dropzone, app shell, charts, rich text, command palette, resizable panels…

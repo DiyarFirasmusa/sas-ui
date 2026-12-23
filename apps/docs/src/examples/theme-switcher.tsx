@@ -7,6 +7,7 @@ const PRESETS: ThemePresetItem[] = [
   { name: 'inventory', label: 'Inventory', swatch: '#6e2c3f' },
   { name: 'accounts', label: 'Accounts', swatch: '#0b5563' },
   { name: 'sso', label: 'SSO', swatch: '#0077b6' },
+  { name: 'dms', label: 'DMS', swatch: '#e5cd74' },
 ];
 
 const NAMES = PRESETS.map((preset) => preset.name);

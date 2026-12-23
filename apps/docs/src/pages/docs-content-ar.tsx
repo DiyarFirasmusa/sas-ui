@@ -143,6 +143,9 @@ export const DOCS_AR: Partial<Record<DocSlug, DocPage>> = {
           <li>
             <Code>sso</Code> — أزرق لازوردي على فحمي مع لمسة سماوية.
           </li>
+          <li>
+            <Code>dms</Code> — أصفر هادئ على فحمي مطفي.
+          </li>
         </Ul>
         <P>
           شاهدها جنباً إلى جنب في صفحة{' '}
