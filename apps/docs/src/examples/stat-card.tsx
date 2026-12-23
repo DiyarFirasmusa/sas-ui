@@ -40,6 +40,30 @@ export const examples: Example[] = [
     ),
   },
   {
+    title: 'Metric',
+    description: 'A compact row of figures that differ by colour, with an optional caption.',
+    wide: true,
+    render: () => (
+      <StatGrid columns={3}>
+        <StatCard variant="metric" label="Total items" value="1,248" valueTone="default" />
+        <StatCard
+          variant="metric"
+          label="Received"
+          value="+338"
+          valueTone="success"
+          caption="since Sunday"
+        />
+        <StatCard
+          variant="metric"
+          label="Below the reorder point"
+          value={7}
+          icon={<ClockIcon />}
+          iconTone="warning"
+        />
+      </StatGrid>
+    ),
+  },
+  {
     title: 'Loading',
     render: () => (
       <StatCard label="Revenue" loading delta={{ value: '', trend: 'up' }} icon={<FileIcon />} />

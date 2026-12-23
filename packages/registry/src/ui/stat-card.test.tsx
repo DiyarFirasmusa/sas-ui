@@ -7,11 +7,11 @@ import { expectNoA11yViolations } from '@/test/a11y';
 import { renderWithLocale } from '@/test/render';
 
 describe('StatCard', () => {
-  it('shows the label and a left-to-right figure', () => {
+  it('shows the label and a figure that keeps its sign in front', () => {
     render(<StatCard label="Revenue" value="12,480" />);
     expect(screen.getByText('Revenue')).toBeInTheDocument();
     const figure = screen.getByText('12,480');
-    expect(figure).toHaveAttribute('dir', 'ltr');
+    expect(figure).toHaveAttribute('dir', 'auto');
     expect(figure.parentElement).toHaveClass('tabular-nums');
   });
 
@@ -113,7 +113,7 @@ describe('StatCard', () => {
       },
     );
     expect(screen.getByText('انخفاض بنسبة')).toBeInTheDocument();
-    expect(screen.getByText('12%')).toHaveAttribute('dir', 'ltr');
+    expect(screen.getByText('12%')).toHaveAttribute('dir', 'auto');
   });
 
   it('has no axe violations in any mode', async () => {
@@ -143,6 +143,52 @@ describe('StatGrid', () => {
   it('defaults to four columns on wide screens', () => {
     const { container } = render(<StatGrid>{null}</StatGrid>);
     expect(container.firstElementChild).toHaveClass('xl:grid-cols-4');
+  });
+});
+
+describe('StatCard metric', () => {
+  it('puts the label above an amber figure and draws the icon bare', () => {
+    const { container } = render(
+      <StatCard
+        variant="metric"
+        label="Inbound"
+        value="+338"
+        icon={<UserIcon />}
+        iconTone="success"
+        caption="since Sunday"
+      />,
+    );
+    const text = container.textContent ?? '';
+    expect(text.indexOf('Inbound')).toBeLessThan(text.indexOf('+338'));
+    expect(container.querySelector('[data-slot="stat-card-value"]')).toHaveClass('text-warning');
+    const icon = container.querySelector('[data-slot="stat-card-icon"]');
+    expect(icon).toHaveClass('text-success');
+    expect(icon).not.toHaveClass('size-10');
+    expect(screen.getByText('since Sunday')).toHaveAttribute('data-tone', 'muted');
+  });
+
+  it('colours the figure and the caption by tone', () => {
+    const { container } = render(
+      <StatCard
+        variant="metric"
+        label="Due"
+        value={4}
+        valueTone="danger"
+        caption="2 late"
+        captionTone="danger"
+      />,
+    );
+    expect(container.querySelector('[data-slot="stat-card-value"]')).toHaveClass('text-danger');
+    expect(screen.getByText('2 late')).toHaveClass('text-danger');
+  });
+
+  it('keeps the label and replaces figure and caption while loading', () => {
+    const { container } = render(
+      <StatCard variant="metric" label="Due" value={4} caption="2 late" loading />,
+    );
+    expect(screen.getByText('Due')).toBeInTheDocument();
+    expect(screen.queryByText('2 late')).not.toBeInTheDocument();
+    expect(container.querySelectorAll('[data-slot="skeleton"]')).toHaveLength(2);
   });
 });
 

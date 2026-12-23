@@ -31,6 +31,18 @@ const tileVariants = variants(
   },
 );
 
+type StatTextTone = 'default' | 'muted' | 'success' | 'warning' | 'danger' | 'info' | 'brand';
+
+const TEXT_TONE_CLASS: Record<StatTextTone, string> = {
+  default: 'text-text-primary',
+  muted: 'text-text-muted',
+  success: 'text-success',
+  warning: 'text-warning',
+  danger: 'text-danger',
+  info: 'text-info',
+  brand: 'text-primary-text',
+};
+
 type DeltaTrend = 'up' | 'down' | 'neutral';
 type DeltaTone = 'positive' | 'negative' | 'neutral';
 
@@ -41,7 +53,7 @@ const DELTA_TONE_CLASS: Record<DeltaTone, string> = {
 };
 
 interface StatDelta {
-  /** Display text such as `12%` or `+3`. Rendered left-to-right. */
+  /** Display text such as `12%` or `+3`. Signs stay in front in both directions. */
   value: string;
   trend: DeltaTrend;
   /**
@@ -58,11 +70,23 @@ interface StatCardProps
     Omit<React.HTMLAttributes<HTMLElement>, 'onClick' | 'children'>,
     VariantProps<typeof tileVariants> {
   label: string;
-  /** The headline figure. Strings and numbers are rendered left-to-right. */
+  /** The headline figure. A number keeps its sign in front; a text with a unit follows its language. */
   value?: ReactNode;
   delta?: StatDelta;
-  /** Optional glyph shown in a coloured tile at the end edge. */
+  /** Optional glyph shown in a coloured tile at the end edge, or bare at the start of a `metric`. */
   icon?: ReactNode;
+  /**
+   * `metric` is the compact tile for a row of figures that differ by colour: the
+   * label above a smaller figure in `valueTone`, with a bare icon in `iconTone`.
+   */
+  variant?: 'default' | 'metric';
+  /** Colour of the figure. Default `default`, for a `metric` the amber `warning`. */
+  valueTone?: StatTextTone;
+  /** Colour of the bare icon of a `metric`. */
+  iconTone?: StatTextTone;
+  /** A line under the figure: a second number, what it is measured against. */
+  caption?: ReactNode;
+  captionTone?: StatTextTone;
   /** Replaces the figure and delta with skeletons. */
   loading?: boolean;
   /** Makes the whole card a link. */
@@ -101,7 +125,7 @@ function DeltaBadge({ delta }: { delta: StatDelta }) {
       >
         {delta.trend === 'neutral' ? null : <Arrow className="size-3.5" />}
         {spoken ? <span className="sr-only">{spoken}</span> : null}
-        <span dir="ltr" className="tabular-nums">
+        <span dir="auto" className="tabular-nums">
           {delta.value}
         </span>
       </span>
@@ -112,7 +136,7 @@ function DeltaBadge({ delta }: { delta: StatDelta }) {
 
 // The dashboards' KPI tile: 16px radius, a stroke, 20px padding, no shadow.
 const cardClass =
-  'block w-full rounded-[var(--radius-kpi,16px)] border border-stroke bg-surface p-panel text-start';
+  'block w-full rounded-[var(--radius-kpi,16px)] border border-stroke bg-surface text-start';
 const interactiveClass =
   'cursor-pointer outline-none transition-colors hover:bg-hover-row focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background';
 
@@ -127,6 +151,11 @@ function StatCard({
   delta,
   icon,
   tone,
+  variant = 'default',
+  valueTone = variant === 'metric' ? 'warning' : 'default',
+  iconTone = 'default',
+  caption,
+  captionTone = 'muted',
   loading = false,
   href,
   onClick,
@@ -138,41 +167,86 @@ function StatCard({
   const shown = value === undefined || value === null || value === '' ? emptyValue : value;
   const figure =
     typeof shown === 'string' || typeof shown === 'number' ? (
-      <span dir="ltr" className="inline-block">
+      <span dir="auto" className="inline-block">
         {shown}
       </span>
     ) : (
       shown
     );
 
+  const metric = variant === 'metric';
+  const figureLine = loading ? (
+    <Skeleton className={metric ? 'my-0.5 h-7 w-20' : 'my-1 h-8 w-28'} />
+  ) : (
+    <span
+      data-slot="stat-card-value"
+      data-tone={valueTone}
+      className={cn(
+        'block truncate tabular-nums',
+        metric ? 'text-h2' : 'text-kpi',
+        TEXT_TONE_CLASS[valueTone],
+      )}
+    >
+      {figure}
+    </span>
+  );
+  const labelLine = (
+    <span className={cn('block text-text-secondary', metric ? 'truncate text-b3' : 'text-b2')}>
+      {label}
+    </span>
+  );
+  const iconSlot = icon ? (
+    <span
+      data-slot="stat-card-icon"
+      data-tone={metric ? iconTone : tone}
+      aria-hidden="true"
+      className={
+        metric
+          ? cn('inline-flex shrink-0 [&>svg]:size-5', TEXT_TONE_CLASS[iconTone])
+          : tileVariants({ tone })
+      }
+    >
+      {icon}
+    </span>
+  ) : null;
+
   const body = (
-    <span className="gap-inline flex items-start justify-between">
-      <span className="gap-field flex min-w-0 flex-1 flex-col">
-        {loading ? (
-          <>
-            <Skeleton className="h-8 w-28" />
-            <span className="text-b2 text-text-secondary block">{label}</span>
-            {delta ? <Skeleton className="h-4 w-20" /> : null}
-            <span role="status" aria-label={labels.loading} className="sr-only" />
-          </>
-        ) : (
-          <>
-            <span className="text-kpi text-text-primary block truncate tabular-nums">{figure}</span>
-            <span className="text-b2 text-text-secondary block">{label}</span>
-            {delta ? <DeltaBadge delta={delta} /> : null}
-          </>
-        )}
+    <span
+      className={cn('flex justify-between gap-inline', metric ? 'items-center' : 'items-start')}
+    >
+      {metric ? iconSlot : null}
+      <span className={cn('flex min-w-0 flex-1 flex-col', metric ? 'gap-1.5' : 'gap-field')}>
+        {metric ? labelLine : figureLine}
+        {metric ? figureLine : labelLine}
+        {delta ? (
+          loading ? (
+            <Skeleton className="my-px h-4 w-20" />
+          ) : (
+            <DeltaBadge delta={delta} />
+          )
+        ) : null}
+        {caption ? (
+          loading ? (
+            <Skeleton className="my-px h-4 w-20" />
+          ) : (
+            <span
+              data-tone={captionTone}
+              className={cn('block text-b3', TEXT_TONE_CLASS[captionTone])}
+            >
+              {caption}
+            </span>
+          )
+        ) : null}
+        {loading ? <span role="status" aria-label={labels.loading} className="sr-only" /> : null}
       </span>
-      {icon ? (
-        <span data-slot="stat-card-icon" aria-hidden="true" className={tileVariants({ tone })}>
-          {icon}
-        </span>
-      ) : null}
+      {metric ? null : iconSlot}
     </span>
   );
 
+  const cardClasses = cn(cardClass, metric ? 'px-panel py-row' : 'p-panel');
   const shared = {
     'data-slot': 'stat-card',
+    'data-variant': variant,
     'aria-busy': loading || undefined,
     ...props,
   };
@@ -182,7 +256,7 @@ function StatCard({
       <a
         href={href}
         onClick={onClick}
-        className={cn(cardClass, interactiveClass, className)}
+        className={cn(cardClasses, interactiveClass, className)}
         {...shared}
       >
         {body}
@@ -194,7 +268,7 @@ function StatCard({
       <button
         type="button"
         onClick={onClick}
-        className={cn(cardClass, interactiveClass, className)}
+        className={cn(cardClasses, interactiveClass, className)}
         {...shared}
       >
         {body}
@@ -202,7 +276,7 @@ function StatCard({
     );
   }
   return (
-    <div className={cn(cardClass, className)} {...shared}>
+    <div className={cn(cardClasses, className)} {...shared}>
       {body}
     </div>
   );
@@ -231,4 +305,4 @@ function StatGrid({
 }
 
 export { StatCard, StatGrid };
-export type { StatCardProps, StatDelta };
+export type { StatCardProps, StatDelta, StatTextTone };
