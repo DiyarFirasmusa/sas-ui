@@ -119,6 +119,7 @@ function FilterField({ definition, value, onChange, labels }: FilterFieldProps) 
           <Input
             value={asString(value)}
             placeholder={definition.placeholder}
+            inputMode={definition.inputMode}
             onChange={(event) => onChange(event.target.value)}
           />
         </Field>

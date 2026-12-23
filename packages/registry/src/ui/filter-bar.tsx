@@ -24,6 +24,7 @@ import {
   getFilterChips,
   getSearch,
   groupFilters,
+  isFilterActive,
   removeChip,
   setSearch,
   type FilterDefinition,
@@ -46,6 +47,8 @@ interface FilterBarProps {
   searchPlaceholder?: string;
   /** How long typing must pause before `onChange` fires with the new search text. */
   searchDelay?: number;
+  /** No search box, for a bar that only filters. */
+  hideSearch?: boolean;
   /** The filter metadata is still loading: the Filters button shows a spinner and does not open. */
   loading?: boolean;
   /** The filter metadata failed to load: the panel shows the error with `onRetry`. */
@@ -54,6 +57,7 @@ interface FilterBarProps {
   /**
    * Keys of the filters to show inline as chips in one row (search, chips, the all-filters
    * button, clear all) instead of the chips line below. Selecting in a chip applies at once.
+   * A filter set in the all-filters form joins the row for as long as it is active.
    */
   inlineFilters?: readonly string[];
   /** Where the full filter form opens: a `popover` (default) or a 400px `drawer` from the end edge. */
@@ -82,6 +86,7 @@ function FilterBar({
   searchKey = 'q',
   searchPlaceholder,
   searchDelay = 300,
+  hideSearch = false,
   loading = false,
   error = false,
   onRetry,
@@ -102,11 +107,13 @@ function FilterBar({
   const latest = useRef({ value, onChange });
   latest.current = { value, onChange };
   const [open, setOpen] = useState(defaultPanelOpen);
+  const [openChip, setOpenChip] = useState(defaultOpenChip);
   const [draft, setDraft] = useState<FilterValues>(() => ({ ...value }));
   const triggerRef = useRef<HTMLButtonElement>(null);
   const chipsRef = useRef<HTMLUListElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const pendingFocus = useRef<number | null>(null);
+  const lastChipCount = useRef(0);
   // Push the debounced text up, but only text the user typed: a value that
   // came from outside (clear all, back button) must not be sent back again.
   useEffect(() => {
@@ -162,6 +169,27 @@ function FilterBar({
 
   const hasPanel = filters.length > 0 || loading || error;
   const inline = inlineFilters !== undefined;
+  const inlineKeys = new Set(inlineFilters);
+  const inlineDefinitions = inline
+    ? [
+        ...inlineFilters.flatMap((key) => filters.find((item) => item.key === key) ?? []),
+        ...filters.filter(
+          (item) =>
+            !inlineKeys.has(item.key) &&
+            (item.key === openChip || isFilterActive(item, value[item.key])),
+        ),
+      ]
+    : [];
+  // A chip that leaves the row must not take the keyboard focus with it.
+  useEffect(() => {
+    if (
+      inlineDefinitions.length < lastChipCount.current &&
+      document.activeElement === document.body
+    ) {
+      triggerRef.current?.focus();
+    }
+    lastChipCount.current = inlineDefinitions.length;
+  }, [inlineDefinitions.length]);
   const triggerAriaLabel =
     activeCount > 0
       ? fillTemplate(labels.filtersWithCount, { count: formatCount(activeCount) })
@@ -236,38 +264,36 @@ function FilterBar({
   return (
     <div data-slot="filter-bar" className={cn('flex w-full flex-col gap-field', className)}>
       <div className="gap-field flex flex-wrap items-center">
-        <SearchInput
-          value={text}
-          labels={{ search: labels.search, clear: labels.clearSearch }}
-          placeholder={searchPlaceholder}
-          className={inline ? 'w-70 max-w-full flex-none' : 'flex-1 sm:max-w-sm'}
-          onValueChange={setText}
-          onClear={() => commitSearch('')}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter') {
-              event.preventDefault();
-              commitSearch(text);
-            }
-          }}
-        />
+        {hideSearch ? null : (
+          <SearchInput
+            value={text}
+            labels={{ search: labels.search, clear: labels.clearSearch }}
+            placeholder={searchPlaceholder}
+            className={inline ? 'w-70 max-w-full flex-none' : 'flex-1 sm:max-w-sm'}
+            onValueChange={setText}
+            onClear={() => commitSearch('')}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter') {
+                event.preventDefault();
+                commitSearch(text);
+              }
+            }}
+          />
+        )}
 
-        {inline
-          ? inlineFilters.map((key) => {
-              const definition = filters.find((item) => item.key === key);
-              return definition ? (
-                <FilterBarChip
-                  key={key}
-                  definition={definition}
-                  value={value[key]}
-                  labels={labels}
-                  defaultOpen={defaultOpenChip === key}
-                  onChange={(next) =>
-                    onChange(applyFilterValues(filters, value, { ...value, [key]: next }))
-                  }
-                />
-              ) : null;
-            })
-          : null}
+        {inlineDefinitions.map((definition) => (
+          <FilterBarChip
+            key={definition.key}
+            definition={definition}
+            value={value[definition.key]}
+            labels={labels}
+            defaultOpen={defaultOpenChip === definition.key}
+            onOpenChange={(next) => setOpenChip(next ? definition.key : undefined)}
+            onChange={(next) =>
+              onChange(applyFilterValues(filters, value, { ...value, [definition.key]: next }))
+            }
+          />
+        ))}
         {hasPanel ? (
           panel === 'drawer' ? (
             <Sheet open={open} onOpenChange={handleOpenChange}>

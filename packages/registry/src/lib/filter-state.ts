@@ -25,7 +25,12 @@ export interface FilterDatePreset {
 }
 
 export type FilterDefinition =
-  | (FilterBase & { type: 'text'; placeholder?: string })
+  | (FilterBase & {
+      type: 'text';
+      placeholder?: string;
+      /** Which on-screen keyboard a phone opens, for a filter that takes a number. */
+      inputMode?: 'text' | 'numeric' | 'decimal';
+    })
   | (FilterBase & {
       type: 'select';
       options: readonly FilterOption[];
