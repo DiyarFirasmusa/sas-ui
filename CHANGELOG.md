@@ -30,6 +30,7 @@ All notable changes are recorded here. The format follows
 
 ### Fixed
 
+- Dark `danger-solid` (hr, inventory, accounts) is darker, so white text on destructive buttons passes AA.
 - `Steps`: upcoming steps use a readable text colour, and the scrolling row is reachable by keyboard when no step can be clicked.
 - Arabic filter chips keep a date in order ("من 2026-01-05"), and a range reads "من … إلى …".
 - `RowActions` keeps "Actions" as the button text when `label` names the row; the label is only read out.
