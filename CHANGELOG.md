@@ -9,6 +9,7 @@ All notable changes are recorded here. The format follows
 ### Fixed
 
 - Dark `danger-solid` (hr, inventory, accounts) is darker, so white text on destructive buttons passes AA.
+- `PageHeader`: on narrow screens the actions wrap under the title instead of squeezing it.
 - `Steps`: upcoming steps use a readable text colour, and the scrolling row is reachable by keyboard when no step can be clicked.
 
 ### Added

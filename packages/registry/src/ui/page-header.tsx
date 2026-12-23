@@ -72,7 +72,7 @@ function PageHeader({
       )}
       {...props}
     >
-      <div className="gap-inline flex min-w-0 flex-1 items-center">
+      <div className="gap-inline flex min-w-0 flex-[1_1_15rem] items-center">
         {back ? <span className="shrink-0">{back}</span> : null}
         <div className="flex min-w-0 flex-col gap-0.5">
           {breadcrumb}
