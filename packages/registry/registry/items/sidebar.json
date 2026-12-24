@@ -3,7 +3,7 @@
   "type": "ui",
   "category": "navigation",
   "title": "Sidebar",
-  "description": "The sidebar: brand row, tenant info card, flat navigation sections under small headings with badges and pinned entries, user block and status footer. A fixed column, token-coloured, router-agnostic.",
+  "description": "The sidebar: brand row, tenant info card, flat navigation sections under small headings with badges and pinned entries, user block or display-only identity, and status footer. A fixed column that a shell can fold to a 72px icon rail with tooltips and group menus, token-coloured, router-agnostic.",
   "files": [
     "ui/sidebar.tsx",
     "ui/sidebar-nav.tsx",

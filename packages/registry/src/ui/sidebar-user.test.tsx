@@ -48,9 +48,7 @@ describe('SidebarUser', () => {
 
   it.each([false, true])('is named after its visible text only (plain: %s)', (plain) => {
     user({}, { plain });
-    expect(screen.getByRole('button')).toHaveAccessibleName(
-      /^Layla Hassan\s*Operations manager$/,
-    );
+    expect(screen.getByRole('button')).toHaveAccessibleName(/^Layla Hassan\s*Operations manager$/);
   });
 
   it('draws a white round avatar without a chevron when plain', () => {

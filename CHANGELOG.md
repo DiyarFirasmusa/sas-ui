@@ -8,6 +8,16 @@ All notable changes are recorded here. The format follows
 
 ### Added
 
+- `AppShell` takes `collapsible`: a button beside the brand folds the desktop sidebar to a 72px icon rail, with `collapsed`, `defaultCollapsed` and `onCollapsedChange`. In the rail a link shows its name in a tooltip, a group inside a section opens as a menu, and the tenant card, the identity and the status row are hidden.
+- `SidebarIdentity`: who is signed in at the bottom of the sidebar, display only.
+- A quiet top bar without borders: `TopbarAccount` and `NotificationsMenu` take `quiet`, and `TopbarThemeToggle` and `TopbarLanguagePicker` are single icon buttons.
+- New `info-grid`: the first card of a record page.
+- New `selection-bar`; `DataTable` shows it in place of its title with `selectionBar`.
+- `EmptyState` and the `empty` of `DataTable` take `onClearFilters` for a "Clear filters" button.
+- `FilterBar` takes `onDraftChange`, called when the full form opens and on every edit in it, so `resultCount` can follow the edits.
+- `DialogHeading`, `FormDialog` and `ConfirmDialog` take `iconLayout="tile"` (a tinted tile beside the title); `FormDialog` takes `showCloseButton`.
+- `TabsTrigger` takes `countTone="active"`, `Toaster` takes `tinted`, `StatCard` has `variant="leading"`, `Button` has a `quiet` variant.
+- Preset geometry takes `controlIcon`, `dialogActions` and `switchThumb`; `ERP_CORE_GEOMETRY` is the set used by `hr` and `accounts`.
 - New `search-select`: a button that opens a searchable list (single or multiple, client or server search, paging, clear).
 - `SelectTrigger` takes `onClear` and `canClear` for a clear button.
 - `NumberInput` passes `aria-describedby` and `aria-required` to its text box, so a field's hint and error reach screen readers.
@@ -36,6 +46,7 @@ All notable changes are recorded here. The format follows
 
 ### Fixed
 
+- `TopbarAccount` is named after the text it shows, the role included, and the initials in it and in `SidebarUser` are no longer read out.
 - The shortcut caps of `global-search` and `search-input` and the count of `NotificationsMenu` sit at the end of the box in Arabic too; they were over the magnifier.
 - A Latin entity or user name in the sidebar card, the sidebar header and the account menu lines up with the Arabic text around it.
 - `filter-bar-chip` and `table-export` keep compiling after an app's `oxlint --fix`.
@@ -53,11 +64,13 @@ All notable changes are recorded here. The format follows
 
 ### Changed
 
-- Every preset (`inventory`, `hr`, `accounts`, `sso`) now uses the `hr` geometry and layout: 44px controls (lg 52, sm 40, xs 32), 20px button padding, 500 16px button type, 400 14px field type, the fixed 248px sidebar with the tenant info card and flat sections, and the blurred top bar. Only the colours differ per preset.
+- `hr` and `accounts` have their own geometry: 40px controls (lg 46, sm 32, xs 28) with 20px icons, and dialog actions at the inline end with the primary one last on the line. Their colours follow the two dashboards; muted text is darker in light mode, and hr's dark destructive fill is lighter and still passes AA.
+- Every other preset (`inventory`, `dms`, `sso`) shares one geometry: 44px controls (lg 52, sm 40, xs 32), 20px button padding, 400 14px field type. All presets share the layout: the 248px sidebar with the tenant info card and flat sections, and the blurred top bar.
+- The drawer of `FilterBar` says "Clear all" instead of "Reset".
 
 ### Removed
 
-- The compact layout and the `variant` / `layout` props that switched it: `AppShell` `variant`, `collapsed`, `defaultCollapsed`, `onCollapsedChange` and `hideCollapseButton`; `Sidebar` `variant` and `collapsed`; `Topbar` `variant` and `menuLabel`; `Shell01` `variant`, `topbarVariant`, `status` and `version`; `SidebarTenant` `icon`; `SidebarUser` `label`. The icon rail (`SidebarCollapseButton`, `SidebarNavRailItem`, `SidebarRailTooltip`), the accordion sidebar rows, the `sidebar` and `surface` top bar looks (`TopbarContext`, `useTopbarVariant`, `TopbarVariant`) and `COMPACT_GEOMETRY` are gone. `topbarChip` now takes only the chip kind.
+- The compact layout and the `variant` / `layout` props that switched it: `AppShell` `variant` and `hideCollapseButton`; `Sidebar` `variant` and `collapsed`; `Topbar` `variant` and `menuLabel`; `Shell01` `variant`, `topbarVariant`, `status` and `version`; `SidebarTenant` `icon`; `SidebarUser` `label`. The old icon rail parts (`SidebarCollapseButton`, `SidebarNavRailItem`, `SidebarRailTooltip`; see `collapsible` above), the accordion sidebar rows, the `sidebar` and `surface` top bar looks (`TopbarContext`, `useTopbarVariant`, `TopbarVariant`) and `COMPACT_GEOMETRY` are gone. `topbarChip` now takes only the chip kind.
 - The legacy `neutral` and `wine-lapis` presets. Four presets remain, one per ERP Core Figma system (`inventory`, `hr`, `accounts`, `sso`); `hr` is the new default for `sas-ui init`, the docs and the theme provider examples. Projects that pinned `neutral` or `wine-lapis` must pick one of the four.
 
 ### Added (Figma "ERP Core — Design System" alignment)
