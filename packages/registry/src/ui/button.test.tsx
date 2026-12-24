@@ -105,7 +105,7 @@ describe('Button', () => {
     const get = (name: string) => screen.getByRole('button', { name });
     expect(get('Default')).toHaveClass('px-control-x', 'rounded-control', 'text-body-strong');
     expect(get('Default').className).toContain('h-control');
-    expect(get('Xs')).toHaveClass('h-control-xs', 'px-inline', 'text-label');
+    expect(get('Xs')).toHaveClass('h-control-xs', 'px-(--control-px-xs,12px)', 'text-control-xs');
     expect(get('Sm')).toHaveClass('h-control-sm', 'gap-tight', 'px-inline', 'text-label');
     expect(get('Lg')).toHaveClass('h-control-lg');
     expect(get('Lg').className).toContain('px-[calc(var(--control-px,20px)+4px)]');
@@ -253,5 +253,29 @@ describe('Button', () => {
       </div>,
     );
     await expectNoA11yViolations(container);
+  });
+});
+
+describe('Button icons and extra small size', () => {
+  it('sizes library icons through the preset in the taller buttons only', () => {
+    const glyph = '[--icon-size:var(--control-glyph,1rem)]';
+    for (const size of ['default', 'lg', 'icon', 'icon-lg'] as const) {
+      expect(buttonVariants({ size })).toContain(glyph);
+    }
+    for (const size of ['sm', 'xs', 'icon-sm', 'icon-xs'] as const) {
+      expect(buttonVariants({ size })).not.toContain(glyph);
+    }
+  });
+
+  it('reads padding, radius, type and icon size of xs from the preset', () => {
+    render(<Button size="xs">Go</Button>);
+    const button = screen.getByRole('button', { name: 'Go' });
+    expect(button).toHaveClass(
+      'px-(--control-px-xs,12px)',
+      'rounded-[var(--control-radius-xs,var(--control-radius,10px))]',
+      'text-control-xs',
+    );
+    expect(button).not.toHaveClass('text-body-strong');
+    expect(button).not.toHaveClass('rounded-control');
   });
 });

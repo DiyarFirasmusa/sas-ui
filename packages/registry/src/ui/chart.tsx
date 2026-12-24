@@ -269,7 +269,10 @@ function ChartTooltipContent({
           const color = typeof swatch === 'string' ? swatch : item.color;
           const Icon = series?.icon;
           return (
-            <li key={`${String(item.dataKey ?? '')}-${index}`} className="gap-field flex items-center">
+            <li
+              key={`${String(item.dataKey ?? '')}-${index}`}
+              className="gap-field flex items-center"
+            >
               {Icon ? (
                 <Icon />
               ) : hideIndicator ? null : (
@@ -377,4 +380,5 @@ export {
   ChartTooltipContent,
   useChartAxes,
 };
+export type { ChartConfig } from '@/lib/chart';
 export type { ChartContainerProps, ChartDataTable };

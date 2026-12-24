@@ -1,7 +1,7 @@
 import { contrastRatio, resolveOver } from './color.ts';
 import { CONTRAST_EXCEPTIONS } from './contrast-exceptions.ts';
 import { TAG_HUES } from './token-names.ts';
-import type { CoreTokenName, Preset, ThemeTokens } from './token-names.ts';
+import type { CoreTokenName, Preset, PresetTheme } from './token-names.ts';
 
 export interface ContrastRule {
   foreground: CoreTokenName;
@@ -59,6 +59,7 @@ const PAIRS: readonly (readonly [CoreTokenName, CoreTokenName, string])[] = [
   ['text-secondary', 'secondary', 'secondary text on the muted fill'],
   ['text-primary', 'surface-solid-secondary', 'text on solid secondary fills'],
   ['brand-tile-foreground', 'brand-tile', 'brand tile glyph'],
+  ['gold-foreground', 'gold', 'gold fill label'],
 ];
 
 /** Every text/background pair a preset must keep at WCAG AA. */
@@ -97,7 +98,7 @@ export function contrastRules(): readonly ContrastRule[] {
 function checkTheme(
   presetName: string,
   themeName: 'light' | 'dark',
-  tokens: ThemeTokens,
+  tokens: PresetTheme,
 ): ContrastViolation[] {
   const violations: ContrastViolation[] = [];
   const record = (
@@ -127,6 +128,17 @@ function checkTheme(
       contrastRatio(tokens[rule.foreground], tokens[rule.background]),
       rule.minimum,
       rule.reason,
+    );
+  }
+
+  const placeholder = tokens['text-placeholder'];
+  if (placeholder !== undefined) {
+    record(
+      'text-placeholder',
+      'surface',
+      contrastRatio(placeholder, tokens.surface),
+      AA_TEXT,
+      'placeholder in a field',
     );
   }
 

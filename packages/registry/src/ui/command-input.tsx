@@ -88,7 +88,7 @@ function CommandInput({
         }}
         onKeyDown={handleKeyDown}
         className={cn(
-          'h-12 min-w-0 flex-1 bg-transparent text-b1 text-text-primary outline-none placeholder:text-text-muted',
+          'h-12 min-w-0 flex-1 bg-transparent text-b1 text-text-primary outline-none placeholder:text-text-placeholder',
           'disabled:cursor-not-allowed disabled:opacity-50',
           className,
         )}

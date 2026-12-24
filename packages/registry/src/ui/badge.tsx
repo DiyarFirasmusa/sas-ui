@@ -8,7 +8,7 @@ import { variants, type VariantProps } from '@/lib/variants';
  * semibold text, a tinted container.
  */
 const badgeVariants = variants(
-  'inline-flex w-fit shrink-0 items-center justify-center whitespace-nowrap rounded-pill',
+  'inline-flex w-fit shrink-0 items-center justify-center whitespace-nowrap',
   {
     variants: {
       tone: {
@@ -32,12 +32,16 @@ const badgeVariants = variants(
         default: 'h-6 gap-1.5 px-2 text-caption-strong [&>svg]:size-3.5',
         sm: 'h-[22px] gap-1 px-field text-[11px]/none font-semibold [&>svg]:size-3',
       },
+      shape: {
+        pill: 'rounded-pill',
+        tag: 'rounded-item',
+      },
       outline: {
         true: 'border border-current bg-transparent',
         false: '',
       },
     },
-    defaultVariants: { tone: 'neutral', size: 'default', outline: false },
+    defaultVariants: { tone: 'neutral', size: 'default', shape: 'pill', outline: false },
   },
 );
 
@@ -51,12 +55,21 @@ interface BadgeOwnProps {
 
 type BadgeProps = React.ComponentProps<'span'> & VariantProps<typeof badgeVariants> & BadgeOwnProps;
 
-function Badge({ className, tone, size, outline, dot = false, children, ...props }: BadgeProps) {
+function Badge({
+  className,
+  tone,
+  size,
+  shape,
+  outline,
+  dot = false,
+  children,
+  ...props
+}: BadgeProps) {
   return (
     <span
       data-slot="badge"
       data-dot={dot ? '' : undefined}
-      className={cn(badgeVariants({ tone, size, outline }), className)}
+      className={cn(badgeVariants({ tone, size, shape, outline }), className)}
       {...props}
     >
       {dot ? (

@@ -7,17 +7,31 @@ import { expectNoA11yViolations } from '@/test/a11y';
 import { renderWithLocale } from '@/test/render';
 
 describe('StatCard', () => {
-  it('shows the label and a left-to-right figure', () => {
+  it('shows the label and a figure that keeps its sign in front', () => {
     render(<StatCard label="Revenue" value="12,480" />);
     expect(screen.getByText('Revenue')).toBeInTheDocument();
     const figure = screen.getByText('12,480');
-    expect(figure).toHaveAttribute('dir', 'ltr');
+    expect(figure).toHaveAttribute('dir', 'auto');
     expect(figure.parentElement).toHaveClass('tabular-nums');
   });
 
   it('accepts numbers and zero', () => {
     render(<StatCard label="Open" value={0} />);
     expect(screen.getByText('0')).toBeInTheDocument();
+  });
+
+  it('never cuts a long amount: it gets a smaller type and may wrap', () => {
+    const { container, rerender } = render(<StatCard label="Revenue" value="1,250,000,000 IQD" />);
+    const figure = container.querySelector('[data-slot="stat-card-value"]');
+    expect(figure).toHaveTextContent('1,250,000,000 IQD');
+    expect(figure).toHaveClass('text-h3', 'min-h-10');
+    expect(figure?.innerHTML).not.toContain('truncate');
+    rerender(<StatCard label="Revenue" value="1,250,000,000,000.00 IQD" />);
+    expect(figure).toHaveClass('text-h4', 'min-h-10');
+    rerender(<StatCard label="Revenue" value="1,250,000" />);
+    expect(figure).toHaveClass('text-h2', 'min-h-10');
+    rerender(<StatCard label="Revenue" value="1,250" />);
+    expect(figure).toHaveClass('text-kpi', 'min-h-10');
   });
 
   it('shows the empty value when there is none', () => {
@@ -113,7 +127,7 @@ describe('StatCard', () => {
       },
     );
     expect(screen.getByText('انخفاض بنسبة')).toBeInTheDocument();
-    expect(screen.getByText('12%')).toHaveAttribute('dir', 'ltr');
+    expect(screen.getByText('12%')).toHaveAttribute('dir', 'auto');
   });
 
   it('has no axe violations in any mode', async () => {
@@ -146,6 +160,52 @@ describe('StatGrid', () => {
   });
 });
 
+describe('StatCard metric', () => {
+  it('puts the label above an amber figure and draws the icon bare', () => {
+    const { container } = render(
+      <StatCard
+        variant="metric"
+        label="Inbound"
+        value="+338"
+        icon={<UserIcon />}
+        iconTone="success"
+        caption="since Sunday"
+      />,
+    );
+    const text = container.textContent ?? '';
+    expect(text.indexOf('Inbound')).toBeLessThan(text.indexOf('+338'));
+    expect(container.querySelector('[data-slot="stat-card-value"]')).toHaveClass('text-warning');
+    const icon = container.querySelector('[data-slot="stat-card-icon"]');
+    expect(icon).toHaveClass('text-success');
+    expect(icon).not.toHaveClass('size-10');
+    expect(screen.getByText('since Sunday')).toHaveAttribute('data-tone', 'muted');
+  });
+
+  it('colours the figure and the caption by tone', () => {
+    const { container } = render(
+      <StatCard
+        variant="metric"
+        label="Due"
+        value={4}
+        valueTone="danger"
+        caption="2 late"
+        captionTone="danger"
+      />,
+    );
+    expect(container.querySelector('[data-slot="stat-card-value"]')).toHaveClass('text-danger');
+    expect(screen.getByText('2 late')).toHaveClass('text-danger');
+  });
+
+  it('keeps the label and replaces figure and caption while loading', () => {
+    const { container } = render(
+      <StatCard variant="metric" label="Due" value={4} caption="2 late" loading />,
+    );
+    expect(screen.getByText('Due')).toBeInTheDocument();
+    expect(screen.queryByText('2 late')).not.toBeInTheDocument();
+    expect(container.querySelectorAll('[data-slot="skeleton"]')).toHaveLength(2);
+  });
+});
+
 describe('StatCard look', () => {
   it('shows the figure above the label in a 16px-radius, shadowless tile', () => {
     const { container } = render(<StatCard label="Revenue" value="12,480" icon={<UserIcon />} />);
@@ -155,4 +215,28 @@ describe('StatCard look', () => {
     const text = card?.textContent ?? '';
     expect(text.indexOf('12,480')).toBeLessThan(text.indexOf('Revenue'));
   });
+});
+
+describe('StatCard leading', () => {
+  it.each([
+    ['en', 'Revenue'],
+    ['ar', 'الإيرادات'],
+  ] as const)(
+    'puts the icon first and the label above a 24px figure (%s)',
+    async (locale, label) => {
+      const { container } = renderWithLocale(
+        <StatCard variant="leading" label={label} value="480" icon={<UserIcon />} />,
+        { locale },
+      );
+      const card = container.querySelector('[data-slot="stat-card"]');
+      const icon = container.querySelector('[data-slot="stat-card-icon"]');
+      expect(card?.firstElementChild?.firstElementChild).toBe(icon);
+      expect(icon).toHaveClass('rounded-lg', 'size-10');
+      expect(screen.getByText(label)).toHaveClass('text-label');
+      expect(container.querySelector('[data-slot="stat-card-value"]')).toHaveClass('text-h2');
+      const text = card?.textContent ?? '';
+      expect(text.indexOf(label)).toBeLessThan(text.indexOf('480'));
+      await expectNoA11yViolations();
+    },
+  );
 });

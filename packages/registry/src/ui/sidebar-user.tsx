@@ -52,18 +52,26 @@ function SidebarUser({
           className,
         )}
       >
-        <Avatar
-          name={name}
-          src={avatarSrc}
-          size="sm"
-          className={plain ? 'size-9 *:bg-white! *:text-transparent!' : 'rounded-md'}
-        />
+        <span aria-hidden="true" className="contents">
+          <Avatar
+            name={name}
+            src={avatarSrc}
+            size="sm"
+            className={plain ? 'size-9 *:bg-white! *:text-transparent!' : 'rounded-md'}
+          />
+        </span>
         <span className="flex min-w-0 flex-1 flex-col leading-tight">
-          <span dir="auto" className="text-h5 truncate">
+          <span
+            dir="auto"
+            className="text-h5 truncate [text-align:-webkit-match-parent] supports-[text-align:match-parent]:[text-align:match-parent]"
+          >
             {name}
           </span>
           {subtitle ? (
-            <span dir="auto" className="text-b3 text-sidebar-foreground/70 truncate">
+            <span
+              dir="auto"
+              className="text-b3 text-sidebar-foreground/70 truncate [text-align:-webkit-match-parent] supports-[text-align:match-parent]:[text-align:match-parent]"
+            >
               {subtitle}
             </span>
           ) : null}
@@ -77,5 +85,52 @@ function SidebarUser({
   );
 }
 
-export { SidebarUser };
-export type { SidebarUserProps };
+interface SidebarIdentityProps {
+  name: string;
+  /** Job title or role under the name. */
+  subtitle?: string;
+  avatarSrc?: string;
+  className?: string;
+}
+
+/** Who is signed in, at the bottom of the sidebar. Display only; hidden in the icon rail. */
+function SidebarIdentity({ name, subtitle, avatarSrc, className }: SidebarIdentityProps) {
+  const { collapsed = false } = useSidebar();
+  if (collapsed) {
+    return null;
+  }
+  return (
+    <div
+      data-slot="sidebar-identity"
+      className={cn('mt-3 flex shrink-0 items-center gap-2.5 text-sidebar-foreground', className)}
+    >
+      <span aria-hidden="true" className="contents">
+        <Avatar
+          name={name}
+          src={avatarSrc}
+          size="sm"
+          className="*:bg-sidebar-foreground! *:text-sidebar! size-9"
+        />
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span
+          dir="auto"
+          className="text-h5 truncate [text-align:-webkit-match-parent] supports-[text-align:match-parent]:[text-align:match-parent]"
+        >
+          {name}
+        </span>
+        {subtitle ? (
+          <span
+            dir="auto"
+            className="text-b3 text-sidebar-foreground/70 truncate [text-align:-webkit-match-parent] supports-[text-align:match-parent]:[text-align:match-parent]"
+          >
+            {subtitle}
+          </span>
+        ) : null}
+      </span>
+    </div>
+  );
+}
+
+export { SidebarIdentity, SidebarUser };
+export type { SidebarIdentityProps, SidebarUserProps };

@@ -1,5 +1,5 @@
-import { useEffect, useRef, type ComponentType } from 'react';
-import { CheckIcon, ChevronRightIcon, type IconProps } from '@/components/ui/icons';
+import { useEffect, useRef, useState, type ComponentType } from 'react';
+import { CheckIcon, ChevronRightIcon } from '@/components/ui/icons';
 import { useLabels, type Messages } from '@/lib/locale';
 import { cn } from '@/lib/utils';
 import { variants } from '@/lib/variants';
@@ -33,7 +33,7 @@ const stepVariants = variants(
       state: {
         complete: 'text-text-primary [&>svg]:text-primary-text',
         current: 'border-primary-highlight bg-primary-light text-primary-text',
-        upcoming: 'text-text-inactive',
+        upcoming: 'text-text-secondary',
       },
     },
   },
@@ -55,7 +55,7 @@ interface StepItem<TId extends string = string> {
   id: TId;
   label: string;
   /** Shown instead of the step number while the step is not complete. */
-  icon?: ComponentType<IconProps>;
+  icon?: ComponentType<{ className?: string; 'aria-hidden'?: boolean }>;
   /** Blocks selecting this step even once it is complete. */
   disabled?: boolean;
 }
@@ -102,12 +102,39 @@ function Steps<TId extends string = string>({
     currentRef.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }, [current]);
 
+  const listRef = useRef<HTMLOListElement>(null);
+  const [overflows, setOverflows] = useState(false);
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) {
+      return;
+    }
+    const measure = () => {
+      setOverflows(list.scrollWidth > list.clientWidth);
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') {
+      return;
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(list);
+    return () => {
+      observer.disconnect();
+    };
+  }, [items]);
+  const scrollFocus =
+    overflows &&
+    (onStepSelect === undefined || !items.some((item, index) => index < current && !item.disabled));
+
   return (
     <ol
+      ref={listRef}
       data-slot="steps"
       aria-label={labels.progress}
+      tabIndex={scrollFocus ? 0 : undefined}
       className={cn(
-        'flex items-center gap-field overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+        'flex items-center gap-field overflow-x-auto outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+        'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
         className,
       )}
     >
@@ -120,7 +147,7 @@ function Steps<TId extends string = string>({
             {state === 'complete' ? (
               <CheckIcon />
             ) : Icon ? (
-              <Icon />
+              <Icon aria-hidden />
             ) : (
               <span dir="ltr" className={numberVariants({ current: state === 'current' })}>
                 {index + 1}

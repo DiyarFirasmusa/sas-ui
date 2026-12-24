@@ -18,14 +18,17 @@ const packageJson: {
 
 function walk(directory: string): string[] {
   return readdirSync(directory).flatMap((entry) => {
-    const path = join(directory, entry);
+    const path = join(directory, entry).replaceAll('\\', '/');
     return statSync(path).isDirectory() ? walk(path) : [path];
   });
 }
 
-const sourceFiles = walk(SRC_DIR).filter(
-  (file) => /\.(ts|tsx)$/.test(file) && !/\.test\.(ts|tsx)$/.test(file) && !file.includes('/test/'),
-);
+const sourceFiles = walk(SRC_DIR)
+  .map((file) => file.replaceAll('\\', '/'))
+  .filter(
+    (file) =>
+      /\.(ts|tsx)$/.test(file) && !/\.test\.(ts|tsx)$/.test(file) && !file.includes('/test/'),
+  );
 
 describe('registry integrity', () => {
   const manifests = readManifests();

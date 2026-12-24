@@ -149,8 +149,9 @@ function DialogFooter({
     <div
       data-slot="dialog-footer"
       className={cn(
-        // The dashboards put the primary action first, at the start edge.
-        'flex shrink-0 flex-col gap-field bg-surface sm:flex-row sm:flex-wrap sm:justify-start',
+        // The primary action comes first in the markup. The preset decides whether
+        // that is the start edge (`row`) or the end edge (`row-reverse`).
+        'flex shrink-0 flex-col gap-field bg-surface sm:[flex-direction:var(--dialog-actions-direction,row)] sm:flex-wrap sm:justify-start',
         padded && 'px-card pt-row pb-card',
         className,
       )}

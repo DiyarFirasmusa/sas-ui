@@ -190,3 +190,18 @@ describe('Toaster look', () => {
     expect(surface?.querySelector('[data-icon] svg')).toHaveClass('size-4');
   });
 });
+
+describe('Toaster tinted', () => {
+  it('colours each kind like an alert, with icons at 20px', async () => {
+    const { container } = renderWithLocale(<Toaster tinted />);
+    act(() => {
+      notify.success('Tinted');
+    });
+    const surface = (await screen.findByText('Tinted')).closest('[data-sonner-toast]');
+    expect(surface).toHaveAttribute('data-rich-colors', 'true');
+    expect(surface?.querySelector('[data-icon] svg')).toHaveClass('size-5', 'text-success');
+    const style = container.querySelector<HTMLElement>('[data-sonner-toaster]')?.style;
+    expect(style?.getPropertyValue('--success-bg')).toBe('var(--success-container)');
+    expect(style?.getPropertyValue('--error-border')).toBe('transparent');
+  });
+});

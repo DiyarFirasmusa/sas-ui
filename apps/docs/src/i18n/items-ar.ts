@@ -15,6 +15,11 @@ export const ITEMS_AR: Record<string, { title: string; description: string }> = 
     description:
       'إطار التطبيق في لوحات التحكم: شريط جانبي بعرض 244px عند بداية السطر (شريط مصغّر على سطح المكتب ودرج على الهاتف)، وشريط علوي بعنوان ومبدّل السمة وقائمة اللغة وجرس الإشعارات وحساب المستخدم، ومنطقة رئيسية مع رابط تخطّي.',
   },
+  'app-shell-skeleton': {
+    title: 'هيكل تحميل التطبيق',
+    description:
+      'إطار تحميل بنفس أبعاد هيكل التطبيق (الشريط الجانبي ورأس الهاتف والشريط العلوي وحواف الصفحة) حتى لا يتحرك شيء عند ظهور الهيكل الحقيقي، مع أماكن لكتل أعلى الشريط الجانبي وأسفله وللصفحة.',
+  },
   'approval-01': {
     title: 'الموافقة 01 — مسار الموافقات',
     description:
@@ -121,7 +126,7 @@ export const ITEMS_AR: Record<string, { title: string; description: string }> = 
       'نوع الخيار ودوال نقية مشتركة بين Combobox والتحديد المتعدد (قوالب النصوص، وتذكّر الخيارات في القوائم غير المتزامنة).',
   },
   combobox: {
-    title: 'ÙØ§Ø¦ÙØ© Ø¨Ø­Ø« (Combobox)',
+    title: 'قائمة بحث (Combobox)',
     description:
       'قائمة اختيار مفرد قابلة للبحث بخيارات ثابتة أو غير متزامنة أو مقسّمة إلى صفحات، مع حالات التحميل والخطأ والفراغ.',
   },
@@ -200,6 +205,11 @@ export const ITEMS_AR: Record<string, { title: string; description: string }> = 
     title: 'نافذة حوار',
     description: 'نافذة حوار نمطية (Modal) بأجزاء للرأس والمحتوى والتذييل وزر إغلاق مترجم.',
   },
+  'dialog-layout': {
+    title: 'تخطيط نافذة الحوار',
+    description:
+      'نافذة حوار بعنوان ومحتوى قابل للتمرير وتذييل اختياري يبقى ظاهراً، للمحتوى الذي ليس نموذجاً واحداً.',
+  },
   'dropdown-menu': {
     title: 'قائمة منسدلة',
     description:
@@ -259,10 +269,20 @@ export const ITEMS_AR: Record<string, { title: string; description: string }> = 
     description:
       'نافذة حوار تحتضن نموذجاً بتذييل إرسال/إلغاء مترجم وحالة إرسال وحماية اختيارية من فقدان التغييرات.',
   },
+  'global-search': {
+    title: 'البحث الشامل',
+    description:
+      'مربع بحث للشريط العلوي يعرض نتائج النظام كله ضمن مجموعات، مع ⌘K / Ctrl+K ومفاتيح الأسهم وحالات التحميل والفراغ والخطأ. البحث نفسه يجريه التطبيق.',
+  },
   'form-errors': {
     title: 'أخطاء نموذج الخادم',
     description:
       'تُحوّل applyServerErrors() حمولة التحقق القادمة من الخادم إلى أخطاء حقول react-hook-form ورسالة على مستوى النموذج.',
+  },
+  'form-parts': {
+    title: 'أجزاء النموذج',
+    description:
+      'أجزاء حقل react-hook-form: التسمية والعنصر والوصف ورسالة الخطأ مربوطة ببعضها لقارئ الشاشة.',
   },
   'form-fields': {
     title: 'حقول النموذج',
@@ -287,6 +307,11 @@ export const ITEMS_AR: Record<string, { title: string; description: string }> = 
   icons: {
     title: 'الأيقونات',
     description: 'مجموعة أيقونات SVG بلا اعتماديات؛ الأيقونات الاتجاهية تنعكس في RTL.',
+  },
+  'info-grid': {
+    title: 'شبكة المعلومات',
+    description:
+      'البطاقة الأولى في صفحة السجل: نوع السجل وعنوانه ومرجعه وحالته، ثم حقوله في عمودين أو أربعة، ومكان لمحتوى أطول.',
   },
   input: {
     title: 'حقل إدخال',
@@ -391,10 +416,25 @@ export const ITEMS_AR: Record<string, { title: string; description: string }> = 
     title: 'عنوان قسم',
     description: 'عنوان قسم مع أيقونة ووصف وموضع للإجراء.',
   },
+  'selection-bar': {
+    title: 'شريط التحديد',
+    description:
+      'شريط ملوّن يظهر مكان شريط الأدوات أثناء تحديد الصفوف: العدد وإجراءاته وزر لإلغاء التحديد.',
+  },
   'select-parts': {
     title: 'قائمة اختيار (مركّبة)',
     description:
       'أجزاء قائمة الاختيار المركّبة: الجذر، والزر (افتراضي/صغير)، والقيمة بدالة عرض، والمحتوى، والعناصر بعناوين، والمجموعات، والتسميات، والفواصل، وصف فارغ.',
+  },
+  'search-input': {
+    title: 'حقل بحث',
+    description:
+      'مربع بحث بأيقونة وزر مسح، مع اختصار من مفتاح واحد وشكل للقراءة فقط يعرض سياقاً ثابتاً.',
+  },
+  'search-select': {
+    title: 'اختيار مع بحث',
+    description:
+      'زر يفتح قائمة قابلة للبحث: اختيار واحد أو عدة، بحث محلي أو من الخادم، وتحميل بالتمرير.',
   },
   select: {
     title: 'قائمة اختيار',
@@ -443,7 +483,7 @@ export const ITEMS_AR: Record<string, { title: string; description: string }> = 
     description: 'شريط بقيمة واحدة أو نطاق مع تسمية قيمة اختيارية، ويراعي الاتجاه.',
   },
   slot: {
-    title: 'ØªØºÙÙÙ Slot',
+    title: 'تغليف Slot',
     description: 'دمج خصائص بأسلوب asChild لتغليف الروابط والعناصر المخصصة.',
   },
   spinner: {
@@ -579,12 +619,12 @@ export const ITEMS_AR: Record<string, { title: string; description: string }> = 
     description: 'يعيد القيمة بعد أن تتوقف عن التغيّر لمدة محددة.',
   },
   utils: {
-    title: 'Ø¯Ø§ÙØ© cn()',
+    title: 'دالة cn()',
     description:
       'دالة لدمج أسماء الأصناف: clsx مع tailwind-merge، مهيّأة لسلّم الخطوط والمسافات الدلالية في SAS.',
   },
   variants: {
-    title: 'Ø¯Ø§ÙØ© variants()',
+    title: 'دالة variants()',
     description: 'أصناف متغيّرة مضبوطة الأنواع بقيم افتراضية ومتغيّرات مركّبة (نسخة صغيرة من cva).',
   },
   'wizard-01': {

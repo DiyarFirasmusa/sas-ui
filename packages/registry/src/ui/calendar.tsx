@@ -287,7 +287,7 @@ function CalendarView({
         const captionId = `${baseId}-caption-${monthIndex}`;
         const monthIso = toISODate(monthFirst);
         return (
-          <div key={monthIso} className="gap-field flex flex-col">
+          <div key={captionId} className="gap-field flex flex-col">
             <CalendarCaption
               id={captionId}
               layout={captionLayout}

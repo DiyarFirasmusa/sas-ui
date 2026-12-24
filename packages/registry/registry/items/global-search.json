@@ -1,0 +1,8 @@
+{
+  "name": "global-search",
+  "type": "ui",
+  "category": "navigation",
+  "title": "Global search",
+  "description": "Search box for the top bar with results of the whole system in groups, ⌘K / Ctrl+K, arrow keys and loading, empty and error states. The app does the searching.",
+  "files": ["ui/global-search.tsx"]
+}

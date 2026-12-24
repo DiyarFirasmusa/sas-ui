@@ -1,6 +1,6 @@
 import { parseTokenCss, resolveVariable } from './css-parse.ts';
 import { CORE_TOKEN_NAMES, isThemeTokens } from './token-names.ts';
-import type { CoreTokenName, Preset, ThemeTokens } from './token-names.ts';
+import type { CoreTokenName, Preset, PresetTheme } from './token-names.ts';
 
 /**
  * Tokens older palettes do not define get a value borrowed from a related
@@ -58,7 +58,7 @@ function buildTheme(
   scope: ReturnType<typeof parseTokenCss>['light'],
   fallbackScope: ReturnType<typeof parseTokenCss>['light'],
   theme: 'light' | 'dark',
-): ThemeTokens {
+): PresetTheme {
   const values: Record<string, string> = {};
   const lookup = (name: string): string | undefined => resolveVariable(name, scope, fallbackScope);
 
@@ -88,7 +88,10 @@ function buildTheme(
   if (!isThemeTokens(values)) {
     throw new MissingTokenError(theme, 'unknown');
   }
-  return values;
+  const placeholder = lookup('text-placeholder');
+  return placeholder === undefined || placeholder === values['text-muted']
+    ? values
+    : { ...values, 'text-placeholder': placeholder };
 }
 
 /**

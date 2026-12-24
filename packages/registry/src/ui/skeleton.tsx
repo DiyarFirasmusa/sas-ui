@@ -126,5 +126,5 @@ function SkeletonTable({
   );
 }
 
-export { Skeleton, SkeletonTable, SkeletonText };
+export { Skeleton, SkeletonGroup, SkeletonTable, SkeletonText };
 export type { SkeletonProps, SkeletonTableProps, SkeletonTextProps };

@@ -4,14 +4,18 @@ import { Slot } from '@/lib/slot';
 import { cn } from '@/lib/utils';
 import { variants, type VariantProps } from '@/lib/variants';
 
+/** Sizes the library's own icons in the taller buttons. */
+const glyph = '[--icon-size:var(--control-glyph,1rem)]';
+
 /*
- * The owner's button (the same geometry for every preset, from the geometry
- * tokens): height 44px (lg 52 · sm 40 · xs 32), `px-control-x` (20px),
- * `rounded-control` (10px), `text-control` (500 16/1.2), a 1px
+ * The owner's button, sized by the preset's geometry tokens: height 44px
+ * (lg 52 · sm 40 · xs 32; 40, 46, 32 and 28 in `hr` and `accounts`),
+ * `px-control-x`, `rounded-control` (10px), 600 14/22 text, a 1px
  * transparent border so outlined variants do not shift the layout, a 150ms
  * colour/shadow transition, a 2px primary-highlight focus outline and the
  * disabled-container fill for disabled buttons. A bare icon child is 18px
- * (16px at sm, 14px at xs); icons that carry their own `size-*` keep it.
+ * (20px in `hr` and `accounts`, 16px at sm, 14px at xs) and a library icon 16px
+ * (20px in those two); icons that carry their own `size-*` keep it.
  */
 const buttonVariants = variants(
   [
@@ -21,7 +25,7 @@ const buttonVariants = variants(
     'outline-none focus-visible:shadow-[0_0_0_2px_var(--surface),0_0_0_4px_var(--primary-highlight)]',
     'disabled:pointer-events-none disabled:cursor-not-allowed disabled:border-transparent disabled:bg-disabled-container disabled:text-text-inactive disabled:shadow-none',
     'aria-disabled:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:border-transparent aria-disabled:bg-disabled-container aria-disabled:text-text-inactive aria-disabled:shadow-none',
-    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4.5",
+    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--control-icon,18px)",
   ],
   {
     variants: {
@@ -42,23 +46,27 @@ const buttonVariants = variants(
         destructive: 'bg-danger-solid text-danger-foreground hover:bg-danger-hover',
         // The 8-9% red tint with red text (the app's `destructive`); the hover keeps the hue so --tag-red text stays at 4.5:1.
         'destructive-soft': 'bg-tag-red-container text-tag-red hover:bg-tag-red/12',
+        // Borderless and grey, for icon buttons that stay in the background.
+        quiet:
+          'bg-transparent text-text-secondary hover:bg-hover-row disabled:bg-transparent aria-disabled:bg-transparent',
         link: 'bg-transparent text-primary-text underline-offset-4 hover:underline',
       },
       size: {
-        xs: "h-control-xs px-inline text-label [&_svg:not([class*='size-'])]:size-3.5",
+        xs: "h-control-xs rounded-[var(--control-radius-xs,var(--control-radius,10px))] px-(--control-px-xs,12px) text-control-xs [&_svg:not([class*='size-'])]:size-(--control-icon-xs,14px)",
         sm: "h-control-sm gap-tight px-inline text-label [&_svg:not([class*='size-'])]:size-4",
-        default: 'h-control px-control-x',
+        default: `h-control px-control-x ${glyph}`,
         // 24px of inline padding.
-        lg: 'h-control-lg px-[calc(var(--control-px,20px)+4px)]',
+        lg: `h-control-lg px-[calc(var(--control-px,20px)+4px)] ${glyph}`,
         // Fully rounded 40px, for a prominent call to action in a top bar.
         pill: 'h-10 rounded-pill px-5',
         // 44px square: `min` picks control+2px against the input height. The preset's own
         // `--control-*` variables are read (not the `--spacing-control*` theme
         // ones, which resolve once at :root and so ignore a scoped preset).
-        icon: 'size-[min(calc(var(--control-h,44px)+2px),var(--control-h-input,44px))] px-0',
-        'icon-xs': "size-control-xs px-0 text-label [&_svg:not([class*='size-'])]:size-3.5",
+        icon: `size-[min(calc(var(--control-h,44px)+2px),var(--control-h-input,44px))] px-0 ${glyph}`,
+        'icon-xs':
+          "size-control-xs rounded-[var(--control-radius-xs,var(--control-radius,10px))] px-0 text-control-xs [&_svg:not([class*='size-'])]:size-(--control-icon-xs,14px)",
         'icon-sm': "size-control-sm px-0 [&_svg:not([class*='size-'])]:size-4",
-        'icon-lg': 'size-control-lg px-0',
+        'icon-lg': `size-control-lg px-0 ${glyph}`,
       },
     },
     // A link has no box at any size: `h-auto p-0` wins over every size's height and padding,

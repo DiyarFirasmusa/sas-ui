@@ -1,0 +1,8 @@
+{
+  "name": "app-shell-skeleton",
+  "type": "ui",
+  "category": "layout",
+  "title": "App shell skeleton",
+  "description": "Loading frame with the geometry of the app shell (sidebar, phone header, top bar, page padding), so nothing moves when the real shell replaces it; slots for the sidebar's header and footer blocks and for the page.",
+  "files": ["ui/app-shell-skeleton.tsx"]
+}

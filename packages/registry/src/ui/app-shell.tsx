@@ -47,6 +47,12 @@ interface AppShellProps extends Omit<ComponentProps<'div'>, 'children'> {
   mainId?: string;
   skipLabel?: string;
   navigationLabel?: string;
+  /** Offer a button that collapses the desktop sidebar to a 72px icon rail. */
+  collapsible?: boolean;
+  /** Controlled collapsed state; pass it with `onCollapsedChange` to remember the choice. */
+  collapsed?: boolean;
+  defaultCollapsed?: boolean;
+  onCollapsedChange?: (collapsed: boolean) => void;
   /** Classes for the main region (padding, max width). */
   mainClassName?: string;
 }
@@ -54,7 +60,7 @@ interface AppShellProps extends Omit<ComponentProps<'div'>, 'children'> {
 /**
  * Application frame: the sidebar at the inline start (right in RTL), a top bar
  * and the page, with a skip link. On desktop the sidebar is a fixed 248px
- * column; below `md` it becomes a drawer opened from the phone header's menu
+ * column, or with `collapsible` an icon rail on demand; below `md` it becomes a drawer opened from the phone header's menu
  * button and closed by Escape, the backdrop or following a link.
  */
 function AppShell({
@@ -65,6 +71,10 @@ function AppShell({
   mainId = 'main-content',
   skipLabel,
   navigationLabel,
+  collapsible = false,
+  collapsed: collapsedProp,
+  defaultCollapsed = false,
+  onCollapsedChange,
   mainClassName,
   className,
   ...props
@@ -78,6 +88,12 @@ function AppShell({
     setMobileOpen(false);
   };
   useCloseOnDesktop(mobileOpen, closeMobile);
+  const [collapsedState, setCollapsedState] = useState(defaultCollapsed);
+  const collapsed = collapsible && (collapsedProp ?? collapsedState);
+  const toggleCollapsed = () => {
+    setCollapsedState(!collapsed);
+    onCollapsedChange?.(!collapsed);
+  };
 
   const shared = {
     inShell: true,
@@ -87,7 +103,12 @@ function AppShell({
     },
     closeMobile,
   } satisfies Partial<SidebarContextValue>;
-  const desktop: SidebarContextValue = { ...shared, variant: 'desktop' };
+  const desktop: SidebarContextValue = {
+    ...shared,
+    variant: 'desktop',
+    collapsed,
+    ...(collapsible ? { toggleCollapsed } : {}),
+  };
   const drawer: SidebarContextValue = { ...shared, variant: 'drawer' };
 
   return (

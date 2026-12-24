@@ -11,6 +11,9 @@ export function presetToSource(preset: Preset, header: string): string {
     Object.entries(CORE_TOKEN_GROUPS)
       .map(([group, names]) => {
         const rows = names.map((name) => `    '${name}': '${theme[name]}',`);
+        if (group === 'text' && theme['text-placeholder'] !== undefined) {
+          rows.push(`    'text-placeholder': '${theme['text-placeholder']}',`);
+        }
         return `    // ${group}\n${rows.join('\n')}`;
       })
       .join('\n');

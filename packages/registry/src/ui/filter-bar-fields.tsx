@@ -85,6 +85,7 @@ function RangeField({
           <Field key={side.key} label={side.label}>
             {picker ? (
               <DatePicker
+                captionLayout="dropdowns"
                 dateStyle="numeric"
                 value={rangeText(range[side.key]) || null}
                 onValueChange={(next) => update(side.key, next ?? '')}
@@ -119,6 +120,7 @@ function FilterField({ definition, value, onChange, labels }: FilterFieldProps) 
           <Input
             value={asString(value)}
             placeholder={definition.placeholder}
+            inputMode={definition.inputMode}
             onChange={(event) => onChange(event.target.value)}
           />
         </Field>
@@ -180,6 +182,7 @@ function FilterField({ definition, value, onChange, labels }: FilterFieldProps) 
               label={definition.label}
               options={definition.options}
               selected={selected}
+              searchable={definition.searchable}
               placeholder={labels.any}
               onChange={(next) => onChange(next)}
             />
@@ -219,6 +222,7 @@ function FilterField({ definition, value, onChange, labels }: FilterFieldProps) 
         return (
           <Field label={definition.label}>
             <DatePicker
+              captionLayout="dropdowns"
               dateStyle="numeric"
               value={asString(value) || null}
               onValueChange={(next) => onChange(next ?? '')}

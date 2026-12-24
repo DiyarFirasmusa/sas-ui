@@ -32,7 +32,7 @@ const ARABIC_INDIC_DIGITS = /[٠-٩۰-۹]/g;
 export function toLatinDigits(text: string): string {
   return text
     .replace(ARABIC_INDIC_DIGITS, (digit) => {
-      const code = digit.charCodeAt(0);
+      const code = digit.codePointAt(0) ?? 0;
       return String(code >= 0x06f0 ? code - 0x06f0 : code - 0x0660);
     })
     .replace(/٫/g, '.')

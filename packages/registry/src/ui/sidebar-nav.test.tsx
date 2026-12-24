@@ -173,16 +173,16 @@ describe('SidebarNav', () => {
   });
 
   describe('styling', () => {
-    it('draws rows as flat 40px rows and the active one from the accent tokens', () => {
+    it('draws rows as flat 40px rows and the active one from the selected tokens', () => {
       render(<Nav currentPath="/sales/orders" />);
       expect(screen.getByRole('link', { name: /Orders/ })).toHaveClass(
         'h-10',
         'rounded-md',
         'text-h5',
-        'bg-sidebar-accent',
-        'text-sidebar-accent-foreground',
+        'bg-sidebar-selected',
+        'text-sidebar-selected-foreground',
       );
-      expect(screen.getByRole('link', { name: /Invoices/ })).not.toHaveClass('bg-sidebar-accent');
+      expect(screen.getByRole('link', { name: /Invoices/ })).not.toHaveClass('bg-sidebar-selected');
       expect(screen.getByRole('link', { name: 'Home' })).toHaveClass('h-10', 'text-h5');
     });
   });
@@ -232,6 +232,108 @@ describe('SidebarNav', () => {
 
   it('has no axe violations', async () => {
     render(<Nav currentPath="/sales/orders" />);
+    await expectNoA11yViolations();
+  });
+});
+
+describe('SidebarNav in a collapsed shell', () => {
+  const rail: SidebarContextValue = {
+    inShell: true,
+    variant: 'desktop',
+    mobileOpen: false,
+    openMobile: () => {},
+    closeMobile: () => {},
+    collapsed: true,
+  };
+
+  function renderRail(
+    props: Partial<React.ComponentProps<typeof SidebarNav>> = {},
+    locale: 'en' | 'ar' = 'en',
+  ) {
+    return renderWithLocale(
+      <SidebarContext value={rail}>
+        <Nav {...props} />
+      </SidebarContext>,
+      { locale },
+    );
+  }
+
+  it('shows icons only, each named after its label and count', () => {
+    renderRail();
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.queryByText('Home')).not.toBeInTheDocument();
+    expect(screen.queryByText('Sales')).not.toBeInTheDocument();
+    expect(screen.getByRole('list', { name: 'Sales' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Orders (3)' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Invoices (99+)' })).toBeInTheDocument();
+    expect(document.querySelectorAll('[data-slot="sidebar-rail-dot"]')).toHaveLength(2);
+    expect(screen.getByRole('img', { name: 'Billing' })).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  it('hides the letter that stands in for a missing icon', () => {
+    renderRail({ items: [{ id: 'orders', label: 'Orders', href: '/orders', badge: 3 }] });
+    const link = screen.getByRole('link', { name: 'Orders (3)' });
+    expect(within(link).getByText('O')).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('shows the name in a tooltip on keyboard focus', async () => {
+    renderRail();
+    await userEvent.tab();
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveFocus();
+    expect(await screen.findByText('Home')).toBeInTheDocument();
+  });
+
+  it.each([
+    ['en', 'Sales', 'Orders'],
+    ['ar', 'المبيعات', 'الطلبات'],
+  ] as const)('opens a group as a menu of its links (%s)', async (locale, group, child) => {
+    const onNavigate = vi.fn();
+    renderRail(
+      {
+        items: [
+          {
+            id: 'work',
+            label: 'Work',
+            children: [
+              {
+                id: 'sales',
+                label: group,
+                children: [
+                  {
+                    id: 'orders',
+                    label: child,
+                    href: '#orders',
+                    matches: ['/sales/orders'],
+                    badge: 3,
+                  },
+                  { id: 'closed', label: 'Closed', href: '#closed', disabled: true },
+                ],
+              },
+            ],
+          },
+        ],
+        currentPath: '/sales/orders/7',
+        onNavigate,
+      },
+      locale,
+    );
+    await userEvent.click(screen.getByRole('button', { name: `${group} (3)` }));
+    const menu = await screen.findByRole('menu');
+    expect(within(menu).getByText(group)).toBeInTheDocument();
+    const link = within(menu).getByRole('menuitem', { name: new RegExp(child) });
+    expect(link).toHaveAttribute('href', '#orders');
+    expect(link).toHaveAttribute('aria-current', 'location');
+    expect(within(link).getByText('3')).toBeInTheDocument();
+    const disabled = within(menu).getByRole('menuitem', { name: 'Closed' });
+    expect(disabled).not.toHaveAttribute('href');
+    expect(disabled).toHaveAttribute('aria-disabled', 'true');
+    await expectNoA11yViolations();
+    await userEvent.click(link);
+    expect(onNavigate).toHaveBeenCalledOnce();
+  });
+
+  it('has no axe violations', async () => {
+    renderRail();
     await expectNoA11yViolations();
   });
 });

@@ -8,6 +8,8 @@ type TextareaProps = Omit<React.ComponentProps<'textarea'>, 'dir' | 'onChange'> 
   size?: Exclude<keyof typeof controlSizeClasses, 'sm'>;
   /** Follow the typed language once there is a value (default). `false` keeps the UI direction. */
   autoDirection?: boolean;
+  /** Forces a direction, winning over the automatic one. */
+  dir?: string;
   /** Method syntax keeps handlers typed for `HTMLTextAreaElement` assignable. */
   onChange?(event: ChangeEvent<HTMLTextAreaElement>): void;
 };
@@ -29,6 +31,7 @@ function Textarea({
   className,
   size = 'default',
   autoDirection = true,
+  dir,
   value,
   defaultValue,
   onChange,
@@ -39,20 +42,20 @@ function Textarea({
 
   return (
     <FieldPrimitive.Control
+      {...(props as FieldPrimitive.Control.Props)}
       render={(controlProps) => (
         <textarea
-          {...props}
-          {...controlProps}
+          {...(controlProps as React.ComponentProps<'textarea'>)}
           // Both the Field registration and the caller's ref (react-hook-form focuses
           // an invalid field through it) must receive the element.
           ref={(node) => {
-            assignRef(controlProps.ref, node);
+            assignRef(controlProps.ref as Ref<HTMLTextAreaElement>, node);
             assignRef(props.ref, node);
           }}
           disabled={props.disabled}
           data-slot="textarea"
           data-size={size}
-          dir={current === '' || !autoDirection ? undefined : 'auto'}
+          dir={dir ?? (current === '' || !autoDirection ? undefined : 'auto')}
           value={value}
           defaultValue={defaultValue}
           onChange={(event) => {

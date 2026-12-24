@@ -154,3 +154,10 @@ describe('Steps', () => {
     await expectNoA11yViolations(container);
   });
 });
+
+it('lets the keyboard reach a row that overflows and has nothing to click', () => {
+  const width = vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockReturnValue(900);
+  renderWithLocale(<Steps items={items} current={0} />);
+  expect(screen.getByRole('list')).toHaveAttribute('tabindex', '0');
+  width.mockRestore();
+});

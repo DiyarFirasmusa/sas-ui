@@ -5,8 +5,8 @@ import { cn } from '@/lib/utils';
 /** `destructive` is an alias of `danger`. */
 type DialogIconTone = 'brand' | 'success' | 'warning' | 'danger' | 'info' | 'destructive';
 
-/** `inline`: icon beside the title. `stacked`: icon above it. */
-type DialogIconLayout = 'inline' | 'stacked';
+/** `inline`: bare icon beside the title. `tile`: tinted 40px tile beside it. `stacked`: the tile above it. */
+type DialogIconLayout = 'inline' | 'tile' | 'stacked';
 
 const TILE_TONE: Record<DialogIconTone, string> = {
   brand: 'bg-primary-light text-primary-text',
@@ -38,7 +38,7 @@ function DialogIconTile({ icon, tone = 'brand' }: DialogIconProps) {
       data-slot="dialog-icon-tile"
       aria-hidden="true"
       className={cn(
-        'inline-flex size-10 shrink-0 items-center justify-center rounded-md [&>svg]:size-5',
+        'inline-flex size-10 shrink-0 items-center justify-center rounded-md [&>svg]:size-(--dialog-tile-icon,1.25rem)',
         TILE_TONE[tone],
       )}
     >
@@ -91,21 +91,21 @@ function DialogHeading({
       reserveClose={reserveClose}
       data-icon-layout={icon ? iconLayout : undefined}
       className={cn(
-        icon && iconLayout === 'inline' && 'flex-row items-start gap-inline',
+        icon && iconLayout !== 'stacked' && 'flex-row items-start gap-inline',
         icon && iconLayout === 'stacked' && 'gap-row',
         className,
       )}
     >
       {icon ? (
-        iconLayout === 'stacked' ? (
-          <DialogIconTile icon={icon} tone={iconTone} />
-        ) : (
+        iconLayout === 'inline' ? (
           <DialogIcon icon={icon} tone={iconTone} />
+        ) : (
+          <DialogIconTile icon={icon} tone={iconTone} />
         )
       ) : null}
       <div className="flex min-w-0 flex-col gap-1">
         <DialogTitle>{title}</DialogTitle>
-        {description ? <DialogDescription>{description}</DialogDescription> : null}
+        {description ? <DialogDescription render={<div />}>{description}</DialogDescription> : null}
       </div>
     </DialogHeader>
   );

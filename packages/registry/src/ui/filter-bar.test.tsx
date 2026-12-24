@@ -76,6 +76,26 @@ describe('FilterBar single row', () => {
     expect(onChange).toHaveBeenLastCalledWith({});
   });
 
+  it('adds a filter from the form to the row while it is active, and keeps the focus', async () => {
+    const onChange = vi.fn();
+    render(<Harness initial={{ name: 'Pump' }} onChange={onChange} inlineFilters={inline} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Name: Pump' }));
+    await userEvent.clear(await screen.findByRole('textbox', { name: 'Name' }));
+    expect(onChange).toHaveBeenLastCalledWith({});
+    expect(screen.getByRole('textbox', { name: 'Name' })).toHaveFocus();
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() =>
+      expect(screen.queryByRole('button', { name: /^Name:/ })).not.toBeInTheDocument(),
+    );
+    await waitFor(() => expect(screen.getByRole('button', { name: /All filters/ })).toHaveFocus());
+  });
+
+  it('works without a search box', () => {
+    render(<Harness inlineFilters={inline} hideSearch />);
+    expect(screen.queryByRole('searchbox')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Tags: Any' })).toBeInTheDocument();
+  });
+
   it('keeps the search at 280px and pushes clear all to the far end', () => {
     render(<Harness initial={{ tags: ['a', 'b'] }} inlineFilters={inline} />);
     expect(screen.getByRole('searchbox').parentElement).toHaveClass('w-70', 'flex-none');
@@ -359,4 +379,41 @@ describe('FilterBar locale and accessibility', () => {
     const { container } = render(<Harness loading />);
     await expectNoA11yViolations(container);
   });
+});
+
+describe('FilterBar drawer', () => {
+  it.each([
+    ['en', 'Filters (1)', 'Clear all', 'Show 31 results', 'Name'],
+    ['ar', 'التصفية (1)', 'مسح الكل', 'عرض 31 نتيجة', 'Name'],
+  ] as const)(
+    'reports edits before applying them, clears and submits (%s)',
+    async (locale, open, clear, submit, field) => {
+      const onChange = vi.fn();
+      const onDraftChange = vi.fn();
+      renderWithLocale(
+        <Harness
+          inlineFilters={[]}
+          panel="drawer"
+          resultCount={31}
+          initial={{ name: 'x' }}
+          onChange={onChange}
+          onDraftChange={onDraftChange}
+        />,
+        { locale },
+      );
+      expect(onDraftChange).not.toHaveBeenCalled();
+      await userEvent.click(screen.getByRole('button', { name: open }));
+      const drawer = await screen.findByRole('dialog');
+      expect(drawer).toHaveClass('w-[min(25rem,100vw)]');
+      expect(drawer).toHaveAttribute('data-side', 'end');
+      expect(onDraftChange).toHaveBeenLastCalledWith({ name: 'x' });
+      await userEvent.type(within(drawer).getByRole('textbox', { name: field }), 'y');
+      expect(onDraftChange).toHaveBeenLastCalledWith(expect.objectContaining({ name: 'xy' }));
+      await userEvent.click(within(drawer).getByRole('button', { name: clear }));
+      expect(within(drawer).getByRole('textbox', { name: field })).toHaveValue('');
+      expect(onChange).not.toHaveBeenCalled();
+      await userEvent.click(within(drawer).getByRole('button', { name: submit }));
+      expect(onChange).toHaveBeenCalledOnce();
+    },
+  );
 });

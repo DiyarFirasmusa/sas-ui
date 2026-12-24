@@ -10,7 +10,6 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react';
-import type { IconProps } from '@/components/ui/icons';
 import { useLocale, type Direction } from '@/lib/locale';
 import { nextTabIndex, panelDomId, tabDomId } from '@/lib/tab-bar';
 import { cn } from '@/lib/utils';
@@ -36,7 +35,7 @@ const tabVariants = variants(
     'transition-colors duration-150 motion-reduce:transition-none',
     'enabled:hover:text-text-primary disabled:cursor-not-allowed disabled:text-text-inactive',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-highlight',
-    '[&>svg]:size-4 [&>svg]:shrink-0',
+    '[&>svg]:size-(--tab-icon,1rem) [&>svg]:shrink-0',
   ],
   {
     variants: {
@@ -94,7 +93,7 @@ interface TabBarItem<TId extends string = string> {
   /** Number shown in a badge after the label (unread, pending…). */
   count?: number;
   disabled?: boolean;
-  icon?: ComponentType<IconProps>;
+  icon?: ComponentType<{ className?: string; 'aria-hidden'?: boolean }>;
 }
 
 interface TabBarProps<TId extends string = string> {
@@ -213,7 +212,7 @@ function TabBar<TId extends string = string>({
               handleKeyDown(event, index);
             }}
           >
-            {Icon ? <Icon /> : null}
+            {Icon ? <Icon aria-hidden /> : null}
             {item.label}
             {item.count === undefined ? null : (
               <span
@@ -280,5 +279,11 @@ function TabPanel<TId extends string = string>({
   );
 }
 
-export { TabBar, TabBarProvider, TabPanel };
+export {
+  TabBar,
+  TabBarProvider,
+  TabPanel,
+  tabVariants as tabBarTabVariants,
+  trackVariants as tabBarTrackVariants,
+};
 export type { TabBarItem, TabBarProps, TabBarVariant, TabPanelProps };

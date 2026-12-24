@@ -6,7 +6,7 @@ Pre-1.0. Everything below is from the first build session.
 
 | Area                                                                                                      | State                                                                 |
 | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| Token system + 4 presets (`inventory`, `hr`, `accounts`, `sso`)                  | done; AA contrast gate in both themes; importer for existing palettes |
+| Token system + 4 presets (`inventory`, `hr`, `accounts`, `sso`)                                           | done; AA contrast gate in both themes; importer for existing palettes |
 | Registry: 87 items (≈ 60 components, helpers, hooks, test utilities)                                      | done; manifests, derived dependencies, house-rule tests               |
 | CLI `init · add · diff · list · theme`                                                                    | done; end-to-end checked against a real scratch Vite app              |
 | Docs app: examples for every component, preset/mode/language/direction switches, token and contrast pages | done                                                                  |
@@ -64,4 +64,5 @@ Chart, RichTextEditor, PdfViewer, AppShell (Sidebar, Topbar), ThemeProvider, The
 - `DropdownMenuSub` has no content part yet.
 - Not published: no npm release, no hosted docs, no registry URL. `sas-ui add` uses the registry bundled
   with the CLI.
-- Phase 2 (applying the library to the three dashboards) has not started; see `MIGRATION.md`.
+- Phase 2: HR, Inventory, DMS and Accounting use the library on branches that are in review; the
+  tourism app has not started. See `MIGRATION.md`.

@@ -164,3 +164,16 @@ describe('Dialog', () => {
     await expectNoA11yViolations();
   });
 });
+
+describe('DialogFooter', () => {
+  it('stacks on phones and follows the preset order from sm', async () => {
+    render(<Example />);
+    await userEvent.click(screen.getByRole('button', { name: 'Open' }));
+    await screen.findByRole('dialog');
+    expect(document.querySelector('[data-slot="dialog-footer"]')).toHaveClass(
+      'flex-col',
+      'sm:[flex-direction:var(--dialog-actions-direction,row)]',
+      'sm:justify-start',
+    );
+  });
+});

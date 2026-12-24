@@ -1,0 +1,8 @@
+{
+  "name": "selection-bar",
+  "type": "ui",
+  "category": "data",
+  "title": "Selection bar",
+  "description": "Tinted bar shown in place of a toolbar while rows are selected: the count, the actions for them and a clear button.",
+  "files": ["ui/selection-bar.tsx"]
+}

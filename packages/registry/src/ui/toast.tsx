@@ -70,6 +70,18 @@ const toasterStyle: ToasterStyle = {
   '--border-radius': 'var(--radius)',
 };
 
+/** `tinted`: each kind in its own soft colour, like an `Alert`, with no border. */
+const tintedStyle: ToasterStyle = {
+  '--success-bg': 'var(--success-container)',
+  '--success-border': 'transparent',
+  '--info-bg': 'var(--info-container)',
+  '--info-border': 'transparent',
+  '--warning-bg': 'var(--warning-container)',
+  '--warning-border': 'transparent',
+  '--error-bg': 'var(--danger-container)',
+  '--error-border': 'transparent',
+};
+
 /** The dashboards' toast: surface, 1px stroke, the app radius, the large shadow. */
 const toastClassNames = {
   toast:
@@ -88,6 +100,8 @@ interface ToasterComponentProps extends Omit<
    * A physical value (`bottom-right`) stays on that corner in both directions.
    */
   position?: ToastPosition;
+  /** Tint each kind of toast like an `Alert`, with a 20px icon. Default false. */
+  tinted?: boolean;
   /** Accessible name of the notifications region. */
   label?: string;
   /** Accessible name of each toast's close button (only shown with `closeButton`). */
@@ -103,6 +117,7 @@ function Toaster({
   position = 'bottom-end',
   label,
   closeLabel,
+  tinted = false,
   style,
   toastOptions,
   ...props
@@ -112,8 +127,10 @@ function Toaster({
     ...(label ? { notifications: label } : {}),
     ...(closeLabel ? { close: closeLabel } : {}),
   });
+  const glyph = tinted ? 'size-5' : 'size-4';
   return (
     <Sonner
+      richColors={tinted}
       dir={direction}
       position={resolvePosition(position, direction)}
       containerAriaLabel={labels.notifications}
@@ -127,15 +144,17 @@ function Toaster({
         },
       }}
       icons={{
-        success: <CheckCircleIcon className="text-success size-4" />,
-        info: <InfoIcon className="text-info size-4" />,
-        warning: <AlertTriangleIcon className="text-warning size-4" />,
-        error: <XCircleIcon className="text-danger size-4" />,
+        success: <CheckCircleIcon className={cn('text-success', glyph)} />,
+        info: <InfoIcon className={cn('text-info', glyph)} />,
+        warning: <AlertTriangleIcon className={cn('text-warning', glyph)} />,
+        error: <XCircleIcon className={cn('text-danger', glyph)} />,
         loading: (
-          <LoaderIcon className="text-text-muted size-4 animate-spin motion-reduce:animate-none" />
+          <LoaderIcon
+            className={cn('text-text-muted animate-spin motion-reduce:animate-none', glyph)}
+          />
         ),
       }}
-      style={{ ...toasterStyle, ...style }}
+      style={{ ...toasterStyle, ...(tinted ? tintedStyle : null), ...style }}
       {...props}
     />
   );

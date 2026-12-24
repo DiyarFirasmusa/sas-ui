@@ -57,7 +57,7 @@ function Switch({
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
         className={cn(
-          'pointer-events-none absolute start-px block size-4 rounded-full bg-surface shadow-small',
+          'pointer-events-none absolute start-px block size-4 rounded-full bg-(--switch-thumb,var(--surface)) shadow-small',
           'transition-[inset-inline-start] duration-150 motion-reduce:transition-none',
           'data-[checked]:start-[calc(100%-1.0625rem)]',
           'group-data-[size=sm]/switch:start-0 group-data-[size=sm]/switch:size-3 group-data-[size=sm]/switch:data-[checked]:start-[calc(100%-0.75rem)]',

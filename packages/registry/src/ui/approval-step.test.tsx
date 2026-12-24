@@ -39,6 +39,23 @@ describe('ApprovalStep', () => {
     expect(done?.querySelector('path')).not.toHaveAttribute('d', 'M5 12h14');
   });
 
+  it.each([
+    ['en', 'Notes'],
+    ['ar', 'الملاحظات'],
+  ] as const)('shows its children under the detail (%s)', async (locale, text) => {
+    const { container } = renderWithLocale(
+      <ol>
+        <ApprovalStep status="done" title="A" detail="B">
+          <button type="button">{text}</button>
+        </ApprovalStep>
+      </ol>,
+      { locale },
+    );
+    const button = screen.getByRole('button', { name: text });
+    expect(screen.getByText('B').nextElementSibling).toBe(button);
+    await expectNoA11yViolations(container);
+  });
+
   it('renders each status in Arabic without violations', async () => {
     const { container } = renderWithLocale(
       <ol>

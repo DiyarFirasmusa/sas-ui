@@ -217,3 +217,44 @@ describe('DropdownMenu', () => {
     await expectNoA11yViolations();
   });
 });
+
+describe('DropdownMenuContent anchor', () => {
+  it('opens without a trigger next to the given element', async () => {
+    const row = document.createElement('div');
+    document.body.append(row);
+    render(
+      <DropdownMenu open>
+        <DropdownMenuContent anchor={row}>
+          <DropdownMenuItem>Edit</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    );
+    expect(await screen.findByRole('menuitem', { name: 'Edit' })).toBeInTheDocument();
+    row.remove();
+  });
+});
+
+describe('DropdownMenu geometry', () => {
+  it('takes row height, padding, radius, type and icon size from the preset', async () => {
+    render(
+      <DropdownMenu defaultOpen>
+        <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem>One</DropdownMenuItem>
+          <DropdownMenuItem className="min-h-9 px-3">Two</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    );
+    expect(await screen.findByRole('menu')).toHaveClass('p-(--menu-p,4px)');
+    expect(screen.getByRole('menuitem', { name: 'One' })).toHaveClass(
+      'min-h-(--menu-item-h,32px)',
+      'px-(--menu-item-px,8px)',
+      'rounded-(--menu-item-radius,6px)',
+      'text-menu-item',
+      '[--icon-size:var(--menu-icon,1rem)]',
+    );
+    expect(screen.getByRole('menuitem', { name: 'Two' })).not.toHaveClass(
+      'min-h-(--menu-item-h,32px)',
+    );
+  });
+});

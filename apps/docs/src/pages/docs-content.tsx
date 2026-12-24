@@ -66,7 +66,7 @@ export const DOCS: Record<DocSlug, DocPage> = {
             search normalisation.
           </li>
           <li>
-            <strong>Theme as data.</strong> About 85 colour tokens, four presets, WCAG AA checked in
+            <strong>Theme as data.</strong> About 85 colour tokens, five presets, WCAG AA checked in
             light and dark.
           </li>
           <li>
@@ -153,12 +153,12 @@ export const DOCS: Record<DocSlug, DocPage> = {
   },
   theming: {
     title: 'Theming',
-    description: 'A token contract, four presets, and runtime switching.',
+    description: 'A token contract, five presets, and runtime switching.',
     body: (
       <>
         <P>
-          A preset is data: a light and a dark map of 85 tokens. The generator turns it into
-          CSS variables and a Tailwind <Code>@theme inline</Code> mapping, so utilities such as{' '}
+          A preset is data: a light and a dark map of 85 tokens. The generator turns it into CSS
+          variables and a Tailwind <Code>@theme inline</Code> mapping, so utilities such as{' '}
           <Code>bg-surface</Code>, <Code>text-text-muted</Code> and <Code>border-stroke</Code> read
           live variables — switching needs no rebuild.
         </P>
@@ -175,6 +175,9 @@ export const DOCS: Record<DocSlug, DocPage> = {
           </li>
           <li>
             <Code>sso</Code> — lapis blue on charcoal with a sky accent.
+          </li>
+          <li>
+            <Code>dms</Code> — soft yellow on matte charcoal.
           </li>
         </Ul>
         <P>

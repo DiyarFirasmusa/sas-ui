@@ -1,7 +1,14 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { Tabs, TabsContent, TabsList, TabsTrigger, type TabsProps } from '@/components/ui/tabs';
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  tabsTriggerVariants,
+  type TabsProps,
+} from '@/components/ui/tabs';
 import { expectNoA11yViolations } from '@/test/a11y';
 import { renderWithLocale } from '@/test/render';
 
@@ -125,5 +132,36 @@ describe('Tabs count', () => {
     );
     expect(screen.getByRole('tab', { name: /Inbox/ })).toHaveTextContent('12');
     expect(document.querySelectorAll('[data-slot=tabs-count]')).toHaveLength(1);
+  });
+});
+
+describe('TabsTrigger countTone', () => {
+  it('tints only the active count with `active`', () => {
+    render(
+      <Tabs defaultValue="a" variant="underline">
+        <TabsList aria-label="Requests">
+          <TabsTrigger value="a" count={3} countTone="active">
+            Open
+          </TabsTrigger>
+          <TabsTrigger value="b" count={7}>
+            Closed
+          </TabsTrigger>
+        </TabsList>
+      </Tabs>,
+    );
+    expect(screen.getByText('3')).toHaveClass(
+      'bg-tag-neutral-container',
+      'group-data-[active]/tab:bg-primary-light',
+    );
+    expect(screen.getByText('7')).toHaveClass(
+      'bg-primary-light',
+      'group-data-[active]/tab:bg-surface',
+    );
+  });
+});
+
+describe('Tabs icons', () => {
+  it('follow the tab icon size of the preset', () => {
+    expect(tabsTriggerVariants()).toContain('[--icon-size:var(--tab-icon,1rem)]');
   });
 });

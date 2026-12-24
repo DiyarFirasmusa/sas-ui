@@ -3,7 +3,7 @@
   "type": "ui",
   "category": "layout",
   "title": "App shell",
-  "description": "Application frame: a fixed 248px sidebar at the inline start (a drawer with a phone header below md), the blurred top bar with title, theme switch, language button, notifications bell and account chip, a main region with skip link.",
+  "description": "Application frame: a fixed 248px sidebar at the inline start (optionally collapsible to an icon rail, a drawer with a phone header below md), the blurred top bar with title, theme switch, language button, notifications bell and account chip in a bordered or a quiet look, a main region with skip link.",
   "files": [
     "ui/app-shell.tsx",
     "ui/topbar.tsx",

@@ -59,6 +59,8 @@ interface ApprovalStepProps extends Omit<ComponentProps<'li'>, 'title'> {
   detail?: ReactNode;
   showLine?: boolean;
   statusLabel?: string;
+  /** Extra lines or actions under the detail. */
+  children?: ReactNode;
 }
 
 function ApprovalStep({
@@ -68,6 +70,7 @@ function ApprovalStep({
   showLine = true,
   statusLabel,
   className,
+  children,
   ...props
 }: ApprovalStepProps) {
   const labels = useLabels(messages);
@@ -95,6 +98,7 @@ function ApprovalStep({
         <span className="sr-only">{statusLabel ?? labels[status]}: </span>
         <p className="text-body text-text-primary">{title}</p>
         {detail ? <p className={detailVariants({ status })}>{detail}</p> : null}
+        {children}
       </div>
     </li>
   );

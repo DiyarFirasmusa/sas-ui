@@ -253,12 +253,32 @@ export function dateStyleFormat(dateStyle: DateStyle): Intl.DateTimeFormatOption
     : { dateStyle };
 }
 
+/** Plain `en` writes a `numeric` date day first, as Arabic does: `05/03/2026` is 5 March in both. */
+export function dateStyleOptions<Options extends DateFormatOptions>(
+  options: Options,
+  dateStyle: DateStyle,
+): Options {
+  return dateStyle === 'numeric' && (options.locale ?? 'en') === 'en'
+    ? { ...options, locale: 'en-GB' }
+    : options;
+}
+
+/**
+ * Arabic numeric dates come with right-to-left marks around the slashes, which
+ * show `24/12/2026` as `2026/12/24`. Without them the day stays first.
+ */
+export function withoutDirectionMarks(text: string): string {
+  return text.replaceAll('\u200f', '');
+}
+
 /** `November 16, 2026` / `16 تشرين الثاني 2026` by default (`dateStyle: 'long'`). */
 export function formatDate(
   date: Date,
   { dateStyle = 'long', ...options }: DateFormatOptions & { dateStyle?: DateStyle } = {},
 ): string {
-  return dateFormatter(options, dateStyleFormat(dateStyle)).format(date);
+  return withoutDirectionMarks(
+    dateFormatter(dateStyleOptions(options, dateStyle), dateStyleFormat(dateStyle)).format(date),
+  );
 }
 
 /** `Monday, November 16, 2026`: the accessible name of a calendar day. */
@@ -284,7 +304,12 @@ export function formatDateRange(
     return formatDate(from, { ...options, dateStyle });
   }
   const [start, end] = compareDays(from, to) <= 0 ? [from, to] : [to, from];
-  return dateFormatter(options, dateStyleFormat(dateStyle)).formatRange(start, end);
+  return withoutDirectionMarks(
+    dateFormatter(dateStyleOptions(options, dateStyle), dateStyleFormat(dateStyle)).formatRange(
+      start,
+      end,
+    ),
+  );
 }
 
 export interface WeekdayName {

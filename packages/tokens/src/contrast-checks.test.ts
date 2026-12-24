@@ -17,6 +17,14 @@ describe('preset contrast (WCAG AA)', () => {
   );
 });
 
+describe('dms preset', () => {
+  it('ships and needs no contrast exception', () => {
+    const preset = PRESETS.find((entry) => entry.name === 'dms');
+    expect(preset).toBeDefined();
+    expect(preset && findViolations(preset)).toEqual([]);
+  });
+});
+
 describe('documented contrast exceptions', () => {
   it('only lists pairs that still fail, so a fixed value drops off the list', () => {
     const live = PRESETS.flatMap((preset) => findViolations(preset).filter(isAllowedViolation));

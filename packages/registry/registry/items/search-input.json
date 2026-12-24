@@ -1,0 +1,8 @@
+{
+  "name": "search-input",
+  "type": "ui",
+  "category": "form",
+  "title": "Search input",
+  "description": "Search box with an icon, a clear button, an optional one-key shortcut and a read-only form that shows a fixed context.",
+  "files": ["ui/search-input.tsx"]
+}

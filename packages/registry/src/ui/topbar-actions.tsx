@@ -1,4 +1,12 @@
-import { MoonIcon, SunIcon } from '@/components/ui/icons';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { CheckIcon, MoonIcon, SunIcon } from '@/components/ui/icons';
 import { topbarChip } from '@/components/ui/topbar';
 import { GlobeIcon } from '@/components/ui/topbar-icons';
 import { useLabels, type Locale, type Messages } from '@/lib/locale';
@@ -111,7 +119,7 @@ function TopbarLanguageMenu({
     <button
       type="button"
       data-slot="topbar-language"
-      aria-label={labels.language}
+      aria-label={`${labels.language}: ${names[locale]}`}
       lang={locale}
       onClick={() => {
         onLocaleChange(other);
@@ -124,5 +132,80 @@ function TopbarLanguageMenu({
   );
 }
 
-export { TopbarLanguageMenu, TopbarThemeSwitch };
+/** One quiet icon button that flips the theme: a moon in light mode, a sun in dark. */
+function TopbarThemeToggle({
+  mode,
+  onModeChange,
+  labels: overrides,
+  className,
+}: TopbarThemeSwitchProps) {
+  const labels = useLabels(messages, overrides);
+  const isDark = resolveMode(mode, systemPrefersDark()) === 'dark';
+  const label = isDark ? labels.light : labels.dark;
+  const Icon = isDark ? SunIcon : MoonIcon;
+  return (
+    <button
+      type="button"
+      data-slot="topbar-theme-toggle"
+      aria-label={label}
+      title={label}
+      onClick={() => {
+        onModeChange(isDark ? 'light' : 'dark');
+      }}
+      className={cn(topbarChip('quiet'), className)}
+    >
+      <Icon aria-hidden="true" />
+    </button>
+  );
+}
+
+const LOCALES: readonly Locale[] = ['ar', 'en'];
+
+/** Quiet icon button that opens a menu of the two languages, the current one ticked. */
+function TopbarLanguagePicker({
+  locale,
+  onLocaleChange,
+  labels: overrides,
+  className,
+}: TopbarLanguageMenuProps) {
+  const labels = useLabels(messages, overrides);
+  const names: Record<Locale, string> = { ar: labels.arabic, en: labels.english };
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        data-slot="topbar-language-picker"
+        aria-label={labels.language}
+        title={labels.language}
+        className={cn(topbarChip('quiet'), className)}
+      >
+        <GlobeIcon aria-hidden="true" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="min-w-48">
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>{labels.language}</DropdownMenuLabel>
+          {LOCALES.map((value) => (
+            <DropdownMenuItem
+              key={value}
+              aria-current={value === locale || undefined}
+              className={cn(value === locale && 'bg-primary-light')}
+              onClick={() => {
+                if (value !== locale) {
+                  onLocaleChange(value);
+                }
+              }}
+            >
+              <GlobeIcon aria-hidden="true" />
+              <span lang={value} className="min-w-0 flex-1">
+                {names[value]}
+              </span>
+              {value === locale ? <CheckIcon className="text-primary-text" /> : null}
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+export { TopbarLanguageMenu, TopbarLanguagePicker, TopbarThemeSwitch, TopbarThemeToggle };
 export type { TopbarLanguageMenuProps, TopbarThemeSwitchProps };

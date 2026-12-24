@@ -9,6 +9,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { ChevronDownIcon, DownloadIcon, SettingsIcon } from '@/components/ui/icons';
+import { SelectionBar } from '@/components/ui/selection-bar';
 import { readColumnMeta } from '@/lib/data-table-meta';
 import { fillTemplate, formatCount } from '@/lib/format-message';
 import { useLabels, type Messages } from '@/lib/locale';
@@ -142,6 +143,8 @@ interface DataTableBulkBarProps {
   onClear: () => void;
   /** The actions for the selected rows. */
   children?: ReactNode;
+  /** `selection` is the `SelectionBar` look: a ticked box before the count. */
+  look?: 'default' | 'selection';
   labels?: DataTableToolbarLabels;
   className?: string;
 }
@@ -154,10 +157,28 @@ function DataTableBulkBar({
   count,
   onClear,
   children,
+  look = 'default',
   labels: overrides,
   className,
 }: DataTableBulkBarProps) {
   const labels = useLabels(messages, overrides);
+  const text = fillTemplate(labels.selectedCount, { count: formatCount(count) });
+  if (look === 'selection') {
+    return (
+      <SelectionBar
+        role="toolbar"
+        aria-label={labels.bulkActions}
+        count={count}
+        label={text}
+        announce={false}
+        clearLabel={labels.clearSelection}
+        onClear={onClear}
+        className={className}
+      >
+        {children}
+      </SelectionBar>
+    );
+  }
   return (
     <div
       role="toolbar"
@@ -168,9 +189,7 @@ function DataTableBulkBar({
         className,
       )}
     >
-      <p className="text-label text-primary-text tabular-nums">
-        {fillTemplate(labels.selectedCount, { count: formatCount(count) })}
-      </p>
+      <p className="text-label text-primary-text tabular-nums">{text}</p>
       <div className="gap-field flex flex-wrap items-center">{children}</div>
       <Button variant="ghost" size="sm" className="ms-auto" onClick={onClear}>
         {labels.clearSelection}
@@ -216,20 +235,31 @@ function DataTableTopBar<TData>({
   );
 }
 
-/** Panel heading: the title and the row count beside it. */
+/** Panel heading: the title with the row count beside it, and buttons at the end. */
 function DataTableTitle({
   title,
   count,
+  actions,
   className,
 }: {
-  title: ReactNode;
-  count: number;
+  title?: ReactNode;
+  /** `null` leaves the count out. */
+  count: number | null;
+  actions?: ReactNode;
   className?: string;
 }) {
   return (
-    <div data-slot="data-table-title" className={cn('gap-field flex items-center', className)}>
-      <h2 className="text-title text-text-primary">{title}</h2>
-      <Badge className="tabular-nums">{formatCount(count)}</Badge>
+    <div
+      data-slot="data-table-title"
+      className={cn('gap-field flex flex-wrap items-center', className)}
+    >
+      {title ? (
+        <>
+          <h2 className="text-title text-text-primary">{title}</h2>
+          {count === null ? null : <Badge className="tabular-nums">{formatCount(count)}</Badge>}
+        </>
+      ) : null}
+      {actions ? <div className="gap-field ms-auto flex items-center">{actions}</div> : null}
     </div>
   );
 }

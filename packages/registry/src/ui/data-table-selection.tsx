@@ -4,6 +4,8 @@ import { SELECT_COLUMN_ID } from '@/lib/data-table-sticky';
 import { fillTemplate, formatCount } from '@/lib/format-message';
 
 interface DataTableSelectionLabels {
+  /** Header of the column when it has no "select all" checkbox. */
+  selection: string;
   selectAll: string;
   selectRow: string;
   selectNamedRow: string;
@@ -20,14 +22,20 @@ function getSelectLabel<TData>(
     : fillTemplate(labels.selectRow, { number: formatCount(row.index + 1) });
 }
 
-/** The leading checkbox column of a selectable table: tri-state header, one checkbox per row. */
+/** The checkbox column of a selectable table: tri-state header, one checkbox per row. */
 function createSelectColumn<TData>(
   labels: DataTableSelectionLabels,
   getRowLabel?: (row: TData) => string,
+  selectAll = true,
 ): ColumnDef<TData> {
   return {
     id: SELECT_COLUMN_ID,
-    header: ({ table }) => <DataTableSelectAll table={table} label={labels.selectAll} />,
+    header: ({ table }) =>
+      selectAll ? (
+        <DataTableSelectAll table={table} label={labels.selectAll} />
+      ) : (
+        <span className="sr-only">{labels.selection}</span>
+      ),
     cell: ({ row }) => (
       <DataTableRowCheckbox row={row} label={getSelectLabel(row, labels, getRowLabel)} />
     ),

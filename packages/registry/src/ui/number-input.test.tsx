@@ -124,3 +124,15 @@ describe('NumberInput', () => {
     await expectNoA11yViolations(container);
   });
 });
+
+it('puts the description and required state on the text box', () => {
+  render(
+    <>
+      <NumberInput aria-label="Copies" aria-describedby="hint" aria-required />
+      <p id="hint">Up to ten</p>
+    </>,
+  );
+  const box = screen.getByRole('textbox', { name: 'Copies' });
+  expect(box).toHaveAccessibleDescription('Up to ten');
+  expect(box).toHaveAttribute('aria-required', 'true');
+});

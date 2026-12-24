@@ -34,7 +34,7 @@ function OrgJobTitleCard({
       <div className="flex items-center gap-2.5">
         <span
           aria-hidden="true"
-          className="bg-surface-dim text-text-secondary flex size-10 shrink-0 items-center justify-center rounded-control"
+          className="bg-surface-dim text-text-secondary rounded-control flex size-10 shrink-0 items-center justify-center"
         >
           <UserIcon className="size-5" />
         </span>

@@ -46,6 +46,14 @@ export const examples: Example[] = [
     ),
   },
   {
+    title: 'With a Today button',
+    render: () => (
+      <Field label="Received" className="w-72">
+        <DatePicker showToday clearable />
+      </Field>
+    ),
+  },
+  {
     title: 'Limits and unavailable days',
     description: 'Only weekdays in the next weeks can be chosen.',
     render: () => (

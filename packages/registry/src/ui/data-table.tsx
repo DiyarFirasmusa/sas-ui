@@ -18,6 +18,8 @@ import { createSelectColumn, getSelectLabel } from '@/components/ui/data-table-s
 import {
   DataTableEmptyPanel,
   DataTableErrorPanel,
+  DataTableProgress,
+  type DataTableEmpty,
   type DataTableStateLabels,
 } from '@/components/ui/data-table-states';
 import {
@@ -39,9 +41,16 @@ import { getPageCount } from '@/lib/page-window';
 import { cn } from '@/lib/utils';
 
 const messages: Messages<
-  'selectAll' | 'selectRow' | 'selectNamedRow' | 'selectedAnnouncement' | 'loading' | 'refreshing'
+  | 'selection'
+  | 'selectAll'
+  | 'selectRow'
+  | 'selectNamedRow'
+  | 'selectedAnnouncement'
+  | 'loading'
+  | 'refreshing'
 > = {
   en: {
+    selection: 'Selection',
     selectAll: 'Select all rows on this page',
     selectRow: 'Select row {number}',
     selectNamedRow: 'Select {name}',
@@ -50,6 +59,7 @@ const messages: Messages<
     refreshing: 'Updating',
   },
   ar: {
+    selection: 'التحديد',
     selectAll: 'تحديد كل الصفوف في هذه الصفحة',
     selectRow: 'تحديد الصف {number}',
     selectNamedRow: 'تحديد {name}',
@@ -74,12 +84,6 @@ type DataTableState =
       refetching?: boolean;
     };
 
-interface DataTableEmpty {
-  title?: ReactNode;
-  description?: ReactNode;
-  action?: ReactNode;
-}
-
 interface DataTableProps<TData> {
   /** Column definitions. Use `meta` (see `DataTableColumnMeta`) for alignment, sticky and card roles. */
   columns: ColumnDef<TData>[];
@@ -102,8 +106,14 @@ interface DataTableProps<TData> {
   enableRowSelection?: (row: TData) => boolean;
   /** Names a row's checkbox: "Select {name}". */
   getRowLabel?: (row: TData) => string;
+  /** Edge of the table the checkbox column sits on. */
+  selectColumn?: 'start' | 'end';
+  /** Shows the header checkbox that selects the whole page. Default true. */
+  selectAll?: boolean;
   /** Actions for the selected rows of this page; shown in the bar above the table. */
   bulkActions?: (selectedRows: TData[]) => ReactNode;
+  /** Shows the selection as a `SelectionBar` in place of the title row; the `toolbar` stays. */
+  selectionBar?: boolean;
   /** Adds a "Columns" menu to show and hide columns. */
   columnMenu?: boolean;
   columnVisibility?: VisibilityState;
@@ -117,6 +127,12 @@ interface DataTableProps<TData> {
   stickyLastColumn?: boolean;
   /** Runs when a row is clicked (or activated with Enter). Prefer a real link in the first cell when a detail page exists. */
   onRowClick?: (row: TData) => void;
+  /** Extra classes for a row, for example to mark the active one. */
+  rowClassName?: (row: TData) => string | undefined;
+  /** Id of a row that was just saved: tinted and scrolled into view. Clear it after a few seconds. */
+  highlightedRowId?: string | null;
+  /** Placeholder rows while loading. Defaults to the page size, at most 10. */
+  skeletonRows?: number;
   /** `cards` shows each row as a card below the sm breakpoint; `scroll` keeps the table and scrolls it sideways. */
   mobile?: 'scroll' | 'cards';
   renderMobileCard?: (row: TData, context: MobileCardContext<TData>) => ReactNode;
@@ -124,6 +140,10 @@ interface DataTableProps<TData> {
   className?: string;
   /** Heading of the table's panel, with the total row count beside it. */
   title?: ReactNode;
+  /** Overrides the count beside the title; `null` hides it, for example while loading. */
+  titleCount?: number | null;
+  /** Buttons at the end of the title row. */
+  titleActions?: ReactNode;
   /**
    * The table sits in the dashboards' panel (20px radius, a stroke, 20px
    * padding) by default. Pass `embedded` when it is already inside a card.
@@ -180,7 +200,10 @@ function DataTable<TData>({
   onRowSelectionChange,
   enableRowSelection,
   getRowLabel,
+  selectColumn = 'start',
+  selectAll = true,
   bulkActions,
+  selectionBar = false,
   columnMenu = false,
   columnVisibility: visibilityProp,
   onColumnVisibilityChange,
@@ -190,10 +213,15 @@ function DataTable<TData>({
   stickyFirstColumn = false,
   stickyLastColumn = false,
   onRowClick,
+  rowClassName,
+  highlightedRowId,
+  skeletonRows: skeletonRowsProp,
   mobile = 'scroll',
   renderMobileCard,
   labels: labelOverrides,
   title,
+  titleCount,
+  titleActions,
   embedded = false,
   className,
   containerClassName,
@@ -228,13 +256,28 @@ function DataTable<TData>({
     if (!selectable) {
       return columns;
     }
-    const selectLabels = {
-      selectAll: labels.selectAll,
-      selectRow: labels.selectRow,
-      selectNamedRow: labels.selectNamedRow,
-    };
-    return [createSelectColumn<TData>(selectLabels, getRowLabel), ...columns];
-  }, [columns, selectable, labels.selectAll, labels.selectRow, labels.selectNamedRow, getRowLabel]);
+    const select = createSelectColumn<TData>(
+      {
+        selection: labels.selection,
+        selectAll: labels.selectAll,
+        selectRow: labels.selectRow,
+        selectNamedRow: labels.selectNamedRow,
+      },
+      getRowLabel,
+      selectAll,
+    );
+    return selectColumn === 'end' ? [...columns, select] : [select, ...columns];
+  }, [
+    columns,
+    selectable,
+    selectColumn,
+    selectAll,
+    labels.selection,
+    labels.selectAll,
+    labels.selectRow,
+    labels.selectNamedRow,
+    getRowLabel,
+  ]);
 
   const table = useReactTable({
     data,
@@ -265,7 +308,7 @@ function DataTable<TData>({
   const leafColumns = table.getVisibleLeafColumns();
   const dataColumns = leafColumns.filter((column) => column.id !== SELECT_COLUMN_ID);
   const columnCount = leafColumns.length;
-  const skeletonRows = Math.min(pagination?.pageSize ?? 5, 10);
+  const skeletonRows = skeletonRowsProp ?? Math.min(pagination?.pageSize ?? 5, 10);
   const { grid, display } = useDataTableDisplay({
     rows,
     columnCount,
@@ -293,15 +336,13 @@ function DataTable<TData>({
     }
   }, [pagination, lastPage, state.status, data.length]);
 
-  const first = dataColumns[0]?.id;
-  const last = dataColumns[dataColumns.length - 1]?.id;
   function stickyOf(columnId: string, meta: DataTableColumnMeta) {
     return resolveSticky(columnId, meta, {
-      firstColumnId: first,
-      lastColumnId: last,
+      firstColumnId: dataColumns[0]?.id,
+      lastColumnId: dataColumns.at(-1)?.id,
       stickyFirstColumn,
       stickyLastColumn,
-      selectable,
+      selectable: selectable && selectColumn === 'start',
     });
   }
 
@@ -324,7 +365,18 @@ function DataTable<TData>({
           })
         : '';
 
-  const showBulkBar = selectable && bulkActions !== undefined && selectedRows.length > 0;
+  const bulkBar =
+    selectable && bulkActions !== undefined && selectedRows.length > 0 ? (
+      <DataTableBulkBar
+        look={selectionBar ? 'selection' : 'default'}
+        count={selectedRows.length}
+        onClear={() => setSelection({})}
+        labels={labelOverrides}
+        className={embedded ? undefined : selectionBar ? 'mx-inline mt-inline' : 'mx-row mb-inline'}
+      >
+        {bulkActions(selectedRows)}
+      </DataTableBulkBar>
+    ) : null;
   const cardsMode = mobile === 'cards';
 
   return (
@@ -337,10 +389,13 @@ function DataTable<TData>({
         className,
       )}
     >
-      {title ? (
+      {selectionBar && bulkBar ? (
+        bulkBar
+      ) : title || titleActions ? (
         <DataTableTitle
           title={title}
-          count={pagination?.total ?? rows.length}
+          count={titleCount === undefined ? (pagination?.total ?? rows.length) : titleCount}
+          actions={titleActions}
           className={embedded ? undefined : 'px-row pt-row'}
         />
       ) : null}
@@ -358,25 +413,12 @@ function DataTable<TData>({
         {toolbar}
       </DataTableTopBar>
 
-      {showBulkBar ? (
-        <DataTableBulkBar
-          count={selectedRows.length}
-          onClear={() => setSelection({})}
-          labels={labelOverrides}
-          className={embedded ? undefined : 'mx-row mb-inline'}
-        >
-          {bulkActions(selectedRows)}
-        </DataTableBulkBar>
-      ) : null}
+      {selectionBar ? null : bulkBar}
 
-      <div
-        aria-hidden="true"
-        className={cn('rounded-pill h-0.5 overflow-hidden', !embedded && 'relative z-10 -mb-0.5')}
-      >
-        {isRefetching ? (
-          <div className="rounded-pill bg-primary h-full w-1/3 animate-pulse motion-reduce:animate-none" />
-        ) : null}
-      </div>
+      <DataTableProgress
+        active={isRefetching}
+        className={embedded ? undefined : 'relative z-10 -mb-0.5'}
+      />
 
       <Table
         {...grid.tableProps}
@@ -407,6 +449,8 @@ function DataTable<TData>({
           emptyPanel={emptyPanel}
           showEmpty={state.status === 'success' && rows.length === 0}
           onRowClick={onRowClick}
+          rowClassName={rowClassName}
+          highlightedRowId={highlightedRowId}
           stickyOf={stickyOf}
           display={display}
         />
@@ -422,6 +466,7 @@ function DataTable<TData>({
           emptyPanel={emptyPanel}
           renderMobileCard={renderMobileCard}
           onRowClick={onRowClick}
+          rowClassName={rowClassName}
           getSelectLabel={
             selectable ? (row) => getSelectLabel(row, labels, getRowLabel) : undefined
           }

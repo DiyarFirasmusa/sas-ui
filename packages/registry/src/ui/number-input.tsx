@@ -25,6 +25,8 @@ interface NumberInputProps extends Omit<
   /** Accessible name when there is no surrounding `Field` label. */
   'aria-label'?: string;
   'aria-invalid'?: boolean | 'true' | 'false';
+  'aria-describedby'?: string;
+  'aria-required'?: boolean | 'true' | 'false';
   /** Show the −/+ buttons. Default true. */
   showSteppers?: boolean;
   /** Overrides for the stepper buttons' accessible names and the role description. */
@@ -45,6 +47,8 @@ function NumberInput({
   placeholder,
   'aria-label': ariaLabel,
   'aria-invalid': ariaInvalid,
+  'aria-describedby': ariaDescribedBy,
+  'aria-required': ariaRequired,
   showSteppers = true,
   labels: labelOverrides,
   ...props
@@ -76,11 +80,13 @@ function NumberInput({
           placeholder={placeholder}
           aria-label={ariaLabel}
           aria-invalid={ariaInvalid}
+          aria-describedby={ariaDescribedBy}
+          aria-required={ariaRequired}
           aria-roledescription={labels.roleDescription}
           data-slot="number-input-field"
           className={cn(
             'h-full min-w-0 flex-1 bg-transparent text-start text-control-input text-text-primary tabular-nums outline-none rtl:text-end',
-            'placeholder:text-text-muted disabled:cursor-not-allowed',
+            'placeholder:text-text-placeholder disabled:cursor-not-allowed',
           )}
         />
         {showSteppers ? (

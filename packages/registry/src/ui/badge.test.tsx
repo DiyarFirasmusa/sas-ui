@@ -49,6 +49,12 @@ describe('Badge', () => {
     expect(screen.getByText('Draft')).toHaveClass('h-[22px]', 'px-field');
   });
 
+  it('has square corners as a tag', () => {
+    render(<Badge shape="tag">Version 2</Badge>);
+    expect(screen.getByText('Version 2')).toHaveClass('rounded-item');
+    expect(screen.getByText('Version 2')).not.toHaveClass('rounded-pill');
+  });
+
   it('draws a status dot inside the container with the dot prop', () => {
     const { container } = render(
       <Badge tone="green" dot>

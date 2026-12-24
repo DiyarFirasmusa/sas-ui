@@ -40,6 +40,61 @@ export const examples: Example[] = [
     ),
   },
   {
+    title: 'Leading',
+    description: 'The icon tile at the start and the label above a 24px figure.',
+    wide: true,
+    render: () => (
+      <StatGrid columns={2}>
+        <StatCard variant="leading" label="Employees" value="1,204" icon={<UserIcon />} />
+        <StatCard
+          variant="leading"
+          label="Waiting for approval"
+          value={7}
+          icon={<ClockIcon />}
+          tone="warning"
+          caption="3 since yesterday"
+        />
+      </StatGrid>
+    ),
+  },
+  {
+    title: 'Metric',
+    description: 'A compact row of figures that differ by colour, with an optional caption.',
+    wide: true,
+    render: () => (
+      <StatGrid columns={3}>
+        <StatCard variant="metric" label="Total items" value="1,248" valueTone="default" />
+        <StatCard
+          variant="metric"
+          label="Received"
+          value="+338"
+          valueTone="success"
+          caption="since Sunday"
+        />
+        <StatCard
+          variant="metric"
+          label="Below the reorder point"
+          value={7}
+          icon={<ClockIcon />}
+          iconTone="warning"
+        />
+      </StatGrid>
+    ),
+  },
+  {
+    title: 'Long amounts',
+    description:
+      'A long figure gets a smaller type and stays whole; a narrow card drops the icon tile first.',
+    wide: true,
+    render: () => (
+      <StatGrid columns={3}>
+        <StatCard label="Cash" value="1,250,000,000 د.ع." icon={<FileIcon />} />
+        <StatCard label="Bank" value="86,400,000" icon={<FileIcon />} tone="info" />
+        <StatCard label="Vouchers" value={312} icon={<FileIcon />} tone="success" />
+      </StatGrid>
+    ),
+  },
+  {
     title: 'Loading',
     render: () => (
       <StatCard label="Revenue" loading delta={{ value: '', trend: 'up' }} icon={<FileIcon />} />

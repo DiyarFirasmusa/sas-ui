@@ -229,7 +229,7 @@ function TreePicker<TData = unknown>(props: TreePickerProps<TData>) {
         >
           <span
             dir="auto"
-            className={cn('min-w-0 flex-1 truncate', summary === null && 'text-text-muted')}
+            className={cn('min-w-0 flex-1 truncate', summary === null && 'text-text-placeholder')}
           >
             {summary ?? placeholder ?? labels.placeholder}
           </span>

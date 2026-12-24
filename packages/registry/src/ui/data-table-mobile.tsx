@@ -12,6 +12,7 @@ interface DataTableMobileProps<TData> {
   emptyPanel: ReactNode;
   renderMobileCard?: (row: TData, context: MobileCardContext<TData>) => ReactNode;
   onRowClick?: (row: TData) => void;
+  rowClassName?: (row: TData) => string | undefined;
   getSelectLabel?: (row: Row<TData>) => string;
 }
 
@@ -25,6 +26,7 @@ function DataTableMobile<TData>({
   emptyPanel,
   renderMobileCard,
   onRowClick,
+  rowClassName,
   getSelectLabel,
 }: DataTableMobileProps<TData>) {
   return (
@@ -42,6 +44,7 @@ function DataTableMobile<TData>({
           table={table}
           renderMobileCard={renderMobileCard}
           onRowClick={onRowClick}
+          rowClassName={rowClassName}
           getSelectLabel={getSelectLabel}
         />
       )}

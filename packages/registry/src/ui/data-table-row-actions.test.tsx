@@ -49,6 +49,55 @@ describe('RowActions', () => {
     expect(onEdit).not.toHaveBeenCalled();
   });
 
+  it('keeps the button text short when the label names the row', () => {
+    render(<RowActions label="Actions for Ali" actions={actions()} />);
+    expect(screen.getByRole('button', { name: 'Actions for Ali' }).textContent).toBe('Actions');
+  });
+
+  it('colours an action by its tone, explains it with a title and starts a group on request', async () => {
+    render(
+      <RowActions
+        actions={[
+          {
+            id: 'approve',
+            label: 'Approve',
+            tone: 'success',
+            separatorBefore: true,
+            onSelect: () => {},
+          },
+          { id: 'hold', label: 'Hold', tone: 'warning', separatorBefore: true, onSelect: () => {} },
+          {
+            id: 'pay',
+            label: 'Pay',
+            tone: 'primary',
+            disabled: true,
+            title: 'Not approved yet',
+            onSelect: () => {},
+          },
+        ]}
+      />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Actions' }));
+    expect(await screen.findByRole('menuitem', { name: 'Approve' })).toHaveClass('text-success');
+    expect(screen.getByRole('menuitem', { name: 'Hold' })).toHaveClass('text-warning');
+    expect(screen.getByRole('menuitem', { name: 'Pay' })).toHaveClass('text-primary-text');
+    expect(screen.getByRole('menuitem', { name: 'Pay' })).toHaveAttribute(
+      'title',
+      'Not approved yet',
+    );
+    expect(screen.getAllByRole('separator')).toHaveLength(1);
+  });
+
+  it('reports when the menu opens and closes', async () => {
+    const onOpenChange = vi.fn();
+    render(<RowActions actions={actions()} onOpenChange={onOpenChange} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Actions' }));
+    await screen.findByRole('menu');
+    expect(onOpenChange.mock.calls.at(-1)?.[0]).toBe(true);
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(onOpenChange.mock.calls.at(-1)?.[0]).toBe(false));
+  });
+
   it('renders nothing without actions', () => {
     const { container } = render(<RowActions actions={[]} />);
     expect(container).toBeEmptyDOMElement();
@@ -96,6 +145,79 @@ describe('actionsColumn', () => {
   });
 });
 
+describe('RowActions primary action', () => {
+  it('shows a destructive primary action in the danger colour', () => {
+    render(
+      <RowActions
+        actions={[]}
+        primary={{
+          id: 'delete',
+          label: 'Delete',
+          destructive: true,
+          title: 'Remove it',
+          onSelect: () => {},
+        }}
+      />,
+    );
+    const button = screen.getByRole('button', { name: 'Delete' });
+    expect(button).toHaveClass('text-danger');
+    expect(button).toHaveAttribute('title', 'Remove it');
+    expect(screen.queryByRole('button', { name: 'Actions' })).not.toBeInTheDocument();
+  });
+});
+
+describe('RowActions links', () => {
+  it.each([
+    ['en', 'Actions', 'Open statement'],
+    ['ar', 'إجراءات', 'فتح الكشف'],
+  ] as const)('renders an action as a real link in the menu (%s)', async (locale, menu, label) => {
+    renderWithLocale(
+      <RowActions
+        actions={[{ id: 'open', label, icon: <svg data-testid="i" />, link: <a href="#s" /> }]}
+      />,
+      { locale },
+    );
+    await userEvent.click(screen.getByRole('button', { name: menu }));
+    const link = await screen.findByRole('menuitem', { name: label });
+    expect(link.tagName).toBe('A');
+    expect(link).toHaveAttribute('href', '#s');
+    expect(screen.getByTestId('i').parentElement).toHaveClass('contents');
+    await expectNoA11yViolations();
+  });
+
+  it('follows a link in the menu from the keyboard', async () => {
+    const onFollow = vi.fn();
+    render(
+      <RowActions
+        actions={[{ id: 'open', label: 'Open', link: <a href="#s" onClick={onFollow} /> }]}
+      />,
+    );
+    screen.getByRole('button', { name: 'Actions' }).focus();
+    await userEvent.keyboard('{Enter}');
+    await waitFor(() => expect(screen.getByRole('menuitem', { name: 'Open' })).toHaveFocus());
+    await userEvent.keyboard('{Enter}');
+    expect(onFollow).toHaveBeenCalledOnce();
+  });
+
+  it('renders the primary action as a link, and a disabled one without its link', async () => {
+    const open = { id: 'open', label: 'Open', link: <a href="#s" /> };
+    const { rerender } = render(<RowActions primary={open} actions={[]} />);
+    expect(screen.getByRole('link', { name: 'Open' })).toHaveAttribute('href', '#s');
+    rerender(
+      <RowActions
+        primary={{ ...open, disabled: true }}
+        actions={[{ ...open, label: 'Print', disabled: true }]}
+      />,
+    );
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Open' })).toBeDisabled();
+    await userEvent.click(screen.getByRole('button', { name: 'Actions' }));
+    const item = await screen.findByRole('menuitem', { name: 'Print' });
+    expect(item.tagName).not.toBe('A');
+    expect(item).toHaveAttribute('aria-disabled', 'true');
+  });
+});
+
 describe('RowActions look', () => {
   it('draws the 32px secondary "Actions" button with a chevron that tints while open', () => {
     renderWithLocale(<RowActions actions={actions()} />);
@@ -118,6 +240,7 @@ describe('RowActions look', () => {
     );
     await userEvent.click(screen.getByRole('button', { name: 'View' }));
     expect(onView).toHaveBeenCalledOnce();
+    expect(screen.getByRole('button', { name: 'View' })).not.toHaveClass('text-danger');
     expect(screen.getByRole('button', { name: 'إجراءات' })).toBeInTheDocument();
   });
 });

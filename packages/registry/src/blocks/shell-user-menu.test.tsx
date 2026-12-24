@@ -71,7 +71,9 @@ describe('ShellUserMenu', () => {
         onSignOut={onSignOut}
       />,
     );
-    const chip = screen.getByRole('button', { name: 'Account menu for Layla Hassan' });
+    const chip = screen.getByRole('button', {
+      name: 'Account menu for Layla Hassan Operations manager',
+    });
     expect(chip).toHaveAttribute('data-slot', 'topbar-account');
     await userEvent.click(chip);
     expect(await screen.findByRole('menuitem', { name: 'Profile' })).toBeInTheDocument();

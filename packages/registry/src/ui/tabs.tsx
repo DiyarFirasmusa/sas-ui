@@ -28,7 +28,7 @@ const tabsTriggerVariants = variants(
     'hover:text-text-primary data-[active]:text-text-primary',
     'focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--surface),inset_0_0_0_4px_var(--primary-highlight)]',
     'data-[disabled]:pointer-events-none data-[disabled]:text-text-inactive',
-    "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+    "[--icon-size:var(--tab-icon,1rem)] [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-(--tab-icon,1rem)",
   ],
   {
     variants: {
@@ -91,9 +91,17 @@ function TabsList({ className, ...props }: TabsPrimitive.List.Props) {
 type TabsTriggerProps = TabsPrimitive.Tab.Props & {
   /** Optional count pill after the label. */
   count?: ReactNode;
+  /** `active` tints the count of the current tab only and keeps the others grey. Default `brand`. */
+  countTone?: 'brand' | 'active';
 };
 
-function TabsTrigger({ className, children, count, ...props }: TabsTriggerProps) {
+function TabsTrigger({
+  className,
+  children,
+  count,
+  countTone = 'brand',
+  ...props
+}: TabsTriggerProps) {
   const variant = useContext(TabsVariantContext);
   return (
     <TabsPrimitive.Tab
@@ -105,7 +113,12 @@ function TabsTrigger({ className, children, count, ...props }: TabsTriggerProps)
       {count === undefined || count === null ? null : (
         <span
           data-slot="tabs-count"
-          className="rounded-pill bg-primary-light text-caption-strong text-primary-text group-data-[active]/tab:bg-surface inline-flex h-[18px] min-w-[18px] items-center justify-center px-1.5 tabular-nums"
+          className={cn(
+            'inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-pill px-1.5 text-caption-strong tabular-nums',
+            countTone === 'active'
+              ? 'bg-tag-neutral-container text-tag-neutral group-data-[active]/tab:bg-primary-light group-data-[active]/tab:text-primary-text'
+              : 'bg-primary-light text-primary-text group-data-[active]/tab:bg-surface',
+          )}
         >
           {count}
         </span>

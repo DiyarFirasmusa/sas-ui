@@ -23,10 +23,12 @@ import {
   addYears,
   createDate,
   dateStyleFormat,
+  dateStyleOptions,
   daysInMonth,
   parseISODate,
   resolveIntlLocale,
   toISODate,
+  withoutDirectionMarks,
   type DateFormatOptions,
   type DateStyle,
   type WeekStart,
@@ -317,7 +319,11 @@ export function formatCalendarDate(
   system: CalendarSystem,
   { dateStyle = 'long', ...options }: CalendarFormatOptions = {},
 ): string {
-  return formatterFor(system, options, dateStyleFormat(dateStyle)).format(noonUTC(iso));
+  return withoutDirectionMarks(
+    formatterFor(system, dateStyleOptions(options, dateStyle), dateStyleFormat(dateStyle)).format(
+      noonUTC(iso),
+    ),
+  );
 }
 
 /** With the weekday: the accessible name of a day. */
@@ -358,9 +364,12 @@ export function formatCalendarDateRange(
     return formatCalendarDate(from, system, { ...options, dateStyle });
   }
   const [start, end] = from <= to ? [from, to] : [to, from];
-  return formatterFor(system, options, dateStyleFormat(dateStyle)).formatRange(
-    noonUTC(start),
-    noonUTC(end),
+  return withoutDirectionMarks(
+    formatterFor(
+      system,
+      dateStyleOptions(options, dateStyle),
+      dateStyleFormat(dateStyle),
+    ).formatRange(noonUTC(start), noonUTC(end)),
   );
 }
 

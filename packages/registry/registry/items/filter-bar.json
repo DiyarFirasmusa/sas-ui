@@ -3,7 +3,7 @@
   "type": "ui",
   "category": "data",
   "title": "Filter bar",
-  "description": "Backend-driven filters: search box, grouped filters popover or 400px drawer, active chips with remove and clear all, and a count badge. Optional single-row layout with dropdown and toggle chips.",
+  "description": "Backend-driven filters: search box, grouped filters popover or 400px drawer with a live result count, active chips with remove and clear all, and a count badge. Optional single-row layout with dropdown and toggle chips.",
   "files": [
     "ui/filter-bar.tsx",
     "ui/filter-bar-chip.tsx",

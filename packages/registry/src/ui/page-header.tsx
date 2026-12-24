@@ -65,14 +65,14 @@ function PageHeader({
       data-slot="page-header"
       data-sticky={sticky ? '' : undefined}
       className={cn(
-        'flex flex-wrap items-center justify-between gap-card',
+        'flex flex-wrap items-center justify-between gap-(--page-header-gap,24px)',
         sticky &&
           'sticky top-0 z-10 border-b border-stroke bg-background/95 py-row backdrop-blur-sm',
         className,
       )}
       {...props}
     >
-      <div className="gap-inline flex min-w-0 flex-1 items-center">
+      <div className="gap-inline flex min-w-0 flex-[1_1_15rem] items-center">
         {back ? <span className="shrink-0">{back}</span> : null}
         <div className="flex min-w-0 flex-col gap-0.5">
           {breadcrumb}
@@ -80,11 +80,13 @@ function PageHeader({
             <h1 className="text-heading-lg text-text-primary">{title}</h1>
             {badge}
           </div>
-          {subtitle ? <p className="text-b2 text-text-secondary">{subtitle}</p> : null}
+          {subtitle ? <p className="text-page-subtitle text-text-secondary">{subtitle}</p> : null}
         </div>
       </div>
       {actions ? (
-        <div className="gap-inline flex min-w-0 flex-wrap items-center">{actions}</div>
+        <div className="flex min-w-0 flex-wrap items-center gap-(--page-actions-gap,12px)">
+          {actions}
+        </div>
       ) : null}
     </header>
   );

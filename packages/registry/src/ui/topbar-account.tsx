@@ -10,7 +10,6 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { ChevronDownIcon } from '@/components/ui/icons';
 import { topbarChip } from '@/components/ui/topbar';
-import { fillTemplate } from '@/lib/format-message';
 import { useLabels, type Messages } from '@/lib/locale';
 import { cn } from '@/lib/utils';
 
@@ -28,7 +27,10 @@ interface TopbarAccountProps {
   avatarSrc?: string;
   /** Menu entries: `DropdownMenuItem`s and separators. */
   children: ReactNode;
+  /** Replaces the button's name; keep the visible name and role in it. */
   label?: string;
+  /** Borderless trigger with a round avatar, beside `quiet` icon buttons. */
+  quiet?: boolean;
   className?: string;
 }
 
@@ -44,37 +46,64 @@ function TopbarAccount({
   avatarSrc,
   children,
   label,
+  quiet = false,
   className,
 }: TopbarAccountProps) {
   const labels = useLabels(messages);
+  const [before = '', after = ''] = labels.accountOf.split('{name}');
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
         data-slot="topbar-account"
-        aria-label={label ?? fillTemplate(labels.accountOf, { name })}
-        className={cn(topbarChip('account'), 'min-w-0 text-start', className)}
+        aria-label={label}
+        className={cn(
+          topbarChip(quiet ? 'quiet-account' : 'account'),
+          'min-w-0 text-start',
+          className,
+        )}
       >
-        <Avatar name={name} src={avatarSrc} size="sm" className="rounded-md" />
+        <span aria-hidden="true" className="contents">
+          <Avatar
+            name={name}
+            src={avatarSrc}
+            size="sm"
+            className={quiet ? 'size-9' : 'rounded-md'}
+          />
+        </span>
+        <span className="sr-only">{before}</span>{' '}
         <span className="flex min-w-0 flex-col leading-tight max-md:sr-only">
-          <span dir="auto" className="text-button-2 truncate">
+          <span
+            dir="auto"
+            className="text-button-2 truncate [text-align:-webkit-match-parent] supports-[text-align:match-parent]:[text-align:match-parent]"
+          >
             {name}
-          </span>
+          </span>{' '}
           {role ? (
-            <span dir="auto" className="text-b3 text-text-secondary truncate">
+            <span
+              dir="auto"
+              className="text-b3 text-text-secondary truncate [text-align:-webkit-match-parent] supports-[text-align:match-parent]:[text-align:match-parent]"
+            >
               {role}
             </span>
           ) : null}
         </span>
+        {after ? <span className="sr-only">{after}</span> : null}
         <ChevronDownIcon className="text-text-secondary max-md:hidden" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-64">
         <DropdownMenuGroup>
           <DropdownMenuLabel className="px-inline py-field flex flex-col gap-1">
-            <span dir="auto" className="text-h4 text-text-primary">
+            <span
+              dir="auto"
+              className="text-h4 text-text-primary [text-align:-webkit-match-parent] supports-[text-align:match-parent]:[text-align:match-parent]"
+            >
               {name}
             </span>
             {(detail ?? role) ? (
-              <span dir="auto" className="text-b3 text-text-secondary">
+              <span
+                dir="auto"
+                className="text-b3 text-text-secondary [text-align:-webkit-match-parent] supports-[text-align:match-parent]:[text-align:match-parent]"
+              >
                 {detail ?? role}
               </span>
             ) : null}

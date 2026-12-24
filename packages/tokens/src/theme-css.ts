@@ -6,7 +6,7 @@ import { ALIAS_TOKENS, CORE_TOKEN_NAMES } from './token-names.ts';
  * variable, so switching preset or theme never needs a rebuild.
  */
 export function themeColorBlock(): string {
-  const names = [...CORE_TOKEN_NAMES, ...Object.keys(ALIAS_TOKENS)];
+  const names = [...CORE_TOKEN_NAMES, 'text-placeholder', ...Object.keys(ALIAS_TOKENS)];
   const lines = names.map((name) => `  --color-${name}: var(--${name});`);
   return `@theme inline {\n${lines.join('\n')}\n}\n`;
 }

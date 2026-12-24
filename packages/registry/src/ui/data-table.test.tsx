@@ -239,6 +239,31 @@ describe('DataTable selection', () => {
     expect(screen.queryAllByRole('checkbox', { checked: true })).toHaveLength(0);
   });
 
+  it('puts the checkbox column at the end without a header checkbox when asked', () => {
+    renderWithLocale(
+      <DataTable
+        columns={columns}
+        data={people}
+        getRowId={(person) => person.id}
+        state={{ status: 'success' }}
+        selectable
+        selectColumn="end"
+        selectAll={false}
+        stickyFirstColumn
+      />,
+      { locale: 'ar' },
+    );
+    const headers = screen.getAllByRole('columnheader');
+    expect(headers.at(-1)).toHaveTextContent('التحديد');
+    expect(within(headers[0]?.closest('tr') ?? document.body).queryByRole('checkbox')).toBeNull();
+    expect(
+      within(bodyRows()[0] ?? document.body)
+        .getAllByRole('cell')
+        .at(-1),
+    ).toContainElement(screen.getAllByRole('checkbox')[0] ?? null);
+    expect(headers[0]).not.toHaveClass('start-12');
+  });
+
   it('names row checkboxes from getRowLabel', () => {
     setup({ selectable: true, getRowLabel: (person) => person.name });
     expect(screen.getByRole('checkbox', { name: 'Select Sara' })).toBeInTheDocument();
@@ -361,6 +386,66 @@ describe('DataTable columns', () => {
   });
 });
 
+describe('DataTable rows', () => {
+  it('adds classes to the rows the caller picks', () => {
+    setup({ rowClassName: (person) => (person.id === 'p2' ? 'opacity-50' : undefined) });
+    expect(bodyRows().map((row) => row.classList.contains('opacity-50'))).toEqual([
+      false,
+      true,
+      false,
+    ]);
+  });
+
+  it('tints the highlighted row and scrolls it into view once', () => {
+    const scrollIntoView = vi.fn();
+    const original = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = scrollIntoView;
+    try {
+      const { rerender } = setup({ highlightedRowId: 'p3' });
+      const props = {
+        columns,
+        data: people,
+        getRowId: (person: Person) => person.id,
+        state: { status: 'success' } as const,
+      };
+      expect(bodyRows()[2]).toHaveAttribute('data-highlighted');
+      expect(bodyRows()[0]).not.toHaveAttribute('data-highlighted');
+      rerender(<DataTable {...props} highlightedRowId="p3" />);
+      expect(scrollIntoView).toHaveBeenCalledOnce();
+      expect(scrollIntoView).toHaveBeenCalledWith({ block: 'nearest' });
+      rerender(<DataTable {...props} highlightedRowId={null} />);
+      expect(bodyRows()[2]).not.toHaveAttribute('data-highlighted');
+    } finally {
+      Element.prototype.scrollIntoView = original;
+    }
+  });
+
+  it('shows as many placeholder rows as asked', () => {
+    const { container } = setup({ state: { status: 'loading' }, data: [], skeletonRows: 3 });
+    expect(container.querySelectorAll('[data-slot="data-table-skeleton-row"]')).toHaveLength(3);
+  });
+
+  it('keeps the title actions beside the title, and shows them without one', () => {
+    const { rerender } = setup({
+      title: 'Staff',
+      titleActions: <button type="button">Add</button>,
+    });
+    const heading = screen.getByRole('heading', { name: 'Staff' });
+    expect(heading.parentElement).toContainElement(screen.getByRole('button', { name: 'Add' }));
+    rerender(
+      <DataTable
+        columns={columns}
+        data={people}
+        getRowId={(person) => person.id}
+        state={{ status: 'success' }}
+        titleActions={<button type="button">Add</button>}
+      />,
+    );
+    expect(screen.queryByRole('heading')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Add' })).toBeInTheDocument();
+  });
+});
+
 describe('DataTable row actions and clicks', () => {
   it('opens a per-row menu without triggering the row click', async () => {
     const onRowClick = vi.fn();
@@ -387,6 +472,31 @@ describe('DataTable row actions and clicks', () => {
     setup({ onRowClick, selectable: true });
     await userEvent.click(screen.getByRole('checkbox', { name: 'Select row 1' }));
     expect(onRowClick).not.toHaveBeenCalled();
+  });
+
+  it('leaves a click on a label or on an element marked data-no-row-click to that element', async () => {
+    const onRowClick = vi.fn();
+    setup({
+      onRowClick,
+      columns: [
+        { accessorKey: 'name', header: 'Name' },
+        {
+          id: 'note',
+          header: 'Note',
+          cell: ({ row }) => (
+            <>
+              <label>Pick {row.original.name}</label>
+              <span data-no-row-click="">Copy {row.original.name}</span>
+            </>
+          ),
+        },
+      ],
+    });
+    await userEvent.click(screen.getByText('Pick Ali'));
+    await userEvent.click(screen.getByText('Copy Ali'));
+    expect(onRowClick).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole('cell', { name: 'Ali' }));
+    expect(onRowClick).toHaveBeenCalledOnce();
   });
 
   it('makes rows focusable only when they are clickable', () => {

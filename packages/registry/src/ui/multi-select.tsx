@@ -262,7 +262,7 @@ function MultiSelect({
                         : undefined
                     }
                     data-slot="multi-select-input"
-                    className="text-control-input text-text-primary placeholder:text-text-muted h-7 min-w-16 flex-1 bg-transparent outline-none disabled:cursor-not-allowed"
+                    className="text-control-input text-text-primary placeholder:text-text-placeholder h-7 min-w-16 flex-1 bg-transparent outline-none disabled:cursor-not-allowed"
                   />
                 </ComboboxPrimitive.Chips>
               );
