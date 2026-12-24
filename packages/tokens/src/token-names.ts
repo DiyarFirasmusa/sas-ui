@@ -251,6 +251,17 @@ export interface Geometry {
   /** Section title: gap before the action, and the colour of the `gold` accent. */
   sectionTitleGap?: string;
   sectionGold?: string;
+  /** Sidebar links that are not the current page: colour (default the sidebar's text) and weight (default 600). */
+  navItemColor?: string;
+  navItemWeight?: string;
+  /** Count pill of a sidebar link, and the same pill on the current page. Default the primary colours. */
+  navBadge?: string;
+  navBadgeForeground?: string;
+  navBadgeActive?: string;
+  navBadgeActiveForeground?: string;
+  /** Unread count on the notifications button. Default the danger colours. */
+  unreadBadge?: string;
+  unreadBadgeForeground?: string;
 }
 
 /**
@@ -287,10 +298,29 @@ export const OPTIONAL_GEOMETRY = {
   pageActionsGap: ['page-actions-gap', '12px'],
   sectionTitleGap: ['section-title-gap', '16px'],
   sectionGold: ['section-gold', 'initial'],
+  navItemColor: ['nav-item', 'initial'],
+  navItemWeight: ['nav-item-weight', '600'],
+  navBadge: ['nav-badge', 'initial'],
+  navBadgeForeground: ['nav-badge-foreground', 'initial'],
+  navBadgeActive: ['nav-badge-active', 'initial'],
+  navBadgeActiveForeground: ['nav-badge-active-foreground', 'initial'],
+  unreadBadge: ['unread-badge', 'initial'],
+  unreadBadgeForeground: ['unread-badge-foreground', 'initial'],
 } as const satisfies Partial<Record<keyof Geometry, readonly [string, string]>>;
 
 /** Optional geometry that may name a colour token; written for dark too, so it resolves there. */
-export const COLOUR_GEOMETRY = ['fieldHoverBorder', 'rowMenuIconColor', 'sectionGold'] as const;
+export const COLOUR_GEOMETRY = [
+  'fieldHoverBorder',
+  'rowMenuIconColor',
+  'sectionGold',
+  'navItemColor',
+  'navBadge',
+  'navBadgeForeground',
+  'navBadgeActive',
+  'navBadgeActiveForeground',
+  'unreadBadge',
+  'unreadBadgeForeground',
+] as const;
 
 export const DEFAULT_GEOMETRY: Geometry = {
   controlHeight: '44px',
@@ -343,6 +373,14 @@ export const ERP_CORE_GEOMETRY: Geometry = {
   pageActionsGap: '8px',
   sectionTitleGap: '12px',
   sectionGold: 'var(--gold)',
+  navItemColor: 'var(--sidebar-muted-foreground)',
+  navItemWeight: '400',
+  navBadge: 'var(--gold)',
+  navBadgeForeground: 'var(--gold-foreground)',
+  navBadgeActive: 'var(--sidebar)',
+  navBadgeActiveForeground: 'var(--sidebar-foreground)',
+  unreadBadge: 'var(--primary)',
+  unreadBadgeForeground: 'var(--primary-foreground)',
 };
 
 export interface Preset {

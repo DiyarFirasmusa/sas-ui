@@ -30,11 +30,7 @@ const group: NavItem = {
 describe('sidebar nav rows', () => {
   it('draws a count pill that caps at 99+ and hides at zero', () => {
     const { rerender } = render(<CountBadge count={120} />);
-    expect(screen.getByText('99+')).toHaveClass(
-      'bg-primary',
-      'text-primary-foreground',
-      'rounded-pill',
-    );
+    expect(screen.getByText('99+')).toHaveClass('bg-(--nav-badge,var(--primary))', 'rounded-pill');
     rerender(<CountBadge count={0} />);
     expect(document.querySelector('[data-slot="sidebar-badge"]')).toBeNull();
   });

@@ -200,7 +200,7 @@ function NotificationsMenu<TItem extends NotificationItem = NotificationItem>({
           <span
             aria-hidden="true"
             data-slot="notifications-count"
-            className="rounded-pill bg-danger-solid text-danger-foreground pointer-events-none absolute end-0.5 top-0.5 inline-flex h-4 min-w-4 items-center justify-center px-[3px] text-[9px] leading-4 font-semibold tabular-nums"
+            className="rounded-pill pointer-events-none absolute end-0.5 top-0.5 inline-flex h-4 min-w-4 items-center justify-center bg-(--unread-badge,var(--danger-solid)) px-[3px] text-[9px] leading-4 font-semibold text-(color:--unread-badge-foreground,var(--danger-foreground)) tabular-nums"
           >
             <bdi dir="ltr">{shown}</bdi>
           </span>

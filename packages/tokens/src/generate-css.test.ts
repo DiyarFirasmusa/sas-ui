@@ -95,6 +95,9 @@ describe('optional geometry', () => {
       '--type-page-subtitle: 400 13px / 20px var(--font-sans);',
       '--page-header-gap: 24px;',
       '--section-gold: initial;',
+      '--nav-item: initial;',
+      '--nav-item-weight: 600;',
+      '--nav-badge: initial;',
       '--text-placeholder: var(--text-muted);',
     ]) {
       expect(css(name)).toContain(line);
@@ -115,6 +118,8 @@ describe('optional geometry', () => {
       '--menu-p: 12px;',
       '--type-page-subtitle: 400 14px / 22px var(--font-sans);',
       '--page-header-gap: 16px;',
+      '--nav-item: var(--sidebar-muted-foreground);',
+      '--nav-item-weight: 400;',
       '--text-placeholder: #6b7482;',
     ]) {
       expect(css(name)).toContain(line);
@@ -126,6 +131,7 @@ describe('optional geometry', () => {
     expect(dark).toContain('--field-hover-border: var(--text-muted);');
     expect(dark).toContain('--row-menu-icon: var(--text-secondary);');
     expect(dark).toContain('--section-gold: var(--gold);');
+    expect(dark).toContain('--nav-badge: var(--gold);');
     expect(dark).toContain('--text-placeholder: var(--text-muted);');
     expect(dark).not.toContain('--menu-item-h');
   });

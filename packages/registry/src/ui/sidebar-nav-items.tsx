@@ -39,7 +39,7 @@ const HOVER = 'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground';
 const ROW = `flex min-w-0 items-center border border-transparent transition-colors ${FOCUS_RING}`;
 /** Row: 40px, flat, the current page takes the selected pill. */
 const FLAT_ROW = `${ROW} h-10 gap-3 rounded-md px-3 text-start`;
-const FLAT_IDLE = `text-h5 text-sidebar-foreground ${HOVER}`;
+const FLAT_IDLE = `text-h5 [font-weight:var(--nav-item-weight,600)]! text-(color:--nav-item,var(--sidebar-foreground)) ${HOVER}`;
 const FLAT_ACTIVE = 'text-h5 bg-sidebar-selected text-sidebar-selected-foreground';
 const DISABLED = 'pointer-events-none opacity-50';
 
@@ -54,7 +54,7 @@ function CountBadge({ count }: { count: number }) {
   return (
     <span
       data-slot="sidebar-badge"
-      className="rounded-pill bg-primary text-label text-primary-foreground inline-flex min-w-5 shrink-0 items-center justify-center px-1.5 tabular-nums"
+      className="rounded-pill text-label inline-flex min-w-5 shrink-0 items-center justify-center bg-(--nav-badge,var(--primary)) px-1.5 text-(color:--nav-badge-foreground,var(--primary-foreground)) tabular-nums in-aria-[current]:bg-(--nav-badge-active,var(--nav-badge,var(--primary))) in-aria-[current]:text-(color:--nav-badge-active-foreground,var(--nav-badge-foreground,var(--primary-foreground)))"
     >
       {formatBadge(count)}
     </span>

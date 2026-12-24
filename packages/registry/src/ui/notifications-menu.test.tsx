@@ -56,7 +56,7 @@ describe('NotificationsMenu', () => {
   it('floats the count as a danger badge on the icon button', () => {
     menu();
     expect(document.querySelector('[data-slot="notifications-count"]')).toHaveClass(
-      'bg-danger-solid',
+      'bg-(--unread-badge,var(--danger-solid))',
       'absolute',
     );
   });
