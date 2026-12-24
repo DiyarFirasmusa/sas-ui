@@ -185,6 +185,20 @@ describe('RowActions links', () => {
     await expectNoA11yViolations();
   });
 
+  it('follows a link in the menu from the keyboard', async () => {
+    const onFollow = vi.fn();
+    render(
+      <RowActions
+        actions={[{ id: 'open', label: 'Open', link: <a href="#s" onClick={onFollow} /> }]}
+      />,
+    );
+    screen.getByRole('button', { name: 'Actions' }).focus();
+    await userEvent.keyboard('{Enter}');
+    await waitFor(() => expect(screen.getByRole('menuitem', { name: 'Open' })).toHaveFocus());
+    await userEvent.keyboard('{Enter}');
+    expect(onFollow).toHaveBeenCalledOnce();
+  });
+
   it('renders the primary action as a link, and a disabled one without its link', async () => {
     const open = { id: 'open', label: 'Open', link: <a href="#s" /> };
     const { rerender } = render(<RowActions primary={open} actions={[]} />);
