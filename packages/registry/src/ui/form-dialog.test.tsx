@@ -238,3 +238,18 @@ describe('FormDialog look', () => {
     );
   });
 });
+
+describe('FormDialog close button', () => {
+  it('is off by default and closes the dialog when asked for', async () => {
+    const { unmount } = renderWithLocale(<Harness />);
+    await screen.findByRole('dialog');
+    expect(screen.queryByRole('button', { name: 'Close' })).not.toBeInTheDocument();
+    unmount();
+    renderWithLocale(<Harness showCloseButton />);
+    await screen.findByRole('dialog');
+    await userEvent.click(screen.getByRole('button', { name: 'Close' }));
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+  });
+});

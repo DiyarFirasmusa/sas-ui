@@ -82,3 +82,19 @@ describe('DialogHeading', () => {
     expect(document.querySelector('[data-slot="dialog-icon"]')).toHaveClass('text-success');
   });
 });
+
+describe('DialogHeading tile layout', () => {
+  it('puts a tinted 40px tile beside the title', async () => {
+    render(
+      <Open>
+        <DialogHeading title="Saved" icon={<svg />} iconTone="danger" iconLayout="tile" />
+      </Open>,
+    );
+    await screen.findByRole('dialog');
+    expect(document.querySelector('[data-slot="dialog-header"]')).toHaveClass('flex-row');
+    expect(document.querySelector('[data-slot="dialog-icon-tile"]')).toHaveClass(
+      'size-10',
+      'bg-danger-container',
+    );
+  });
+});

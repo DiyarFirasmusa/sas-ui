@@ -78,8 +78,9 @@ interface StatCardProps
   /**
    * `metric` is the compact tile for a row of figures that differ by colour: the
    * label above a smaller figure in `valueTone`, with a bare icon in `iconTone`.
+   * `leading` puts the icon tile at the start and a semibold label above a 24px figure.
    */
-  variant?: 'default' | 'metric';
+  variant?: 'default' | 'metric' | 'leading';
   /** Colour of the figure. Default `default`, for a `metric` the amber `warning`. */
   valueTone?: StatTextTone;
   /** Colour of the bare icon of a `metric`. */
@@ -168,6 +169,7 @@ function StatCard({
 }: StatCardProps) {
   const labels = useLabels(messages);
   const metric = variant === 'metric';
+  const leading = variant === 'leading';
   const shown = value === undefined || value === null || value === '' ? emptyValue : value;
   const plain = typeof shown === 'string' || typeof shown === 'number';
   // A long amount gets a smaller type and may wrap; it is never cut, because in
@@ -178,7 +180,7 @@ function StatCard({
       ? 'text-h4'
       : length > 12
         ? 'text-h3'
-        : metric || length > 8
+        : metric || leading || length > 8
           ? 'text-h2'
           : 'text-kpi';
   const tileRoom =
@@ -190,14 +192,14 @@ function StatCard({
           ? '@max-[11.5rem]:hidden'
           : '@max-[8rem]:hidden';
   const figureLine = loading ? (
-    <Skeleton className={metric ? 'my-0.5 h-7 w-20' : 'my-1 h-8 w-28'} />
+    <Skeleton className={metric || leading ? 'my-0.5 h-7 w-20' : 'my-1 h-8 w-28'} />
   ) : (
     <span
       data-slot="stat-card-value"
       data-tone={valueTone}
       className={cn(
         'flex items-center tabular-nums',
-        metric ? 'min-h-8' : 'min-h-10',
+        metric || leading ? 'min-h-8' : 'min-h-10',
         figureSize,
         TEXT_TONE_CLASS[valueTone],
       )}
@@ -208,7 +210,14 @@ function StatCard({
     </span>
   );
   const labelLine = (
-    <span className={cn('block text-text-secondary', metric ? 'text-b3' : 'text-b2')}>{label}</span>
+    <span
+      className={cn(
+        'block text-text-secondary',
+        metric ? 'text-b3' : leading ? 'text-label' : 'text-b2',
+      )}
+    >
+      {label}
+    </span>
   );
   const iconSlot = icon ? (
     <span
@@ -218,7 +227,7 @@ function StatCard({
       className={
         metric
           ? cn('inline-flex shrink-0 [&>svg]:size-5', TEXT_TONE_CLASS[iconTone])
-          : cn(tileVariants({ tone }), tileRoom)
+          : cn(tileVariants({ tone }), leading && 'rounded-lg', tileRoom)
       }
     >
       {icon}
@@ -229,10 +238,10 @@ function StatCard({
     <span
       className={cn('flex justify-between gap-inline', metric ? 'items-center' : 'items-start')}
     >
-      {metric ? iconSlot : null}
+      {metric || leading ? iconSlot : null}
       <span className={cn('flex min-w-0 flex-1 flex-col', metric ? 'gap-1.5' : 'gap-field')}>
-        {metric ? labelLine : figureLine}
-        {metric ? figureLine : labelLine}
+        {metric || leading ? labelLine : figureLine}
+        {metric || leading ? figureLine : labelLine}
         {delta ? (
           loading ? (
             <Skeleton className="my-px h-4 w-20" />
@@ -254,7 +263,7 @@ function StatCard({
         ) : null}
         {loading ? <span role="status" aria-label={labels.loading} className="sr-only" /> : null}
       </span>
-      {metric ? null : iconSlot}
+      {metric || leading ? null : iconSlot}
     </span>
   );
 

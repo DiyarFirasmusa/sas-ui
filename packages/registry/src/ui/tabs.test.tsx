@@ -127,3 +127,28 @@ describe('Tabs count', () => {
     expect(document.querySelectorAll('[data-slot=tabs-count]')).toHaveLength(1);
   });
 });
+
+describe('TabsTrigger countTone', () => {
+  it('tints only the active count with `active`', () => {
+    render(
+      <Tabs defaultValue="a" variant="underline">
+        <TabsList aria-label="Requests">
+          <TabsTrigger value="a" count={3} countTone="active">
+            Open
+          </TabsTrigger>
+          <TabsTrigger value="b" count={7}>
+            Closed
+          </TabsTrigger>
+        </TabsList>
+      </Tabs>,
+    );
+    expect(screen.getByText('3')).toHaveClass(
+      'bg-tag-neutral-container',
+      'group-data-[active]/tab:bg-primary-light',
+    );
+    expect(screen.getByText('7')).toHaveClass(
+      'bg-primary-light',
+      'group-data-[active]/tab:bg-surface',
+    );
+  });
+});

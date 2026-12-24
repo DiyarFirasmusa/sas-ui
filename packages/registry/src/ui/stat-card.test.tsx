@@ -216,3 +216,27 @@ describe('StatCard look', () => {
     expect(text.indexOf('12,480')).toBeLessThan(text.indexOf('Revenue'));
   });
 });
+
+describe('StatCard leading', () => {
+  it.each([
+    ['en', 'Revenue'],
+    ['ar', 'الإيرادات'],
+  ] as const)(
+    'puts the icon first and the label above a 24px figure (%s)',
+    async (locale, label) => {
+      const { container } = renderWithLocale(
+        <StatCard variant="leading" label={label} value="480" icon={<UserIcon />} />,
+        { locale },
+      );
+      const card = container.querySelector('[data-slot="stat-card"]');
+      const icon = container.querySelector('[data-slot="stat-card-icon"]');
+      expect(card?.firstElementChild?.firstElementChild).toBe(icon);
+      expect(icon).toHaveClass('rounded-lg', 'size-10');
+      expect(screen.getByText(label)).toHaveClass('text-label');
+      expect(container.querySelector('[data-slot="stat-card-value"]')).toHaveClass('text-h2');
+      const text = card?.textContent ?? '';
+      expect(text.indexOf(label)).toBeLessThan(text.indexOf('480'));
+      await expectNoA11yViolations();
+    },
+  );
+});

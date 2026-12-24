@@ -60,6 +60,8 @@ interface FormDialogProps {
   icon?: ReactNode;
   iconTone?: DialogIconTone;
   iconLayout?: DialogIconLayout;
+  /** Adds the close button at the top end corner. Default false. */
+  showCloseButton?: boolean;
   /** The form fields. */
   children: ReactNode;
   /**
@@ -105,6 +107,7 @@ function FormDialog({
   icon,
   iconTone,
   iconLayout,
+  showCloseButton = false,
   children,
   onSubmit,
   isSubmitting = false,
@@ -177,7 +180,7 @@ function FormDialog({
         actionsRef={actions}
       >
         {trigger ? <DialogTrigger render={trigger} /> : null}
-        <DialogContent showCloseButton={false} size={size} className={className}>
+        <DialogContent showCloseButton={showCloseButton} size={size} className={className}>
           <form
             id={formId}
             data-slot="form-dialog-form"
@@ -200,6 +203,7 @@ function FormDialog({
               icon={icon}
               iconTone={iconTone}
               iconLayout={iconLayout}
+              reserveClose={showCloseButton}
             />
             <DialogBody className="gap-row flex flex-col">
               {error ? <Alert variant="danger" description={error} /> : null}

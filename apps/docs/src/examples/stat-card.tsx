@@ -40,6 +40,24 @@ export const examples: Example[] = [
     ),
   },
   {
+    title: 'Leading',
+    description: 'The icon tile at the start and the label above a 24px figure.',
+    wide: true,
+    render: () => (
+      <StatGrid columns={2}>
+        <StatCard variant="leading" label="Employees" value="1,204" icon={<UserIcon />} />
+        <StatCard
+          variant="leading"
+          label="Waiting for approval"
+          value={7}
+          icon={<ClockIcon />}
+          tone="warning"
+          caption="3 since yesterday"
+        />
+      </StatGrid>
+    ),
+  },
+  {
     title: 'Metric',
     description: 'A compact row of figures that differ by colour, with an optional caption.',
     wide: true,
