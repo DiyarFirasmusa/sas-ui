@@ -111,7 +111,7 @@ function TopbarLanguageMenu({
     <button
       type="button"
       data-slot="topbar-language"
-      aria-label={labels.language}
+      aria-label={`${labels.language}: ${names[locale]}`}
       lang={locale}
       onClick={() => {
         onLocaleChange(other);

@@ -129,7 +129,7 @@ describe('Shell01', () => {
     const banner = screen.getByRole('banner');
     await userEvent.click(within(banner).getByRole('button', { name: 'Dark' }));
     expect(onModeChange).toHaveBeenCalledWith('dark');
-    await userEvent.click(within(banner).getByRole('button', { name: 'Language' }));
+    await userEvent.click(within(banner).getByRole('button', { name: 'Language: English' }));
     expect(onLocaleChange).toHaveBeenCalledWith('ar');
   });
 

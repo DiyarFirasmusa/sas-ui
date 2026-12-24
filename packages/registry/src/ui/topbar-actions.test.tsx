@@ -45,7 +45,7 @@ describe('TopbarLanguageMenu', () => {
     renderWithLocale(<TopbarLanguageMenu locale="ar" onLocaleChange={onLocaleChange} />, {
       locale: 'ar',
     });
-    const button = screen.getByRole('button', { name: 'اللغة' });
+    const button = screen.getByRole('button', { name: 'اللغة: العربية' });
     expect(button).toHaveClass('h-9', 'rounded-md');
     await userEvent.click(button);
     expect(onLocaleChange).toHaveBeenCalledWith('en');
@@ -54,7 +54,7 @@ describe('TopbarLanguageMenu', () => {
   it('switches from English to Arabic', async () => {
     const onLocaleChange = vi.fn();
     renderWithLocale(<TopbarLanguageMenu locale="en" onLocaleChange={onLocaleChange} />);
-    await userEvent.click(screen.getByRole('button', { name: 'Language' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Language: English' }));
     expect(onLocaleChange).toHaveBeenCalledWith('ar');
   });
 
