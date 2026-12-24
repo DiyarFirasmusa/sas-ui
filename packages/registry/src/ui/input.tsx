@@ -7,6 +7,7 @@ export const controlClasses = [
   'bg-surface text-body text-text-primary',
   'transition-[border-color,box-shadow] duration-150 ease-[ease] motion-reduce:transition-none',
   'placeholder:text-text-muted',
+  'autofill:[-webkit-text-fill-color:var(--text-primary)] autofill:[caret-color:var(--text-primary)] autofill:[transition:background-color_9999s_ease-out_0s]',
   'outline-none focus-within:border-primary-highlight focus-within:shadow-[0_0_0_2px_var(--surface),0_0_0_4px_var(--primary-highlight)]',
   'aria-invalid:border-danger aria-invalid:focus-within:border-danger aria-invalid:focus-within:shadow-[0_0_0_2px_var(--surface),0_0_0_4px_var(--danger)]',
   'data-[invalid]:border-danger data-[invalid]:focus-within:border-danger data-[invalid]:focus-within:shadow-[0_0_0_2px_var(--surface),0_0_0_4px_var(--danger)]',

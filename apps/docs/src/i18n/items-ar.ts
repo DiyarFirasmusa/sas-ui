@@ -269,6 +269,11 @@ export const ITEMS_AR: Record<string, { title: string; description: string }> = 
     description:
       'نافذة حوار تحتضن نموذجاً بتذييل إرسال/إلغاء مترجم وحالة إرسال وحماية اختيارية من فقدان التغييرات.',
   },
+  'global-search': {
+    title: 'البحث الشامل',
+    description:
+      'مربع بحث للشريط العلوي يعرض نتائج النظام كله ضمن مجموعات، مع ⌘K / Ctrl+K ومفاتيح الأسهم وحالات التحميل والفراغ والخطأ. البحث نفسه يجريه التطبيق.',
+  },
   'form-errors': {
     title: 'أخطاء نموذج الخادم',
     description:

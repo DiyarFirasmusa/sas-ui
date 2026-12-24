@@ -31,9 +31,11 @@ All notable changes are recorded here. The format follows
 - `TabBar` exports its look (`tabBarTrackVariants`, `tabBarTabVariants`) for tabs that are links to other pages.
 - Date filters (`FilterBar`, `FilterBarChip`) have a month and a year list in the calendar.
 - `NotificationsMenu` takes `open` and `onOpenChange`, a `label` per notification (its kind or sender), a reason for an error, `hasMore` with `onLoadMore`, and `viewAllHref` with `renderLink` for a link to the page with all of them.
+- New `global-search`: the search box of the top bar with the results of the whole system in groups under it, ⌘K / Ctrl+K, arrow keys, and loading, empty and error texts. The app does the searching.
 
 ### Fixed
 
+- Inputs keep their own colours when the browser fills them in (a saved user name on a dark sign-in page).
 - Dark `danger-solid` (hr, inventory, accounts) is darker, so white text on destructive buttons passes AA.
 - `Steps`: upcoming steps use a readable text colour, and the scrolling row is reachable by keyboard when no step can be clicked.
 - Arabic filter chips keep a date in order ("من 2026-01-05"), and a range reads "من … إلى …".
