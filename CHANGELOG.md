@@ -17,7 +17,13 @@ All notable changes are recorded here. The format follows
 - `FilterBar` takes `onDraftChange`, called when the full form opens and on every edit in it, so `resultCount` can follow the edits.
 - `DialogHeading`, `FormDialog` and `ConfirmDialog` take `iconLayout="tile"` (a tinted tile beside the title); `FormDialog` takes `showCloseButton`.
 - `TabsTrigger` takes `countTone="active"`, `Toaster` takes `tinted`, `StatCard` has `variant="leading"`, `Button` has a `quiet` variant.
-- Preset geometry takes `controlIcon`, `dialogActions` and `switchThumb`; `ERP_CORE_GEOMETRY` is the set used by `hr` and `accounts`.
+- Preset geometry takes optional keys for icon sizes, extra small buttons, the field focus gap and hover border, menus, the row actions menu, the page header and the section title, plus `dialogActions` and `switchThumb`. `ERP_CORE_GEOMETRY` sets them for `hr` and `accounts`; the other presets keep their look.
+- New optional `text-placeholder` token, set by `hr` and `accounts`; it follows `text-muted` in the other presets.
+- `ApprovalStep` shows its `children` under the detail.
+- `RowActions`: an action, the `primary` one included, can be a `link` instead of an `onSelect`.
+- `DataTable` takes `titleCount` to replace or hide (`null`) the count beside the title, and `empty` takes an `icon`.
+- Multi-select and date-range filters take `staged`: in an inline chip the choices and the date presets wait for Apply.
+- `SectionTitle` takes `accent="none"` and `align="center"`.
 - New `search-select`: a button that opens a searchable list (single or multiple, client or server search, paging, clear).
 - `SelectTrigger` takes `onClear` and `canClear` for a clear button.
 - `NumberInput` passes `aria-describedby` and `aria-required` to its text box, so a field's hint and error reach screen readers.
