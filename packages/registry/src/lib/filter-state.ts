@@ -47,6 +47,7 @@ export type FilterDefinition =
       display?: 'list' | 'dropdown';
       searchable?: boolean;
       footer?: boolean;
+      staged?: boolean;
     })
   | (FilterBase & {
       type: 'boolean';
@@ -62,8 +63,9 @@ export type FilterDefinition =
       startLabel?: string;
       endLabel?: string;
       presets?: readonly FilterDatePreset[];
-      /** In an inline chip: keep the dates as a draft until Apply is pressed. */
+      /** In an inline chip: a draft until Apply is pressed; `staged` does so for presets and ticks too. */
       footer?: boolean;
+      staged?: boolean;
     });
 
 export type FilterValues = Record<string, unknown>;

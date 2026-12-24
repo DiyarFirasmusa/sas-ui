@@ -252,7 +252,11 @@ function MultiSelectMenu({
   onClose,
 }: ChipProps<'multi-select'> & { onClose: () => void }) {
   const [query, setQuery] = useState('');
-  const selected: unknown[] = Array.isArray(value) ? value : [];
+  const [draft, setDraft] = useState(value);
+  const { staged = false } = definition;
+  const current = staged ? draft : value;
+  const change = staged ? setDraft : onChange;
+  const selected: unknown[] = Array.isArray(current) ? current : [];
   return (
     <>
       {definition.searchable ? (
@@ -281,7 +285,7 @@ function MultiSelectMenu({
                     const next = checked
                       ? [...selected, option.value]
                       : selected.filter((item) => item !== option.value);
-                    onChange(next.length > 0 ? next : undefined);
+                    change(next.length > 0 ? next : undefined);
                   }}
                 />
                 <span className="min-w-0 flex-1 truncate">{option.label}</span>
@@ -292,10 +296,15 @@ function MultiSelectMenu({
             </li>
           ))}
       </ul>
-      {definition.footer ? (
+      {definition.footer || staged ? (
         <MenuFooter
           labels={labels}
-          onApply={onClose}
+          onApply={() => {
+            if (staged) {
+              onChange(draft);
+            }
+            onClose();
+          }}
           onClear={() => {
             onChange(undefined);
             onClose();
@@ -305,6 +314,9 @@ function MultiSelectMenu({
     </>
   );
 }
+
+const presetClasses =
+  'text-body hover:bg-hover-row focus-visible:ring-ring aria-pressed:bg-primary-light aria-pressed:text-primary-text flex h-10 w-full items-center rounded-md px-3 text-start outline-none focus-visible:ring-2';
 
 function FieldMenu({
   definition,
@@ -317,8 +329,14 @@ function FieldMenu({
   onClose: () => void;
 }) {
   const [draft, setDraft] = useState(value);
-  const { presets = [], footer = false } = definition.type === 'date-range' ? definition : {};
-  const range = isDateRange(value) ? value : {};
+  const [isCustom, setIsCustom] = useState(false);
+  const dates = definition.type === 'date-range' ? definition : undefined;
+  const { presets = [], staged = false } = dates ?? {};
+  const footer = staged || dates?.footer === true;
+  const current = staged ? draft : value;
+  const range = isDateRange(current) ? current : {};
+  const isPreset = presets.some(({ from, to }) => from === range.from && to === range.to);
+  const showsCustom = isCustom || (!isPreset && isFilterActive(definition, current));
   const choose = (next?: unknown) => {
     onChange(next);
     onClose();
@@ -331,14 +349,33 @@ function FieldMenu({
             <li key={label}>
               <button
                 type="button"
-                aria-pressed={from === range.from && to === range.to}
-                className="text-body hover:bg-hover-row focus-visible:ring-ring aria-pressed:bg-primary-light aria-pressed:text-primary-text flex h-10 w-full items-center rounded-md px-3 text-start outline-none focus-visible:ring-2"
-                onClick={() => choose({ from, to })}
+                aria-pressed={!showsCustom && from === range.from && to === range.to}
+                className={presetClasses}
+                onClick={() => {
+                  if (staged) {
+                    setIsCustom(false);
+                    setDraft({ from, to });
+                  } else {
+                    choose({ from, to });
+                  }
+                }}
               >
                 {label}
               </button>
             </li>
           ))}
+          {staged ? (
+            <li>
+              <button
+                type="button"
+                aria-pressed={showsCustom}
+                className={presetClasses}
+                onClick={() => setIsCustom(true)}
+              >
+                {labels.custom}
+              </button>
+            </li>
+          ) : null}
         </ul>
       ) : null}
       <div className="p-inline">
@@ -346,7 +383,10 @@ function FieldMenu({
           definition={definition}
           value={footer ? draft : value}
           labels={labels}
-          onChange={footer ? setDraft : onChange}
+          onChange={(next) => {
+            setIsCustom(staged);
+            (footer ? setDraft : onChange)(next);
+          }}
         />
       </div>
       {footer ? (

@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { FilterBarChip } from '@/components/ui/filter-bar-chip';
 import type { FilterDefinition } from '@/lib/filter-state';
+import { expectNoA11yViolations } from '@/test/a11y';
 import { renderWithLocale } from '@/test/render';
 
 const select: FilterDefinition = {
@@ -177,5 +178,65 @@ describe('FilterBarChip', () => {
     expect(screen.queryByText('Draft', { selector: 'label span' })).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Clear' }));
     expect(onChange).toHaveBeenCalledWith(undefined);
+  });
+
+  it('stages the ticks of a multi-select until Apply', async () => {
+    const definition: FilterDefinition = {
+      key: 'status',
+      type: 'multi-select',
+      label: 'Status',
+      staged: true,
+      options: [
+        { value: 'a', label: 'Draft' },
+        { value: 'b', label: 'Posted' },
+      ],
+    };
+    const onChange = setup(definition, ['a']);
+    const chip = screen.getByRole('button', { name: 'Status: Draft' });
+    await userEvent.click(chip);
+    await userEvent.click(await screen.findByRole('checkbox', { name: 'Posted' }));
+    expect(screen.getByRole('checkbox', { name: 'Posted' })).toBeChecked();
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('checkbox')).not.toBeInTheDocument());
+    expect(onChange).not.toHaveBeenCalled();
+    await userEvent.click(chip);
+    expect(await screen.findByRole('checkbox', { name: 'Posted' })).not.toBeChecked();
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Posted' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Apply' }));
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(['a', 'b']);
+  });
+
+  it.each([
+    ['en', 'Custom period', 'Apply'],
+    ['ar', 'فترة مخصّصة', 'تطبيق'],
+  ] as const)('stages a date preset until Apply (%s)', async (locale, custom, apply) => {
+    const onChange = vi.fn();
+    renderWithLocale(
+      <FilterBarChip
+        definition={{
+          key: 'date',
+          type: 'date-range',
+          label: 'D',
+          staged: true,
+          startLabel: 'Start',
+          presets: [{ label: 'January', from: '2026-01-01', to: '2026-01-31' }],
+        }}
+        value={undefined}
+        onChange={onChange}
+      />,
+      { locale },
+    );
+    await userEvent.click(screen.getByRole('button', { name: /^D:/ }));
+    const january = await screen.findByRole('button', { name: 'January' });
+    await userEvent.click(january);
+    expect(january).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByLabelText('Start')).toHaveValue('2026-01-01');
+    fireEvent.change(screen.getByLabelText('Start'), { target: { value: '2026-01-05' } });
+    expect(january).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('button', { name: custom })).toHaveAttribute('aria-pressed', 'true');
+    expect(onChange).not.toHaveBeenCalled();
+    await expectNoA11yViolations();
+    await userEvent.click(screen.getByRole('button', { name: apply }));
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ from: '2026-01-05', to: '2026-01-31' });
   });
 });

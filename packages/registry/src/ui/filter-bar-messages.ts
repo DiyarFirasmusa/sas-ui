@@ -14,6 +14,7 @@ export const filterBarMessages: Messages<
   | 'removeChip'
   | 'announce'
   | 'any'
+  | 'custom'
   | 'yes'
   | 'no'
   | 'min'
@@ -43,6 +44,7 @@ export const filterBarMessages: Messages<
     removeChip: 'Remove filter {label}: {text}',
     announce: '{count} filters applied',
     any: 'Any',
+    custom: 'Custom period',
     yes: 'Yes',
     no: 'No',
     min: 'Min',
@@ -72,6 +74,7 @@ export const filterBarMessages: Messages<
     removeChip: 'إزالة عامل التصفية {label}: {text}',
     announce: 'تم تطبيق {count} من عوامل التصفية',
     any: 'الكل',
+    custom: 'فترة مخصّصة',
     yes: 'نعم',
     no: 'لا',
     min: 'الحد الأدنى',
