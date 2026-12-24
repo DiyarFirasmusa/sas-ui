@@ -31,10 +31,15 @@ All notable changes are recorded here. The format follows
 - `TabBar` exports its look (`tabBarTrackVariants`, `tabBarTabVariants`) for tabs that are links to other pages.
 - Date filters (`FilterBar`, `FilterBarChip`) have a month and a year list in the calendar.
 - `NotificationsMenu` takes `open` and `onOpenChange`, a `label` per notification (its kind or sender), a reason for an error, `hasMore` with `onLoadMore`, and `viewAllHref` with `renderLink` for a link to the page with all of them.
+- New `gold-foreground` token: the text colour on a `gold` fill, the same in light and dark.
 - New `global-search`: the search box of the top bar with the results of the whole system in groups under it, ⌘K / Ctrl+K, arrow keys, and loading, empty and error texts. The app does the searching.
 
 ### Fixed
 
+- The shortcut caps of `global-search` and `search-input` and the count of `NotificationsMenu` sit at the end of the box in Arabic too; they were over the magnifier.
+- A Latin entity or user name in the sidebar card, the sidebar header and the account menu lines up with the Arabic text around it.
+- `filter-bar-chip` and `table-export` keep compiling after an app's `oxlint --fix`.
+- Clearing a `SelectTrigger` inside `FormControl` returns the focus to it.
 - Inputs keep their own colours when the browser fills them in (a saved user name on a dark sign-in page).
 - Dark `danger-solid` (hr, inventory, accounts) is darker, so white text on destructive buttons passes AA.
 - `Steps`: upcoming steps use a readable text colour, and the scrolling row is reachable by keyboard when no step can be clicked.

@@ -15,7 +15,7 @@ groups (`packages/tokens/src/token-names.ts`):
 | tags     | 8 hues (`green red yellow orange cyan purple blue neutral`), each a text colour and a translucent container                                   |
 | neutral  | `neutral-700 … neutral-50`                                                                                                                    |
 | sidebar  | `sidebar sidebar-foreground sidebar-accent(-foreground) sidebar-selected(-foreground) sidebar-border sidebar-ring`                            |
-| accents  | `gold coral auth-panel-from/to brand-tile(-foreground)`                                                                                       |
+| accents  | `gold(-foreground) coral auth-panel-from/to brand-tile(-foreground)`                                                                                       |
 | charts   | `chart-1 … chart-5`                                                                                                                           |
 
 The generator also emits shadcn-style aliases as `var()` references

@@ -51,7 +51,9 @@ describe('GlobalSearch', () => {
   it('opens the results in groups once enough is typed', async () => {
     const box = setup();
     expect(box).toHaveAccessibleName('Search');
-    expect(screen.getByText(/⌘K|Ctrl K/)).toBeInTheDocument();
+    const cap = screen.getByText(/⌘K|Ctrl K/);
+    expect(cap.parentElement).toHaveClass('absolute', 'end-3');
+    expect(cap.parentElement).not.toHaveAttribute('dir');
     await userEvent.type(box, 's');
     expect(box).toHaveAttribute('aria-expanded', 'false');
     await userEvent.type(box, 'a');

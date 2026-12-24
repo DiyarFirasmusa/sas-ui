@@ -197,10 +197,9 @@ function NotificationsMenu<TItem extends NotificationItem = NotificationItem>({
           <span
             aria-hidden="true"
             data-slot="notifications-count"
-            dir="ltr"
             className="rounded-pill bg-danger-solid text-danger-foreground pointer-events-none absolute end-0.5 top-0.5 inline-flex h-4 min-w-4 items-center justify-center px-[3px] text-[9px] leading-4 font-semibold tabular-nums"
           >
-            {shown}
+            <bdi dir="ltr">{shown}</bdi>
           </span>
         ) : null}
       </PopoverTrigger>

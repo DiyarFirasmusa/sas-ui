@@ -56,11 +56,14 @@ function TopbarAccount({
       >
         <Avatar name={name} src={avatarSrc} size="sm" className="rounded-md" />
         <span className="flex min-w-0 flex-col leading-tight max-md:sr-only">
-          <span dir="auto" className="text-button-2 truncate">
+          <span dir="auto" className="text-button-2 truncate [text-align:match-parent]">
             {name}
           </span>
           {role ? (
-            <span dir="auto" className="text-b3 text-text-secondary truncate">
+            <span
+              dir="auto"
+              className="text-b3 text-text-secondary truncate [text-align:match-parent]"
+            >
               {role}
             </span>
           ) : null}
@@ -70,11 +73,11 @@ function TopbarAccount({
       <DropdownMenuContent align="end" className="min-w-64">
         <DropdownMenuGroup>
           <DropdownMenuLabel className="px-inline py-field flex flex-col gap-1">
-            <span dir="auto" className="text-h4 text-text-primary">
+            <span dir="auto" className="text-h4 text-text-primary [text-align:match-parent]">
               {name}
             </span>
             {(detail ?? role) ? (
-              <span dir="auto" className="text-b3 text-text-secondary">
+              <span dir="auto" className="text-b3 text-text-secondary [text-align:match-parent]">
                 {detail ?? role}
               </span>
             ) : null}

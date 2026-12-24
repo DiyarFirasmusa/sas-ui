@@ -20,11 +20,11 @@ function SidebarInfoCard({ title, subtitle, className, ...props }: SidebarInfoCa
       {...props}
     >
       {subtitle ? (
-        <p dir="auto" className="text-b3 text-text-secondary truncate">
+        <p dir="auto" className="text-b3 text-text-secondary truncate [text-align:match-parent]">
           {subtitle}
         </p>
       ) : null}
-      <p dir="auto" className="text-h5 truncate">
+      <p dir="auto" className="text-h5 truncate [text-align:match-parent]">
         {title}
       </p>
     </div>

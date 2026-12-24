@@ -22,7 +22,10 @@ describe('NotificationsMenu', () => {
     menu();
     const bell = screen.getByRole('button', { name: 'Notifications, 1 unread' });
     expect(bell).toHaveClass('size-9', 'rounded-md');
-    expect(within(bell).getByText('1')).toHaveAttribute('data-slot', 'notifications-count');
+    expect(within(bell).getByText('1').parentElement).toHaveAttribute(
+      'data-slot',
+      'notifications-count',
+    );
   });
 
   it('hides the count when everything is read and caps large counts', () => {

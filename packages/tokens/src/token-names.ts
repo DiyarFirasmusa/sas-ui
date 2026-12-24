@@ -113,6 +113,7 @@ const SIDEBAR_TOKENS = [
 
 const ACCENT_TOKENS = [
   'gold',
+  'gold-foreground',
   'coral',
   'auth-panel-from',
   'auth-panel-to',

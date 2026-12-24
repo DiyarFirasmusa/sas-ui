@@ -36,6 +36,15 @@ describe('SearchInput', () => {
     expect(screen.getByRole('searchbox')).toHaveValue('ali');
   });
 
+  it('places the shortcut cap by the direction of the page, not of the cap', () => {
+    render(<Harness shortcut="/" />);
+    const cap = screen.getByText('/');
+    expect(cap).toHaveAttribute('dir', 'ltr');
+    expect(cap).not.toHaveClass('absolute');
+    expect(cap.parentElement).toHaveClass('absolute', 'end-3');
+    expect(cap.parentElement).not.toHaveAttribute('dir');
+  });
+
   it('takes the focus with its shortcut, but not while typing elsewhere', async () => {
     render(<Harness shortcut="/" />);
     await userEvent.type(screen.getByRole('textbox', { name: 'Other' }), 'a/b');

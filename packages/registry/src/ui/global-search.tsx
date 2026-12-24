@@ -178,12 +178,12 @@ function GlobalSearch<TOption extends GlobalSearchOption = GlobalSearchOption>({
         onKeyDown={onKeyDown}
         className="bg-background text-b2 border-transparent ps-10 pe-16"
       />
-      <Kbd
+      <span
         aria-hidden="true"
-        className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2"
+        className="pointer-events-none absolute end-3 top-1/2 flex -translate-y-1/2"
       >
-        {apple ? '⌘K' : 'Ctrl K'}
-      </Kbd>
+        <Kbd>{apple ? '⌘K' : 'Ctrl K'}</Kbd>
+      </span>
       {expanded ? (
         <div
           data-slot="global-search-popup"

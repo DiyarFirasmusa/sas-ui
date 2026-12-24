@@ -99,10 +99,10 @@ function SelectTrigger({
           type="button"
           aria-label={labels.clear}
           title={labels.clear}
-          className="absolute end-10 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-md text-text-secondary outline-none hover:bg-hover-row hover:text-text-primary focus-visible:bg-hover-row [&_svg]:size-4"
+          className="text-text-secondary hover:bg-hover-row hover:text-text-primary focus-visible:bg-hover-row absolute end-10 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-md outline-none [&_svg]:size-4"
           onClick={() => {
             onClear();
-            wrapperRef.current?.querySelector<HTMLElement>('[data-slot="select-trigger"]')?.focus();
+            wrapperRef.current?.querySelector<HTMLElement>('[role="combobox"]')?.focus();
           }}
         >
           <CloseIcon />

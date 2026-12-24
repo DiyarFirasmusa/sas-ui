@@ -84,11 +84,14 @@ function SidebarBrand({ logo, title, subtitle, className, ...props }: SidebarBra
         <span className="flex size-10 shrink-0 items-center justify-center">{logo}</span>
       ) : null}
       <span className="flex min-w-0 flex-1 flex-col">
-        <span dir="auto" className="text-h5 truncate">
+        <span dir="auto" className="text-h5 truncate [text-align:match-parent]">
           {title}
         </span>
         {subtitle ? (
-          <span dir="auto" className="text-b3 text-sidebar-foreground/70 truncate">
+          <span
+            dir="auto"
+            className="text-b3 text-sidebar-foreground/70 truncate [text-align:match-parent]"
+          >
             {subtitle}
           </span>
         ) : null}

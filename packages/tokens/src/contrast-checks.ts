@@ -59,6 +59,7 @@ const PAIRS: readonly (readonly [CoreTokenName, CoreTokenName, string])[] = [
   ['text-secondary', 'secondary', 'secondary text on the muted fill'],
   ['text-primary', 'surface-solid-secondary', 'text on solid secondary fills'],
   ['brand-tile-foreground', 'brand-tile', 'brand tile glyph'],
+  ['gold-foreground', 'gold', 'gold fill label'],
 ];
 
 /** Every text/background pair a preset must keep at WCAG AA. */

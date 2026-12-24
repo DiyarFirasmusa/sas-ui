@@ -27,7 +27,7 @@ type Definition<Type extends FilterDefinition['type']> = Extract<FilterDefinitio
 interface FilterBarChipProps {
   definition: FilterDefinition;
   value: unknown;
-  onChange: (value: unknown) => void;
+  onChange: (value?: unknown) => void;
   labels?: FilterBarChipLabels;
   defaultOpen?: boolean;
   /** Fetch the options here when they are only needed once the list opens. */
@@ -319,7 +319,7 @@ function FieldMenu({
   const [draft, setDraft] = useState(value);
   const { presets = [], footer = false } = definition.type === 'date-range' ? definition : {};
   const range = isDateRange(value) ? value : {};
-  const choose = (next: unknown) => {
+  const choose = (next?: unknown) => {
     onChange(next);
     onClose();
   };

@@ -59,11 +59,14 @@ function SidebarUser({
           className={plain ? 'size-9 *:bg-white! *:text-transparent!' : 'rounded-md'}
         />
         <span className="flex min-w-0 flex-1 flex-col leading-tight">
-          <span dir="auto" className="text-h5 truncate">
+          <span dir="auto" className="text-h5 truncate [text-align:match-parent]">
             {name}
           </span>
           {subtitle ? (
-            <span dir="auto" className="text-b3 text-sidebar-foreground/70 truncate">
+            <span
+              dir="auto"
+              className="text-b3 text-sidebar-foreground/70 truncate [text-align:match-parent]"
+            >
               {subtitle}
             </span>
           ) : null}

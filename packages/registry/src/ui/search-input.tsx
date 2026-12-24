@@ -99,12 +99,12 @@ function SearchInput({
         </button>
       ) : null}
       {editable && value === '' && shortcut ? (
-        <Kbd
+        <span
           aria-hidden="true"
-          className="pointer-events-none absolute end-3 top-1/2 hidden -translate-y-1/2 md:inline-flex"
+          className="pointer-events-none absolute end-3 top-1/2 hidden -translate-y-1/2 md:flex"
         >
-          {shortcut}
-        </Kbd>
+          <Kbd>{shortcut}</Kbd>
+        </span>
       ) : null}
     </div>
   );

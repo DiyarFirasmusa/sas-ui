@@ -28,7 +28,7 @@ const PERSIAN_ZERO = 0x06f0;
 /** `٠١٢٣٤٥٦٧٨٩` and `۰۱۲۳۴۵۶۷۸۹` to `0123456789`. */
 export function toLatinDigits(text: string): string {
   return text.replace(/[٠-٩۰-۹]/g, (digit) => {
-    const code = digit.charCodeAt(0);
+    const code = digit.codePointAt(0) ?? 0;
     return String(code >= PERSIAN_ZERO ? code - PERSIAN_ZERO : code - ARABIC_INDIC_ZERO);
   });
 }
@@ -127,7 +127,7 @@ export function toCsv<T>(
 export function csvFilename(name: string): string {
   const cleaned = Array.from(name)
     .map((character) =>
-      /[\\/:*?"<>|]/.test(character) || character.charCodeAt(0) < 32 ? '-' : character,
+      /[\\/:*?"<>|]/.test(character) || (character.codePointAt(0) ?? 0) < 32 ? '-' : character,
     )
     .join('')
     .trim();
