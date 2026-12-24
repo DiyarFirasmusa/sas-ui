@@ -64,7 +64,7 @@ All notable changes are recorded here. The format follows
 
 ### Changed
 
-- `hr` and `accounts` have their own geometry: 40px controls (lg 46, sm 32, xs 28) with 20px icons, and dialog actions at the inline end with the primary one last on the line. Their colours follow the two dashboards; muted text is darker in light mode, and hr's dark destructive fill is lighter and still passes AA.
+- `hr` and `accounts` have their own geometry: 40px controls (lg 46, sm 32, xs 28) with 20px icons, and dialog actions at the inline end with the primary one last on the line. Their colours follow the two dashboards; hr's dark destructive fill is lighter and still passes AA.
 - Every other preset (`inventory`, `dms`, `sso`) shares one geometry: 44px controls (lg 52, sm 40, xs 32), 20px button padding, 400 14px field type. All presets share the layout: the 248px sidebar with the tenant info card and flat sections, and the blurred top bar.
 - The drawer of `FilterBar` says "Clear all" instead of "Reset".
 

@@ -38,14 +38,14 @@ describe('NotificationsMenu', () => {
   });
 
   it.each([
-    ['en', 'Notifications, 120 unread'],
-    ['ar', 'الإشعارات، 120 غير مقروء'],
+    ['en', 'Notifications, 99+ unread'],
+    ['ar', 'الإشعارات، 99+ غير مقروء'],
   ] as const)('keeps its name and count in the quiet look (%s)', async (locale, name) => {
     menu({ quiet: true, count: 120 }, locale);
     const bell = screen.getByRole('button');
     expect(bell).toHaveClass('size-10', 'rounded-control');
     expect(bell).not.toHaveClass('border');
-    expect(bell.getAttribute('aria-label')?.replace('99+', '120')).toBe(name);
+    expect(bell).toHaveAccessibleName(name);
     expect(document.querySelector('[data-slot="notifications-count"]')).toHaveAttribute(
       'aria-hidden',
       'true',

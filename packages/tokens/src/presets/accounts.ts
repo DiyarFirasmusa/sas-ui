@@ -20,7 +20,7 @@ export const accounts: Preset = {
     scrim: '#00000080',
     'text-primary': '#18202a',
     'text-secondary': '#556070',
-    'text-muted': '#6b7482',
+    'text-muted': '#8590a0',
     'text-inactive': '#a9b1bc',
     primary: '#0b5563',
     'primary-foreground': '#ffffff',

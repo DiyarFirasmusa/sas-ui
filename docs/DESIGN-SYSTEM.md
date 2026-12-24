@@ -45,7 +45,7 @@ Fixed shape roles shared by all presets: `rounded-modal` 20px, `rounded-nav` 12p
   invalid = danger border, disabled = `disabled-container` + inactive text.
 - Layout components follow the apps' dashboard shell: a fixed sidebar column (brand header, tenant
   info card, flat navigation sections, footer user card with no divider above it), the blurred top bar (title, notifications,
-  language, theme, user), cards at `--radius`, tables with the 11px header style. There is one layout; presets only change
-  colours.
+  language, theme, user), cards at `--radius`, tables with the 11px header style. There is one layout; presets change
+  colours and control geometry.
 - shadcn is a reference for _API shape and docs structure only_. If a library component looks like a stock shadcn
   component, it is a bug against this document.
