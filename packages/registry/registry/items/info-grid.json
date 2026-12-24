@@ -1,0 +1,8 @@
+{
+  "name": "info-grid",
+  "type": "ui",
+  "category": "display",
+  "title": "Info grid",
+  "description": "First card of a record page: the record's type, title, reference and status, then its fields in two or four columns, and room for longer content.",
+  "files": ["ui/info-grid.tsx"]
+}
