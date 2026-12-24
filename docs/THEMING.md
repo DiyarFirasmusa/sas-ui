@@ -8,7 +8,7 @@ groups (`packages/tokens/src/token-names.ts`):
 | Group    | Tokens                                                                                                                                        |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | surfaces | `background surface surface-dim surface-elevated popover secondary hover-row surface-solid-secondary kbd switch-off scrim`                    |
-| text     | `text-primary text-secondary text-muted text-inactive`                                                                                        |
+| text     | `text-primary text-secondary text-muted text-inactive`, optional `text-placeholder`                                                           |
 | brand    | `primary primary-foreground primary-hover primary-container primary-text primary-highlight primary-light primary-tint brand-light brand-dark` |
 | borders  | `stroke stroke-subtle stroke-strong`                                                                                                          |
 | status   | `success warning danger info` + `*-foreground`                                                                                                |

@@ -21,6 +21,7 @@ export const hr: Preset = {
     'text-primary': '#18202a',
     'text-secondary': '#556070',
     'text-muted': '#8590a0',
+    'text-placeholder': '#6b7482',
     'text-inactive': '#a9b1bc',
     primary: '#5b2a6e',
     'primary-foreground': '#ffffff',

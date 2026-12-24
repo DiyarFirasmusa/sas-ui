@@ -164,6 +164,15 @@
 @utility text-control-input {
   font: var(--type-control-input, 400 14px / 1.5 var(--font-sans));
 }
+@utility text-control-xs {
+  font: var(--type-control-xs, 600 13px / 20px var(--font-sans));
+}
+@utility text-menu-item {
+  font: var(--type-menu-item, 400 13px / 20px var(--font-sans));
+}
+@utility text-page-subtitle {
+  font: var(--type-page-subtitle, 400 13px / 20px var(--font-sans));
+}
 @utility text-table-header {
   font: 600 12px / 18px var(--font-sans);
 }

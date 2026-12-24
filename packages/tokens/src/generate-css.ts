@@ -1,5 +1,13 @@
-import { ALIAS_TOKENS, CORE_TOKEN_NAMES } from './token-names.ts';
-import { DEFAULT_GEOMETRY, type Geometry, type Preset, type ThemeTokens } from './token-names.ts';
+import {
+  ALIAS_TOKENS,
+  COLOUR_GEOMETRY,
+  CORE_TOKEN_NAMES,
+  DEFAULT_GEOMETRY,
+  OPTIONAL_GEOMETRY,
+  type Geometry,
+  type Preset,
+  type PresetTheme,
+} from './token-names.ts';
 
 export type PresetScope =
   /** Unscoped `:root` / `.dark` — the single preset of a project. */
@@ -7,12 +15,13 @@ export type PresetScope =
   /** `:root[data-preset="name"]` — one of several switchable presets. */
   | 'attribute';
 
-function declarations(theme: ThemeTokens, indent: string): string {
+function declarations(theme: PresetTheme, indent: string): string {
   const lines = CORE_TOKEN_NAMES.map((name) => `${indent}--${name}: ${theme[name]};`);
   const aliases = Object.entries(ALIAS_TOKENS).map(
     ([alias, target]) => `${indent}--${alias}: var(--${target});`,
   );
-  return [...lines, ...aliases].join('\n');
+  const placeholder = `${indent}--text-placeholder: ${theme['text-placeholder'] ?? 'var(--text-muted)'};`;
+  return [...lines, placeholder, ...aliases].join('\n');
 }
 
 function selectors(preset: Preset, scope: PresetScope) {
@@ -30,6 +39,16 @@ function selectors(preset: Preset, scope: PresetScope) {
   };
 }
 
+function optionalGeometry(
+  geometry: Geometry,
+  keys: readonly (keyof typeof OPTIONAL_GEOMETRY)[],
+): string[] {
+  return keys.map((key) => {
+    const [name, fallback] = OPTIONAL_GEOMETRY[key];
+    return `  --${name}: ${geometry[key] ?? fallback};`;
+  });
+}
+
 function geometryDeclarations(geometry: Geometry): string {
   return [
     `  --control-h: ${geometry.controlHeight};`,
@@ -41,27 +60,29 @@ function geometryDeclarations(geometry: Geometry): string {
     `  --control-px: ${geometry.buttonPaddingX};`,
     `  --type-control: ${geometry.buttonFont};`,
     `  --type-control-input: ${geometry.inputFont};`,
-    // Always written, so a preset applied to a subtree does not inherit them from the page's.
-    `  --control-icon: ${geometry.controlIcon ?? '18px'};`,
-    `  --dialog-actions-direction: ${geometry.dialogActions ?? 'row'};`,
-    `  --switch-thumb: ${geometry.switchThumb ?? 'initial'};`,
+    ...optionalGeometry(
+      geometry,
+      Object.keys(OPTIONAL_GEOMETRY) as (keyof typeof OPTIONAL_GEOMETRY)[],
+    ),
   ].join('\n');
 }
 
 /** CSS custom properties for one preset: a light block and a dark block. */
 export function presetToCss(preset: Preset, scope: PresetScope): string {
   const { light, dark } = selectors(preset, scope);
+  const geometry = preset.geometry ?? DEFAULT_GEOMETRY;
   return [
     `/* ${preset.name} — ${preset.label.en} · ${preset.description} */`,
     `${light} {`,
     '  color-scheme: light;',
     `  --radius: ${preset.radius};`,
-    geometryDeclarations(preset.geometry ?? DEFAULT_GEOMETRY),
+    geometryDeclarations(geometry),
     declarations(preset.light, '  '),
     '}',
     '',
     `${dark} {`,
     '  color-scheme: dark;',
+    ...optionalGeometry(geometry, COLOUR_GEOMETRY),
     declarations(preset.dark, '  '),
     '}',
     '',
