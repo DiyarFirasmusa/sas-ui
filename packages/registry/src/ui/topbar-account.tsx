@@ -10,7 +10,6 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { ChevronDownIcon } from '@/components/ui/icons';
 import { topbarChip } from '@/components/ui/topbar';
-import { fillTemplate } from '@/lib/format-message';
 import { useLabels, type Messages } from '@/lib/locale';
 import { cn } from '@/lib/utils';
 
@@ -51,13 +50,12 @@ function TopbarAccount({
   className,
 }: TopbarAccountProps) {
   const labels = useLabels(messages);
+  const [before = '', after = ''] = labels.accountOf.split('{name}');
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
         data-slot="topbar-account"
-        aria-label={
-          label ?? fillTemplate(labels.accountOf, { name: role ? `${name} ${role}` : name })
-        }
+        aria-label={label}
         className={cn(
           topbarChip(quiet ? 'quiet-account' : 'account'),
           'min-w-0 text-start',
@@ -72,10 +70,11 @@ function TopbarAccount({
             className={quiet ? 'size-9' : 'rounded-md'}
           />
         </span>
+        <span className="sr-only">{before}</span>{' '}
         <span className="flex min-w-0 flex-col leading-tight max-md:sr-only">
           <span dir="auto" className="text-button-2 truncate [text-align:match-parent]">
             {name}
-          </span>
+          </span>{' '}
           {role ? (
             <span
               dir="auto"
@@ -85,6 +84,7 @@ function TopbarAccount({
             </span>
           ) : null}
         </span>
+        {after ? <span className="sr-only">{after}</span> : null}
         <ChevronDownIcon className="text-text-secondary max-md:hidden" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-64">
