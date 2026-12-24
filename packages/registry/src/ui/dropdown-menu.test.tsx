@@ -220,7 +220,8 @@ describe('DropdownMenu', () => {
 
 describe('DropdownMenuContent anchor', () => {
   it('opens without a trigger next to the given element', async () => {
-    const row = document.body.appendChild(document.createElement('div'));
+    const row = document.createElement('div');
+    document.body.append(row);
     render(
       <DropdownMenu open>
         <DropdownMenuContent anchor={row}>
