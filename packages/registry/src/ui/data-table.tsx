@@ -140,6 +140,8 @@ interface DataTableProps<TData> {
   className?: string;
   /** Heading of the table's panel, with the total row count beside it. */
   title?: ReactNode;
+  /** Overrides the count beside the title; `null` hides it, for example while loading. */
+  titleCount?: number | null;
   /** Buttons at the end of the title row. */
   titleActions?: ReactNode;
   /**
@@ -218,6 +220,7 @@ function DataTable<TData>({
   renderMobileCard,
   labels: labelOverrides,
   title,
+  titleCount,
   titleActions,
   embedded = false,
   className,
@@ -333,12 +336,10 @@ function DataTable<TData>({
     }
   }, [pagination, lastPage, state.status, data.length]);
 
-  const first = dataColumns[0]?.id;
-  const last = dataColumns[dataColumns.length - 1]?.id;
   function stickyOf(columnId: string, meta: DataTableColumnMeta) {
     return resolveSticky(columnId, meta, {
-      firstColumnId: first,
-      lastColumnId: last,
+      firstColumnId: dataColumns[0]?.id,
+      lastColumnId: dataColumns.at(-1)?.id,
       stickyFirstColumn,
       stickyLastColumn,
       selectable: selectable && selectColumn === 'start',
@@ -393,7 +394,7 @@ function DataTable<TData>({
       ) : title || titleActions ? (
         <DataTableTitle
           title={title}
-          count={pagination?.total ?? rows.length}
+          count={titleCount === undefined ? (pagination?.total ?? rows.length) : titleCount}
           actions={titleActions}
           className={embedded ? undefined : 'px-row pt-row'}
         />

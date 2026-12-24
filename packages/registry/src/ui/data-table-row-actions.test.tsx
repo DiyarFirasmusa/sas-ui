@@ -166,6 +166,44 @@ describe('RowActions primary action', () => {
   });
 });
 
+describe('RowActions links', () => {
+  it.each([
+    ['en', 'Actions', 'Open statement'],
+    ['ar', 'إجراءات', 'فتح الكشف'],
+  ] as const)('renders an action as a real link in the menu (%s)', async (locale, menu, label) => {
+    renderWithLocale(
+      <RowActions
+        actions={[{ id: 'open', label, icon: <svg data-testid="i" />, link: <a href="#s" /> }]}
+      />,
+      { locale },
+    );
+    await userEvent.click(screen.getByRole('button', { name: menu }));
+    const link = await screen.findByRole('menuitem', { name: label });
+    expect(link.tagName).toBe('A');
+    expect(link).toHaveAttribute('href', '#s');
+    expect(screen.getByTestId('i').parentElement).toHaveClass('contents');
+    await expectNoA11yViolations();
+  });
+
+  it('renders the primary action as a link, and a disabled one without its link', async () => {
+    const open = { id: 'open', label: 'Open', link: <a href="#s" /> };
+    const { rerender } = render(<RowActions primary={open} actions={[]} />);
+    expect(screen.getByRole('link', { name: 'Open' })).toHaveAttribute('href', '#s');
+    rerender(
+      <RowActions
+        primary={{ ...open, disabled: true }}
+        actions={[{ ...open, label: 'Print', disabled: true }]}
+      />,
+    );
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Open' })).toBeDisabled();
+    await userEvent.click(screen.getByRole('button', { name: 'Actions' }));
+    const item = await screen.findByRole('menuitem', { name: 'Print' });
+    expect(item.tagName).not.toBe('A');
+    expect(item).toHaveAttribute('aria-disabled', 'true');
+  });
+});
+
 describe('RowActions look', () => {
   it('draws the 32px secondary "Actions" button with a chevron that tints while open', () => {
     renderWithLocale(<RowActions actions={actions()} />);

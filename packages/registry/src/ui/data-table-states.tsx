@@ -72,6 +72,8 @@ function DataTableErrorPanel({
 interface DataTableEmpty {
   title?: ReactNode;
   description?: ReactNode;
+  /** Replaces the magnifier, for example `<FileIcon />`. */
+  icon?: ReactNode;
   /** A call to action, for example a "Create" button. */
   action?: ReactNode;
   /** Pass it while filters are applied: shows "Clear filters" instead of `action`, with a hint. */
@@ -87,6 +89,7 @@ interface DataTableEmptyProps extends DataTableEmpty {
 function DataTableEmptyPanel({
   title,
   description,
+  icon,
   action,
   onClearFilters,
   labels: overrides,
@@ -106,7 +109,7 @@ function DataTableEmptyPanel({
         aria-hidden="true"
         className="bg-hover-row text-text-muted flex size-12 items-center justify-center rounded-full [&>svg]:size-6"
       >
-        <SearchIcon />
+        {icon ?? <SearchIcon />}
       </span>
       <div className="gap-field flex flex-col items-center">
         <p className="text-title text-text-primary">{title ?? labels.emptyTitle}</p>

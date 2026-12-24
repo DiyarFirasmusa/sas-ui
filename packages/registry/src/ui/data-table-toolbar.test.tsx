@@ -362,3 +362,28 @@ describe('DataTable selectionBar', () => {
     expect(screen.getByRole('toolbar')).toHaveAttribute('data-slot', 'data-table-bulk-bar');
   });
 });
+
+describe('DataTable titleCount', () => {
+  const table = (props: { titleCount?: number | null }) => (
+    <DataTable
+      columns={[]}
+      data={[{ id: '1' }]}
+      getRowId={(row) => row.id}
+      state={{ status: 'success' }}
+      title="Entries"
+      {...props}
+    />
+  );
+
+  it('counts the rows by default, and can be replaced or hidden', () => {
+    const { container, rerender } = render(table({}));
+    const title = () => container.querySelector('[data-slot="data-table-title"]');
+    expect(title()).toHaveTextContent('Entries1');
+    rerender(table({ titleCount: 42 }));
+    expect(title()).toHaveTextContent('Entries42');
+    rerender(table({ titleCount: 0 }));
+    expect(title()).toHaveTextContent('Entries0');
+    rerender(table({ titleCount: null }));
+    expect(title()?.textContent).toBe('Entries');
+  });
+});

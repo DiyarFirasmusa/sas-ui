@@ -243,7 +243,8 @@ function DataTableTitle({
   className,
 }: {
   title?: ReactNode;
-  count: number;
+  /** `null` leaves the count out. */
+  count: number | null;
   actions?: ReactNode;
   className?: string;
 }) {
@@ -255,7 +256,7 @@ function DataTableTitle({
       {title ? (
         <>
           <h2 className="text-title text-text-primary">{title}</h2>
-          <Badge className="tabular-nums">{formatCount(count)}</Badge>
+          {count === null ? null : <Badge className="tabular-nums">{formatCount(count)}</Badge>}
         </>
       ) : null}
       {actions ? <div className="gap-field ms-auto flex items-center">{actions}</div> : null}

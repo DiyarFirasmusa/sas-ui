@@ -154,3 +154,11 @@ describe('DataTableEmptyPanel with filters applied', () => {
     expect(screen.queryByText('Try changing the search or filters.')).not.toBeInTheDocument();
   });
 });
+
+describe('DataTableEmptyPanel icon', () => {
+  it('replaces the magnifier', () => {
+    render(<DataTableEmptyPanel icon={<svg data-testid="file" />} />);
+    expect(screen.getByTestId('file').parentElement).toHaveAttribute('aria-hidden', 'true');
+    expect(document.querySelectorAll('svg')).toHaveLength(1);
+  });
+});
