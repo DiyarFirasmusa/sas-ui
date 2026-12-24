@@ -5,6 +5,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { describe, expect, it, vi } from 'vitest';
 import { DatePicker } from '@/components/ui/date-picker';
 import { Field } from '@/components/ui/field';
+import { toISODate } from '@/lib/date-utils';
 import { expectNoA11yViolations } from '@/test/a11y';
 import { renderWithLocale } from '@/test/render';
 
@@ -383,5 +384,20 @@ describe('DatePicker with Hijri and dropdowns', () => {
     expect(screen.getByRole('combobox', { name: 'السنة' })).toHaveValue('1448');
     expect(screen.getByRole('grid', { name: 'جمادى الآخرة 1448 هـ' })).toBeInTheDocument();
     await expectNoA11yViolations(document.body);
+  });
+
+  it('picks today from the button under the calendar, unless today is out of range', async () => {
+    const onValueChange = vi.fn();
+    const today = toISODate(new Date());
+    const { unmount } = render(
+      <DatePicker aria-label="Date" showToday onValueChange={onValueChange} />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: /^Date/ }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Today' }));
+    expect(onValueChange).toHaveBeenCalledWith(today);
+    unmount();
+    render(<DatePicker aria-label="Date" showToday max="2020-01-01" />);
+    await userEvent.click(screen.getByRole('button', { name: /^Date/ }));
+    expect(await screen.findByRole('button', { name: 'Today' })).toBeDisabled();
   });
 });

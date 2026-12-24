@@ -8,6 +8,7 @@ import {
   type FocusEventHandler,
   type Ref,
 } from 'react';
+import { Button } from '@/components/ui/button';
 import {
   Calendar,
   type CalendarCommonProps,
@@ -17,20 +18,28 @@ import { CalendarIcon, CloseIcon } from '@/components/ui/icons';
 import { controlClasses } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { formatCalendarDate } from '@/lib/calendar-systems';
-import { parseISODate, type DateStyle } from '@/lib/date-utils';
+import {
+  isOutOfBounds,
+  parseISODate,
+  startOfDay,
+  toISODate,
+  type DateStyle,
+} from '@/lib/date-utils';
 import { useLabels, useLocale, type Messages } from '@/lib/locale';
 import { cn } from '@/lib/utils';
 
-const messages: Messages<'placeholder' | 'clear' | 'chooseDate'> = {
+const messages: Messages<'placeholder' | 'clear' | 'chooseDate' | 'today'> = {
   en: {
     placeholder: 'Select a date',
     clear: 'Clear date',
     chooseDate: 'Choose a date',
+    today: 'Today',
   },
   ar: {
     placeholder: 'اختر تاريخاً',
     clear: 'مسح التاريخ',
     chooseDate: 'اختيار التاريخ',
+    today: 'اليوم',
   },
 };
 
@@ -242,6 +251,8 @@ interface DatePickerProps extends DateFieldProps, DatePickerCalendarProps {
   placeholder?: string;
   /** Lets the user empty the field with a clear button. */
   clearable?: boolean;
+  /** A button under the calendar that picks today. */
+  showToday?: boolean;
   /** How the chosen date reads in the trigger. Default `long`. */
   dateStyle?: DateStyle;
   open?: boolean;
@@ -262,6 +273,7 @@ function DatePicker({
   onValueChange,
   placeholder,
   clearable = false,
+  showToday = false,
   dateStyle = 'long',
   open,
   defaultOpen = false,
@@ -289,6 +301,7 @@ function DatePicker({
   const selected = parseISODate(current);
   const { disabled, readOnly } = fieldProps;
   const calendarRef = useRef<HTMLDivElement>(null);
+  const today = startOfDay(new Date());
 
   function commit(next: string | null) {
     setInnerValue(next);
@@ -346,6 +359,24 @@ function DatePicker({
             changeOpen(false);
           }}
         />
+        {showToday ? (
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className="mt-2 w-full"
+            disabled={
+              isOutOfBounds(today, parseISODate(min), parseISODate(max)) ||
+              isDateDisabled?.(today) === true
+            }
+            onClick={() => {
+              commit(toISODate(today));
+              changeOpen(false);
+            }}
+          >
+            {labels.today}
+          </Button>
+        ) : null}
       </PopoverContent>
     </Popover>
   );
