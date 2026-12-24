@@ -354,8 +354,14 @@ describe('formatting', () => {
         locale: 'ar',
         dateStyle: 'numeric',
         numerals: 'latn',
-      }).replace(/[\u200e\u200f]/g, ''),
+      }),
     ).toBe('05/03/2026');
+    expect(
+      formatCalendarDateRange('2026-03-05', '2026-03-09', 'gregory', {
+        locale: 'ar',
+        dateStyle: 'numeric',
+      }),
+    ).not.toContain('\u200f');
     expect(
       formatCalendarDate('2026-03-05', 'gregory', { locale: 'en', dateStyle: 'numeric' }),
     ).toBe('05/03/2026');

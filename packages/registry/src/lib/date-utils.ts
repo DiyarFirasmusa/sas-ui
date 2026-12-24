@@ -263,13 +263,21 @@ export function dateStyleOptions<Options extends DateFormatOptions>(
     : options;
 }
 
+/**
+ * Arabic numeric dates come with right-to-left marks around the slashes, which
+ * show `24/12/2026` as `2026/12/24`. Without them the day stays first.
+ */
+export function withoutDirectionMarks(text: string): string {
+  return text.replaceAll('\u200f', '');
+}
+
 /** `November 16, 2026` / `16 تشرين الثاني 2026` by default (`dateStyle: 'long'`). */
 export function formatDate(
   date: Date,
   { dateStyle = 'long', ...options }: DateFormatOptions & { dateStyle?: DateStyle } = {},
 ): string {
-  return dateFormatter(dateStyleOptions(options, dateStyle), dateStyleFormat(dateStyle)).format(
-    date,
+  return withoutDirectionMarks(
+    dateFormatter(dateStyleOptions(options, dateStyle), dateStyleFormat(dateStyle)).format(date),
   );
 }
 
@@ -296,10 +304,12 @@ export function formatDateRange(
     return formatDate(from, { ...options, dateStyle });
   }
   const [start, end] = compareDays(from, to) <= 0 ? [from, to] : [to, from];
-  return dateFormatter(
-    dateStyleOptions(options, dateStyle),
-    dateStyleFormat(dateStyle),
-  ).formatRange(start, end);
+  return withoutDirectionMarks(
+    dateFormatter(dateStyleOptions(options, dateStyle), dateStyleFormat(dateStyle)).formatRange(
+      start,
+      end,
+    ),
+  );
 }
 
 export interface WeekdayName {
