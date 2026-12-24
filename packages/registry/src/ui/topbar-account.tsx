@@ -72,13 +72,16 @@ function TopbarAccount({
         </span>
         <span className="sr-only">{before}</span>{' '}
         <span className="flex min-w-0 flex-col leading-tight max-md:sr-only">
-          <span dir="auto" className="text-button-2 truncate [text-align:match-parent]">
+          <span
+            dir="auto"
+            className="text-button-2 truncate [text-align:-webkit-match-parent] supports-[text-align:match-parent]:[text-align:match-parent]"
+          >
             {name}
           </span>{' '}
           {role ? (
             <span
               dir="auto"
-              className="text-b3 text-text-secondary truncate [text-align:match-parent]"
+              className="text-b3 text-text-secondary truncate [text-align:-webkit-match-parent] supports-[text-align:match-parent]:[text-align:match-parent]"
             >
               {role}
             </span>
@@ -90,11 +93,17 @@ function TopbarAccount({
       <DropdownMenuContent align="end" className="min-w-64">
         <DropdownMenuGroup>
           <DropdownMenuLabel className="px-inline py-field flex flex-col gap-1">
-            <span dir="auto" className="text-h4 text-text-primary [text-align:match-parent]">
+            <span
+              dir="auto"
+              className="text-h4 text-text-primary [text-align:-webkit-match-parent] supports-[text-align:match-parent]:[text-align:match-parent]"
+            >
               {name}
             </span>
             {(detail ?? role) ? (
-              <span dir="auto" className="text-b3 text-text-secondary [text-align:match-parent]">
+              <span
+                dir="auto"
+                className="text-b3 text-text-secondary [text-align:-webkit-match-parent] supports-[text-align:match-parent]:[text-align:match-parent]"
+              >
                 {detail ?? role}
               </span>
             ) : null}

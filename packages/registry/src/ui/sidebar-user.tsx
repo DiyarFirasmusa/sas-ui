@@ -61,13 +61,16 @@ function SidebarUser({
           />
         </span>
         <span className="flex min-w-0 flex-1 flex-col leading-tight">
-          <span dir="auto" className="text-h5 truncate [text-align:match-parent]">
+          <span
+            dir="auto"
+            className="text-h5 truncate [text-align:-webkit-match-parent] supports-[text-align:match-parent]:[text-align:match-parent]"
+          >
             {name}
           </span>
           {subtitle ? (
             <span
               dir="auto"
-              className="text-b3 text-sidebar-foreground/70 truncate [text-align:match-parent]"
+              className="text-b3 text-sidebar-foreground/70 truncate [text-align:-webkit-match-parent] supports-[text-align:match-parent]:[text-align:match-parent]"
             >
               {subtitle}
             </span>
@@ -110,13 +113,16 @@ function SidebarIdentity({ name, subtitle, avatarSrc, className }: SidebarIdenti
         />
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
-        <span dir="auto" className="text-h5 truncate [text-align:match-parent]">
+        <span
+          dir="auto"
+          className="text-h5 truncate [text-align:-webkit-match-parent] supports-[text-align:match-parent]:[text-align:match-parent]"
+        >
           {name}
         </span>
         {subtitle ? (
           <span
             dir="auto"
-            className="text-b3 text-sidebar-foreground/70 truncate [text-align:match-parent]"
+            className="text-b3 text-sidebar-foreground/70 truncate [text-align:-webkit-match-parent] supports-[text-align:match-parent]:[text-align:match-parent]"
           >
             {subtitle}
           </span>
