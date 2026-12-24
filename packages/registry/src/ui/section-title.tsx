@@ -11,10 +11,12 @@ interface SectionTitleProps extends Omit<React.ComponentProps<'div'>, 'title'> {
   level?: 2 | 3 | 4;
   /**
    * Colour of the 4px accent bar before the title (the dashboards' section
-   * marker): `primary` (default) or the highlight `gold`. Not drawn when an
-   * `icon` is given.
+   * marker): `primary` (default), the highlight `gold`, or `none` for a plain
+   * heading. Not drawn when an `icon` is given.
    */
-  accent?: 'primary' | 'gold';
+  accent?: 'primary' | 'gold' | 'none';
+  /** Where the action sits against a tall heading: its first line (default) or the middle. */
+  align?: 'start' | 'center';
 }
 
 /** Heading for a page section with optional icon, description and action. */
@@ -25,6 +27,7 @@ function SectionTitle({
   action,
   level = 2,
   accent = 'primary',
+  align = 'start',
   className,
   ...props
 }: SectionTitleProps) {
@@ -32,20 +35,26 @@ function SectionTitle({
   return (
     <div
       data-slot="section-title"
-      className={cn('flex items-start justify-between gap-row', className)}
+      className={cn(
+        'flex justify-between gap-(--section-title-gap,16px)',
+        align === 'center' ? 'items-center' : 'items-start',
+        className,
+      )}
       {...props}
     >
       <div className="gap-inline flex min-w-0 items-start">
         {icon === undefined || icon === null ? (
-          <span
-            aria-hidden="true"
-            data-slot="section-title-accent"
-            data-accent={accent}
-            className={cn(
-              'mt-0.5 inline-block h-5 w-1 shrink-0 rounded-pill',
-              accent === 'gold' ? 'bg-primary-highlight' : 'bg-primary',
-            )}
-          />
+          accent === 'none' ? null : (
+            <span
+              aria-hidden="true"
+              data-slot="section-title-accent"
+              data-accent={accent}
+              className={cn(
+                'mt-0.5 inline-block h-5 w-1 shrink-0 rounded-pill',
+                accent === 'gold' ? 'bg-(--section-gold,var(--primary-highlight))' : 'bg-primary',
+              )}
+            />
+          )
         ) : (
           <span
             aria-hidden="true"

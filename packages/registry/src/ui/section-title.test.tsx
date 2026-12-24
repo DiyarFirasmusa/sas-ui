@@ -38,7 +38,18 @@ describe('SectionTitle accent', () => {
     expect(bar()).toHaveClass('bg-primary', 'w-1');
     expect(bar()).toHaveAttribute('aria-hidden', 'true');
     rerender(<SectionTitle title="Details" accent="gold" />);
-    expect(bar()).toHaveClass('bg-primary-highlight');
+    expect(bar()).toHaveClass('bg-(--section-gold,var(--primary-highlight))');
+    rerender(<SectionTitle title="Details" accent="none" />);
+    expect(bar()).not.toBeInTheDocument();
+  });
+
+  it('puts the action on the first line, or in the middle on request', () => {
+    const { container, rerender } = render(<SectionTitle title="Details" action="Add" />);
+    const root = container.querySelector('[data-slot="section-title"]');
+    expect(root).toHaveClass('items-start', 'gap-(--section-title-gap,16px)');
+    rerender(<SectionTitle title="Details" action="Add" align="center" />);
+    expect(root).toHaveClass('items-center');
+    expect(root).not.toHaveClass('items-start');
   });
 
   it('swaps the bar for the icon tile when an icon is given', () => {

@@ -15,7 +15,7 @@ function DropdownMenuTrigger(props: MenuPrimitive.Trigger.Props) {
  * 12px nav radius, a stroke border and the mid shadow.
  */
 const menuSurfaceClasses = [
-  'min-w-44 origin-(--transform-origin) overflow-y-auto rounded-[var(--radius-nav,12px)] border border-stroke bg-popover p-1 text-text-primary shadow-mid outline-none',
+  'min-w-44 origin-(--transform-origin) overflow-y-auto rounded-[var(--radius-nav,12px)] border border-stroke bg-popover p-(--menu-p,4px) text-text-primary shadow-mid outline-none',
   'max-h-(--available-height)',
   'transition-[opacity,scale] duration-150 data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0',
   'motion-reduce:transition-none',
@@ -60,9 +60,9 @@ function DropdownMenuContent({
 }
 
 const itemClasses = [
-  'relative flex min-h-8 cursor-default items-center gap-field rounded-sm px-field py-1.5 text-b2 outline-none select-none',
+  'relative flex min-h-(--menu-item-h,32px) cursor-default items-center gap-field rounded-(--menu-item-radius,6px) px-(--menu-item-px,8px) py-1.5 text-menu-item outline-none select-none',
   'data-[highlighted]:bg-hover-row data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
-  "[&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0",
+  "[--icon-size:var(--menu-icon,1rem)] [&_svg:not([class*='size-'])]:size-(--menu-icon,1rem) [&_svg]:shrink-0",
 ].join(' ');
 
 /** Indents an item by the width of the check column, to align it with items that have a leading icon or check. */
@@ -165,7 +165,7 @@ function DropdownMenuSeparator({ className, ...props }: MenuPrimitive.Separator.
   return (
     <MenuPrimitive.Separator
       data-slot="dropdown-menu-separator"
-      className={cn('-mx-1 my-1 h-px bg-stroke-subtle', className)}
+      className={cn('mx-(--menu-separator-x,-4px) my-1 h-px bg-stroke-subtle', className)}
       {...props}
     />
   );

@@ -86,7 +86,7 @@ function NumberInput({
           data-slot="number-input-field"
           className={cn(
             'h-full min-w-0 flex-1 bg-transparent text-start text-control-input text-text-primary tabular-nums outline-none rtl:text-end',
-            'placeholder:text-text-muted disabled:cursor-not-allowed',
+            'placeholder:text-text-placeholder disabled:cursor-not-allowed',
           )}
         />
         {showSteppers ? (

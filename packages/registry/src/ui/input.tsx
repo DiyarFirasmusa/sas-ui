@@ -3,14 +3,15 @@ import { useState, type ChangeEvent } from 'react';
 import { cn } from '@/lib/utils';
 
 export const controlClasses = [
-  'flex h-control-input w-full min-w-0 items-center gap-field rounded-md border border-stroke-strong px-inline',
+  'flex h-control-input w-full min-w-0 items-center gap-field rounded-md border px-inline',
+  '[--field-border:var(--stroke-strong)] border-(color:--field-border) hover:[--field-border:var(--field-hover-border,var(--stroke-strong))]',
   'bg-surface text-body text-text-primary',
   'transition-[border-color,box-shadow] duration-150 ease-[ease] motion-reduce:transition-none',
-  'placeholder:text-text-muted',
+  'placeholder:text-text-placeholder',
   'autofill:[-webkit-text-fill-color:var(--text-primary)] autofill:[caret-color:var(--text-primary)] autofill:[transition:background-color_9999s_ease-out_0s]',
-  'outline-none focus-within:border-primary-highlight focus-within:shadow-[0_0_0_2px_var(--surface),0_0_0_4px_var(--primary-highlight)]',
-  'aria-invalid:border-danger aria-invalid:focus-within:border-danger aria-invalid:focus-within:shadow-[0_0_0_2px_var(--surface),0_0_0_4px_var(--danger)]',
-  'data-[invalid]:border-danger data-[invalid]:focus-within:border-danger data-[invalid]:focus-within:shadow-[0_0_0_2px_var(--surface),0_0_0_4px_var(--danger)]',
+  'outline-none focus-within:border-primary-highlight focus-within:shadow-[var(--surface)_0_0_0_var(--field-focus-gap,2px),var(--primary-highlight)_0_0_0_calc(var(--field-focus-gap,2px)+2px)]',
+  'aria-invalid:border-danger aria-invalid:focus-within:border-danger aria-invalid:focus-within:shadow-[var(--surface)_0_0_0_var(--field-focus-gap,2px),var(--danger)_0_0_0_calc(var(--field-focus-gap,2px)+2px)]',
+  'data-[invalid]:border-danger data-[invalid]:focus-within:border-danger data-[invalid]:focus-within:shadow-[var(--surface)_0_0_0_var(--field-focus-gap,2px),var(--danger)_0_0_0_calc(var(--field-focus-gap,2px)+2px)]',
   'disabled:cursor-not-allowed disabled:border-stroke disabled:bg-disabled-container disabled:text-text-inactive',
   'data-[disabled]:cursor-not-allowed data-[disabled]:border-stroke data-[disabled]:bg-disabled-container data-[disabled]:text-text-inactive',
 ].join(' ');

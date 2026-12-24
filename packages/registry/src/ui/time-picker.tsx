@@ -84,7 +84,7 @@ function assignRef<T>(ref: Ref<T> | undefined, node: T | null) {
 
 const segmentClasses = cn(
   'h-7 w-7 rounded-sm bg-transparent text-center text-control-input text-text-primary tabular-nums outline-none',
-  'caret-transparent placeholder:text-text-muted',
+  'caret-transparent placeholder:text-text-placeholder',
   'focus:bg-primary-light focus:text-primary-text',
   'disabled:cursor-not-allowed',
 );

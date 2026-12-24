@@ -35,7 +35,7 @@ function FilterMultiDropdown({
           'data-[popup-open]:border-primary-highlight cursor-pointer justify-between',
         )}
       >
-        <span className={cn('min-w-0 truncate', text === '' && 'text-text-muted')} dir="auto">
+        <span className={cn('min-w-0 truncate', text === '' && 'text-text-placeholder')} dir="auto">
           {text === '' ? placeholder : text}
         </span>
         <ChevronDownIcon className="text-text-secondary size-5 shrink-0" />

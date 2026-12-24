@@ -86,7 +86,20 @@ describe('PageHeader look', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveClass('text-heading-lg');
     expect(container.querySelector('[data-slot="page-header"]')).toHaveClass(
       'items-center',
-      'gap-card',
+      'gap-(--page-header-gap,24px)',
+    );
+  });
+});
+
+describe('PageHeader geometry', () => {
+  it('takes subtitle type and gaps from the preset', () => {
+    render(
+      <PageHeader title="Invoices" subtitle="All" actions={<button type="button">New</button>} />,
+    );
+    expect(screen.getByRole('banner')).toHaveClass('gap-(--page-header-gap,24px)');
+    expect(screen.getByText('All')).toHaveClass('text-page-subtitle', 'text-text-secondary');
+    expect(screen.getByRole('button', { name: 'New' }).parentElement).toHaveClass(
+      'gap-(--page-actions-gap,12px)',
     );
   });
 });

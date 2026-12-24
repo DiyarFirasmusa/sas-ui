@@ -127,7 +127,7 @@ function SelectValue({ className, children, ...props }: SelectValueProps) {
     <SelectPrimitive.Value
       data-slot="select-value"
       className={cn(
-        'min-w-0 flex-1 truncate text-start data-[placeholder]:text-text-muted',
+        'min-w-0 flex-1 truncate text-start data-[placeholder]:text-text-placeholder',
         className,
       )}
       {...props}

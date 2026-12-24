@@ -38,7 +38,7 @@ function DialogIconTile({ icon, tone = 'brand' }: DialogIconProps) {
       data-slot="dialog-icon-tile"
       aria-hidden="true"
       className={cn(
-        'inline-flex size-10 shrink-0 items-center justify-center rounded-md [&>svg]:size-5',
+        'inline-flex size-10 shrink-0 items-center justify-center rounded-md [&>svg]:size-(--dialog-tile-icon,1.25rem)',
         TILE_TONE[tone],
       )}
     >

@@ -63,19 +63,27 @@ describe('Input', () => {
     expect(input).toHaveClass(
       'rounded-md',
       'border',
-      'border-stroke-strong',
+      'border-(color:--field-border)',
+      'hover:[--field-border:var(--field-hover-border,var(--stroke-strong))]',
       'px-inline',
       'bg-surface',
       'text-body',
-      'placeholder:text-text-muted',
+      'placeholder:text-text-placeholder',
       'focus-within:border-primary-highlight',
-      'focus-within:shadow-[0_0_0_2px_var(--surface),0_0_0_4px_var(--primary-highlight)]',
+      'focus-within:shadow-[var(--surface)_0_0_0_var(--field-focus-gap,2px),var(--primary-highlight)_0_0_0_calc(var(--field-focus-gap,2px)+2px)]',
       'aria-invalid:border-danger',
       'disabled:bg-disabled-container',
       'disabled:text-text-inactive',
     );
     // Colours and sizes come from tokens, never from hardcoded pixels.
     expect(controlClasses).not.toMatch(/\brounded-(?:\[|lg)|\btext-b\d/);
+  });
+
+  it('lets a caller replace the border', () => {
+    render(<Input aria-label="Cell" className="border-transparent" />);
+    const input = screen.getByLabelText('Cell');
+    expect(input).toHaveClass('border-transparent');
+    expect(input).not.toHaveClass('border-(color:--field-border)');
   });
 
   it('autoDirection={false} keeps the UI direction for typed and controlled text', async () => {

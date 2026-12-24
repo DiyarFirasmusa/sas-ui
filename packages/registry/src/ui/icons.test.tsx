@@ -28,7 +28,7 @@ describe('icons', () => {
   it('merges a custom size over the default', () => {
     const { container } = render(<CloseIcon className="size-6" />);
     expect(container.querySelector('svg')).toHaveClass('size-6');
-    expect(container.querySelector('svg')).not.toHaveClass('size-4');
+    expect(container.querySelector('svg')).not.toHaveClass('size-(--icon-size,1rem)');
   });
 });
 

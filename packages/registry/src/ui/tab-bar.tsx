@@ -35,7 +35,7 @@ const tabVariants = variants(
     'transition-colors duration-150 motion-reduce:transition-none',
     'enabled:hover:text-text-primary disabled:cursor-not-allowed disabled:text-text-inactive',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-highlight',
-    '[&>svg]:size-4 [&>svg]:shrink-0',
+    '[&>svg]:size-(--tab-icon,1rem) [&>svg]:shrink-0',
   ],
   {
     variants: {

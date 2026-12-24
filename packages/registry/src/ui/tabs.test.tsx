@@ -1,7 +1,14 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { Tabs, TabsContent, TabsList, TabsTrigger, type TabsProps } from '@/components/ui/tabs';
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  tabsTriggerVariants,
+  type TabsProps,
+} from '@/components/ui/tabs';
 import { expectNoA11yViolations } from '@/test/a11y';
 import { renderWithLocale } from '@/test/render';
 
@@ -150,5 +157,11 @@ describe('TabsTrigger countTone', () => {
       'bg-primary-light',
       'group-data-[active]/tab:bg-surface',
     );
+  });
+});
+
+describe('Tabs icons', () => {
+  it('follow the tab icon size of the preset', () => {
+    expect(tabsTriggerVariants()).toContain('[--icon-size:var(--tab-icon,1rem)]');
   });
 });

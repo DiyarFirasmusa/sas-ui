@@ -310,7 +310,7 @@ function Combobox({
             aria-invalid={ariaInvalid}
             dir={hasText || selected ? 'auto' : undefined}
             data-slot="combobox-input"
-            className="text-body text-text-primary placeholder:text-text-muted h-full min-w-0 flex-1 bg-transparent outline-none disabled:cursor-not-allowed"
+            className="text-body text-text-primary placeholder:text-text-placeholder h-full min-w-0 flex-1 bg-transparent outline-none disabled:cursor-not-allowed"
           />
           {clearable ? (
             <ComboboxPrimitive.Clear

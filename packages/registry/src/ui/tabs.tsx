@@ -28,7 +28,7 @@ const tabsTriggerVariants = variants(
     'hover:text-text-primary data-[active]:text-text-primary',
     'focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--surface),inset_0_0_0_4px_var(--primary-highlight)]',
     'data-[disabled]:pointer-events-none data-[disabled]:text-text-inactive',
-    "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+    "[--icon-size:var(--tab-icon,1rem)] [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-(--tab-icon,1rem)",
   ],
   {
     variants: {

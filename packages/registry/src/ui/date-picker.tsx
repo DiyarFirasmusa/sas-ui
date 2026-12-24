@@ -152,7 +152,7 @@ function TriggerButton({
       <span
         id={valueId}
         data-placeholder={hasValue ? undefined : ''}
-        className="data-[placeholder]:text-text-muted min-w-0 flex-1 truncate text-start"
+        className="data-[placeholder]:text-text-placeholder min-w-0 flex-1 truncate text-start"
       >
         {display ?? placeholder}
       </span>

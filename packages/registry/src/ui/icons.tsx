@@ -6,7 +6,8 @@ export type IconProps = Omit<SVGProps<SVGSVGElement>, 'children'>;
 /**
  * Builds a 24px stroke icon. Decorative by default (aria-hidden); pass
  * `aria-label` to expose one. Direction-dependent glyphs (chevrons, arrows)
- * are mirrored in RTL by `mirror`.
+ * are mirrored in RTL by `mirror`. 16px, unless the control around it sets
+ * `--icon-size` (buttons, tabs and menus follow the preset's geometry).
  */
 function createIcon(displayName: string, paths: ReactNode, mirror = false) {
   function Icon({ className, ...props }: IconProps) {
@@ -23,7 +24,7 @@ function createIcon(displayName: string, paths: ReactNode, mirror = false) {
         aria-hidden={labelled ? undefined : true}
         role={labelled ? 'img' : undefined}
         focusable="false"
-        className={cn('size-4 shrink-0', mirror && 'rtl:-scale-x-100', className)}
+        className={cn('size-(--icon-size,1rem) shrink-0', mirror && 'rtl:-scale-x-100', className)}
         {...props}
       >
         {paths}

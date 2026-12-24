@@ -220,7 +220,10 @@ function SearchSelect({
       )}
     >
       <span
-        className={cn('min-w-0 flex-1 truncate text-start', !triggerLabel && 'text-text-muted')}
+        className={cn(
+          'min-w-0 flex-1 truncate text-start',
+          !triggerLabel && 'text-text-placeholder',
+        )}
         title={triggerLabel}
       >
         {triggerLabel ?? placeholder ?? labels.select}
@@ -292,7 +295,7 @@ function SearchSelect({
               onChange={(event) => updateQuery(event.target.value)}
               placeholder={searchPlaceholder ?? labels.search}
               aria-label={searchPlaceholder ?? labels.search}
-              className="text-body text-text-primary placeholder:text-text-muted h-7 min-w-0 flex-1 bg-transparent outline-none"
+              className="text-body text-text-primary placeholder:text-text-placeholder h-7 min-w-0 flex-1 bg-transparent outline-none"
             />
           </div>
         ) : null}
