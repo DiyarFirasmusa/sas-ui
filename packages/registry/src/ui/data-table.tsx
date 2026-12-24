@@ -18,6 +18,8 @@ import { createSelectColumn, getSelectLabel } from '@/components/ui/data-table-s
 import {
   DataTableEmptyPanel,
   DataTableErrorPanel,
+  DataTableProgress,
+  type DataTableEmpty,
   type DataTableStateLabels,
 } from '@/components/ui/data-table-states';
 import {
@@ -82,12 +84,6 @@ type DataTableState =
       refetching?: boolean;
     };
 
-interface DataTableEmpty {
-  title?: ReactNode;
-  description?: ReactNode;
-  action?: ReactNode;
-}
-
 interface DataTableProps<TData> {
   /** Column definitions. Use `meta` (see `DataTableColumnMeta`) for alignment, sticky and card roles. */
   columns: ColumnDef<TData>[];
@@ -116,6 +112,8 @@ interface DataTableProps<TData> {
   selectAll?: boolean;
   /** Actions for the selected rows of this page; shown in the bar above the table. */
   bulkActions?: (selectedRows: TData[]) => ReactNode;
+  /** Shows the selection as a `SelectionBar` in place of the title row; the `toolbar` stays. */
+  selectionBar?: boolean;
   /** Adds a "Columns" menu to show and hide columns. */
   columnMenu?: boolean;
   columnVisibility?: VisibilityState;
@@ -203,6 +201,7 @@ function DataTable<TData>({
   selectColumn = 'start',
   selectAll = true,
   bulkActions,
+  selectionBar = false,
   columnMenu = false,
   columnVisibility: visibilityProp,
   onColumnVisibilityChange,
@@ -365,7 +364,18 @@ function DataTable<TData>({
           })
         : '';
 
-  const showBulkBar = selectable && bulkActions !== undefined && selectedRows.length > 0;
+  const bulkBar =
+    selectable && bulkActions !== undefined && selectedRows.length > 0 ? (
+      <DataTableBulkBar
+        look={selectionBar ? 'selection' : 'default'}
+        count={selectedRows.length}
+        onClear={() => setSelection({})}
+        labels={labelOverrides}
+        className={embedded ? undefined : selectionBar ? 'mx-inline mt-inline' : 'mx-row mb-inline'}
+      >
+        {bulkActions(selectedRows)}
+      </DataTableBulkBar>
+    ) : null;
   const cardsMode = mobile === 'cards';
 
   return (
@@ -378,7 +388,9 @@ function DataTable<TData>({
         className,
       )}
     >
-      {title || titleActions ? (
+      {selectionBar && bulkBar ? (
+        bulkBar
+      ) : title || titleActions ? (
         <DataTableTitle
           title={title}
           count={pagination?.total ?? rows.length}
@@ -400,25 +412,12 @@ function DataTable<TData>({
         {toolbar}
       </DataTableTopBar>
 
-      {showBulkBar ? (
-        <DataTableBulkBar
-          count={selectedRows.length}
-          onClear={() => setSelection({})}
-          labels={labelOverrides}
-          className={embedded ? undefined : 'mx-row mb-inline'}
-        >
-          {bulkActions(selectedRows)}
-        </DataTableBulkBar>
-      ) : null}
+      {selectionBar ? null : bulkBar}
 
-      <div
-        aria-hidden="true"
-        className={cn('rounded-pill h-0.5 overflow-hidden', !embedded && 'relative z-10 -mb-0.5')}
-      >
-        {isRefetching ? (
-          <div className="rounded-pill bg-primary h-full w-1/3 animate-pulse motion-reduce:animate-none" />
-        ) : null}
-      </div>
+      <DataTableProgress
+        active={isRefetching}
+        className={embedded ? undefined : 'relative z-10 -mb-0.5'}
+      />
 
       <Table
         {...grid.tableProps}

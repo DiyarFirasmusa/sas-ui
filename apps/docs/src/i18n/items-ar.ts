@@ -308,6 +308,11 @@ export const ITEMS_AR: Record<string, { title: string; description: string }> = 
     title: 'الأيقونات',
     description: 'مجموعة أيقونات SVG بلا اعتماديات؛ الأيقونات الاتجاهية تنعكس في RTL.',
   },
+  'info-grid': {
+    title: 'شبكة المعلومات',
+    description:
+      'البطاقة الأولى في صفحة السجل: نوع السجل وعنوانه ومرجعه وحالته، ثم حقوله في عمودين أو أربعة، ومكان لمحتوى أطول.',
+  },
   input: {
     title: 'حقل إدخال',
     description: 'حقل نص يراعي اتجاه RTL (تلقائي أثناء الكتابة، ومن اليسار لليمين للرموز والبريد).',
@@ -410,6 +415,11 @@ export const ITEMS_AR: Record<string, { title: string; description: string }> = 
   'section-title': {
     title: 'عنوان قسم',
     description: 'عنوان قسم مع أيقونة ووصف وموضع للإجراء.',
+  },
+  'selection-bar': {
+    title: 'شريط التحديد',
+    description:
+      'شريط ملوّن يظهر مكان شريط الأدوات أثناء تحديد الصفوف: العدد وإجراءاته وزر لإلغاء التحديد.',
   },
   'select-parts': {
     title: 'قائمة اختيار (مركّبة)',

@@ -16,9 +16,7 @@ export const examples: Example[] = [
   {
     title: 'No results',
     description: 'The search/filter preset with localized wording.',
-    render: () => (
-      <EmptyState preset="no-results" actions={<Button variant="outline">Clear filters</Button>} />
-    ),
+    render: () => <EmptyState onClearFilters={() => {}} />,
   },
   {
     title: 'Page size',

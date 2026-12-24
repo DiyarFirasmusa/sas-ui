@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
 import { EmptyState } from '@/components/ui/empty-state';
 import { expectNoA11yViolations } from '@/test/a11y';
 import { renderWithLocale } from '@/test/render';
@@ -62,5 +63,23 @@ describe('EmptyState tile', () => {
     expect(tile()).toHaveClass('size-16', 'rounded-2xl');
     rerender(<EmptyState tone="danger" />);
     expect(tile()).toHaveClass('bg-danger/10', 'text-danger');
+  });
+});
+
+describe('EmptyState with filters applied', () => {
+  it.each([
+    ['en', 'No results found', 'Clear filters'],
+    ['ar', 'لا توجد نتائج', 'مسح التصفية'],
+  ] as const)('offers to clear them instead of its actions (%s)', async (locale, title, clear) => {
+    const onClearFilters = vi.fn();
+    renderWithLocale(
+      <EmptyState onClearFilters={onClearFilters} actions={<button type="button">New</button>} />,
+      { locale },
+    );
+    expect(screen.getByRole('heading', { name: title })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'New' })).not.toBeInTheDocument();
+    await expectNoA11yViolations();
+    await userEvent.click(screen.getByRole('button', { name: clear }));
+    expect(onClearFilters).toHaveBeenCalledOnce();
   });
 });

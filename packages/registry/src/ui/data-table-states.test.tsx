@@ -123,3 +123,34 @@ describe('table body states', () => {
     await expectNoA11yViolations(container);
   });
 });
+
+describe('DataTableEmptyPanel with filters applied', () => {
+  it.each([
+    ['en', 'Try changing the search or filters.', 'Clear filters'],
+    ['ar', 'جرّب تغيير البحث أو عوامل التصفية.', 'مسح التصفية'],
+  ] as const)(
+    'shows a hint and clears them instead of its action (%s)',
+    async (locale, hint, clear) => {
+      const onClearFilters = vi.fn();
+      renderWithLocale(
+        <DataTableEmptyPanel
+          onClearFilters={onClearFilters}
+          action={<button type="button">New</button>}
+        />,
+        { locale },
+      );
+      expect(screen.getByText(hint)).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'New' })).not.toBeInTheDocument();
+      await userEvent.click(screen.getByRole('button', { name: clear }));
+      expect(onClearFilters).toHaveBeenCalledOnce();
+    },
+  );
+
+  it('keeps its own description over the hint', () => {
+    renderWithLocale(
+      <DataTableEmptyPanel description="Nothing matched" onClearFilters={() => {}} />,
+    );
+    expect(screen.getByText('Nothing matched')).toBeInTheDocument();
+    expect(screen.queryByText('Try changing the search or filters.')).not.toBeInTheDocument();
+  });
+});

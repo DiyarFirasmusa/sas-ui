@@ -307,3 +307,58 @@ describe('data table export', () => {
     await expectNoA11yViolations(container);
   });
 });
+
+describe('DataTable selectionBar', () => {
+  const rows: Item[] = [
+    { id: 'a', name: 'Alpha', total: 1 },
+    { id: 'b', name: 'Beta', total: 2 },
+  ];
+
+  function table(props: Partial<DataTableProps<Item>> = {}) {
+    return (
+      <DataTable<Item>
+        columns={[{ accessorKey: 'name', header: 'Name' }]}
+        data={rows}
+        getRowId={(row) => row.id}
+        state={{ status: 'success' }}
+        title="Invoices"
+        toolbar={<input aria-label="Search invoices" />}
+        selectable
+        bulkActions={(selected) => <button type="button">Approve {selected.length}</button>}
+        {...props}
+      />
+    );
+  }
+
+  it.each([
+    ['en', '1 selected on this page', 'Clear selection', 'Bulk actions'],
+    ['ar', 'تم تحديد 1 في هذه الصفحة', 'إلغاء التحديد', 'إجراءات جماعية'],
+  ] as const)(
+    'takes the place of the title and keeps the toolbar (%s)',
+    async (locale, text, clear, name) => {
+      renderWithLocale(table({ selectionBar: true }), { locale });
+      const search = screen.getByRole('textbox', { name: 'Search invoices' });
+      await userEvent.type(search, 'alp');
+      await userEvent.click(screen.getAllByRole('checkbox')[1]!);
+      const bar = screen.getByRole('toolbar', { name });
+      expect(bar).toHaveAttribute('data-slot', 'selection-bar');
+      expect(within(bar).getByText(text)).toBeInTheDocument();
+      expect(within(bar).getByRole('button', { name: 'Approve 1' })).toBeInTheDocument();
+      expect(within(bar).queryByRole('status')).not.toBeInTheDocument();
+      expect(screen.queryByRole('heading', { name: 'Invoices' })).not.toBeInTheDocument();
+      expect(screen.getByRole('textbox', { name: 'Search invoices' })).toBe(search);
+      expect(search).toHaveValue('alp');
+      await expectNoA11yViolations();
+      await userEvent.click(within(bar).getByRole('button', { name: clear }));
+      expect(screen.getByRole('heading', { name: 'Invoices' })).toBeInTheDocument();
+      expect(screen.queryByRole('toolbar')).not.toBeInTheDocument();
+    },
+  );
+
+  it('keeps the title and the plain bar without it', async () => {
+    renderWithLocale(table());
+    await userEvent.click(screen.getAllByRole('checkbox')[1]!);
+    expect(screen.getByRole('heading', { name: 'Invoices' })).toBeInTheDocument();
+    expect(screen.getByRole('toolbar')).toHaveAttribute('data-slot', 'data-table-bulk-bar');
+  });
+});

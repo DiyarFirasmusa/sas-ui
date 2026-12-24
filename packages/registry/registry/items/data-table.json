@@ -3,7 +3,7 @@
   "type": "ui",
   "category": "data",
   "title": "Data table",
-  "description": "Server-driven table on TanStack Table with sorting, selection, bulk actions, column visibility, sticky columns, row actions, states and mobile cards. Opt-in: row virtualisation, RTL-aware grid keyboard navigation, row grouping and CSV export.",
+  "description": "Server-driven table on TanStack Table with sorting, selection, bulk actions, column visibility, sticky columns, row actions, states and mobile cards. Opt-in: selection bar in place of the title, clear-filters empty state, row virtualisation, RTL-aware grid keyboard navigation, row grouping and CSV export.",
   "files": [
     "ui/data-table.tsx",
     "ui/data-table-body.tsx",

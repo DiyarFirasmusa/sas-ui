@@ -7,16 +7,22 @@ import { TableCell, TableRow } from '@/components/ui/table';
 import { useLabels, type Messages } from '@/lib/locale';
 import { cn } from '@/lib/utils';
 
-const messages: Messages<'errorTitle' | 'retry' | 'emptyTitle'> = {
+const messages: Messages<
+  'errorTitle' | 'retry' | 'emptyTitle' | 'clearFilters' | 'clearFiltersHint'
+> = {
   en: {
     errorTitle: 'Could not load the data',
     retry: 'Retry',
     emptyTitle: 'No results',
+    clearFilters: 'Clear filters',
+    clearFiltersHint: 'Try changing the search or filters.',
   },
   ar: {
     errorTitle: 'تعذر تحميل البيانات',
     retry: 'إعادة المحاولة',
     emptyTitle: 'لا توجد نتائج',
+    clearFilters: 'مسح التصفية',
+    clearFiltersHint: 'جرّب تغيير البحث أو عوامل التصفية.',
   },
 };
 
@@ -63,11 +69,16 @@ function DataTableErrorPanel({
   );
 }
 
-interface DataTableEmptyProps {
+interface DataTableEmpty {
   title?: ReactNode;
   description?: ReactNode;
-  /** A call to action, for example a "Create" button or "Clear filters". */
+  /** A call to action, for example a "Create" button. */
   action?: ReactNode;
+  /** Pass it while filters are applied: shows "Clear filters" instead of `action`, with a hint. */
+  onClearFilters?: () => void;
+}
+
+interface DataTableEmptyProps extends DataTableEmpty {
   labels?: DataTableStateLabels;
   className?: string;
 }
@@ -77,10 +88,12 @@ function DataTableEmptyPanel({
   title,
   description,
   action,
+  onClearFilters,
   labels: overrides,
   className,
 }: DataTableEmptyProps) {
   const labels = useLabels(messages, overrides);
+  const text = description ?? (onClearFilters ? labels.clearFiltersHint : null);
   return (
     <div
       data-slot="data-table-empty"
@@ -97,9 +110,26 @@ function DataTableEmptyPanel({
       </span>
       <div className="gap-field flex flex-col items-center">
         <p className="text-title text-text-primary">{title ?? labels.emptyTitle}</p>
-        {description ? <p className="text-body-sm text-text-secondary">{description}</p> : null}
+        {text ? <p className="text-body-sm text-text-secondary">{text}</p> : null}
       </div>
-      {action}
+      {onClearFilters ? (
+        <Button variant="outline" onClick={onClearFilters}>
+          {labels.clearFilters}
+        </Button>
+      ) : (
+        action
+      )}
+    </div>
+  );
+}
+
+/** Thin bar over the table while a later page or sort loads; keeps its room when idle. */
+function DataTableProgress({ active, className }: { active: boolean; className?: string }) {
+  return (
+    <div aria-hidden="true" className={cn('rounded-pill h-0.5 overflow-hidden', className)}>
+      {active ? (
+        <div className="rounded-pill bg-primary h-full w-1/3 animate-pulse motion-reduce:animate-none" />
+      ) : null}
     </div>
   );
 }
@@ -177,8 +207,9 @@ function DataTableSkeletonCards({ rowCount }: { rowCount: number }) {
 export {
   DataTableEmptyPanel,
   DataTableErrorPanel,
+  DataTableProgress,
   DataTableSkeletonCards,
   DataTableSkeletonRows,
   DataTableStateRow,
 };
-export type { DataTableEmptyProps, DataTableErrorProps, DataTableStateLabels };
+export type { DataTableEmpty, DataTableEmptyProps, DataTableErrorProps, DataTableStateLabels };
