@@ -4,8 +4,8 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { FilterField } from '@/components/ui/filter-bar-fields';
 import { filterBarMessages } from '@/components/ui/filter-bar-messages';
-import { ChevronDownIcon, CloseIcon, SearchIcon } from '@/components/ui/icons';
-import { Input } from '@/components/ui/input';
+import { FilterMultiOptions } from '@/components/ui/filter-multi-dropdown';
+import { ChevronDownIcon, CloseIcon } from '@/components/ui/icons';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { SelectContent, SelectEmpty, SelectItem, SelectRoot } from '@/components/ui/select-parts';
 import { formatCalendarDate, formatCalendarDateRange } from '@/lib/calendar-systems';
@@ -251,51 +251,20 @@ function MultiSelectMenu({
   labels,
   onClose,
 }: ChipProps<'multi-select'> & { onClose: () => void }) {
-  const [query, setQuery] = useState('');
   const [draft, setDraft] = useState(value);
   const { staged = false } = definition;
   const current = staged ? draft : value;
   const change = staged ? setDraft : onChange;
-  const selected: unknown[] = Array.isArray(current) ? current : [];
   return (
     <>
-      {definition.searchable ? (
-        <div className="relative mb-2">
-          <SearchIcon className="text-text-secondary pointer-events-none absolute inset-s-3 top-1/2 size-4 -translate-y-1/2" />
-          <Input
-            size="sm"
-            type="search"
-            value={query}
-            placeholder={labels.search}
-            aria-label={labels.search}
-            className="ps-9"
-            onChange={(event) => setQuery(event.target.value)}
-          />
-        </div>
-      ) : null}
-      <ul className="flex max-h-72 flex-col overflow-y-auto" aria-label={definition.label}>
-        {definition.options
-          .filter((option) => option.label.toLowerCase().includes(query.trim().toLowerCase()))
-          .map((option) => (
-            <li key={option.value}>
-              <label className="text-body hover:bg-hover-row flex h-10 cursor-pointer items-center gap-2 rounded-md px-3">
-                <Checkbox
-                  checked={selected.includes(option.value)}
-                  onCheckedChange={(checked) => {
-                    const next = checked
-                      ? [...selected, option.value]
-                      : selected.filter((item) => item !== option.value);
-                    change(next.length > 0 ? next : undefined);
-                  }}
-                />
-                <span className="min-w-0 flex-1 truncate">{option.label}</span>
-                {option.count === undefined ? null : (
-                  <span className="text-text-muted text-caption tabular-nums">{option.count}</span>
-                )}
-              </label>
-            </li>
-          ))}
-      </ul>
+      <FilterMultiOptions
+        label={definition.label}
+        options={definition.options}
+        selected={Array.isArray(current) ? current : []}
+        searchable={definition.searchable}
+        labels={labels}
+        onChange={(next) => change(next.length > 0 ? next : undefined)}
+      />
       {definition.footer || staged ? (
         <MenuFooter
           labels={labels}

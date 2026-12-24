@@ -86,7 +86,7 @@ describe('FilterBarChip', () => {
     const { rerender } = render(chip([]));
     await userEvent.click(screen.getByRole('combobox', { name: 'Branch' }));
     expect(await screen.findByText('Loading…')).toBeInTheDocument();
-    expect(onOpenChange).toHaveBeenLastCalledWith(true);
+    await waitFor(() => expect(onOpenChange).toHaveBeenLastCalledWith(true));
     rerender(chip([{ value: 'a', label: 'Head office' }]));
     expect(await screen.findByRole('option', { name: 'Head office' })).toBeInTheDocument();
     expect(screen.queryByText('Loading…')).not.toBeInTheDocument();

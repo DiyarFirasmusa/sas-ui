@@ -29,6 +29,7 @@ export const filterBarMessages: Messages<
   | 'loadError'
   | 'retry'
   | 'showResults'
+  | 'noOptions'
 > = {
   en: {
     search: 'Search',
@@ -59,6 +60,7 @@ export const filterBarMessages: Messages<
     loadError: 'Could not load the filters.',
     retry: 'Retry',
     showResults: 'Show {count} results',
+    noOptions: 'No matching options',
   },
   ar: {
     search: 'بحث',
@@ -90,5 +92,6 @@ export const filterBarMessages: Messages<
     loadError: 'تعذر تحميل عوامل التصفية.',
     retry: 'إعادة المحاولة',
     showResults: 'عرض {count} نتيجة',
+    noOptions: 'لا توجد خيارات مطابقة',
   },
 };

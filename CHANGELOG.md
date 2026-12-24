@@ -12,6 +12,8 @@ All notable changes are recorded here. The format follows
 - `SidebarIdentity`: who is signed in at the bottom of the sidebar, display only.
 - A quiet top bar without borders: `TopbarAccount` and `NotificationsMenu` take `quiet`, and `TopbarThemeToggle` and `TopbarLanguagePicker` are single icon buttons.
 - New `info-grid`: the first card of a record page.
+- The multi-select dropdown of `FilterBar` follows `searchable` and shows the count of each option; `FilterMultiDropdown` takes `summary="first"` (first pick and "+N").
+- `DatePicker` takes `showToday` for a button under the calendar that picks today.
 - New `selection-bar`; `DataTable` shows it in place of its title with `selectionBar`.
 - `EmptyState` and the `empty` of `DataTable` take `onClearFilters` for a "Clear filters" button.
 - `FilterBar` takes `onDraftChange`, called when the full form opens and on every edit in it, so `resultCount` can follow the edits.
@@ -52,6 +54,7 @@ All notable changes are recorded here. The format follows
 
 ### Fixed
 
+- `numeric` dates in English are written day first, so filters and fields agree with Arabic and with the tables.
 - `TopbarAccount` is named after the text it shows, the role included, and the initials in it and in `SidebarUser` are no longer read out.
 - The shortcut caps of `global-search` and `search-input` and the count of `NotificationsMenu` sit at the end of the box in Arabic too; they were over the magnifier.
 - A Latin entity or user name in the sidebar card, the sidebar header and the account menu lines up with the Arabic text around it.

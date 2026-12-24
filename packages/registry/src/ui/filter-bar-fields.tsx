@@ -182,6 +182,7 @@ function FilterField({ definition, value, onChange, labels }: FilterFieldProps) 
               label={definition.label}
               options={definition.options}
               selected={selected}
+              searchable={definition.searchable}
               placeholder={labels.any}
               onChange={(next) => onChange(next)}
             />
