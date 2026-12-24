@@ -181,10 +181,10 @@ export const ALIAS_TOKENS: Record<string, CoreTokenName> = {
 };
 
 /**
- * Component geometry: how tall, round and large-typed controls are. Two house
- * systems exist — the compact one of the inventory/tourism dashboards and the
- * comfortable one of the HR dashboard. Components read these through the
- * `h-control*`, `rounded-control` and `text-control*` utilities.
+ * Component geometry: how tall, round and large-typed controls are. Two sets
+ * exist: the shared `DEFAULT_GEOMETRY` and the smaller `ERP_CORE_GEOMETRY` of
+ * `hr` and `accounts`. Components read these through the `h-control*`,
+ * `rounded-control` and `text-control*` utilities.
  */
 export interface Geometry {
   /** Default button height. */
@@ -200,6 +200,15 @@ export interface Geometry {
   buttonFont: string;
   /** `font` shorthand for text typed into fields. */
   inputFont: string;
+  /** Icon size in default and large buttons. Default 18px. */
+  controlIcon?: string;
+  /**
+   * Order of a dialog's actions on one line. They come primary first in the
+   * markup: `row` (default) puts it at the inline start, `row-reverse` at the end.
+   */
+  dialogActions?: 'row' | 'row-reverse';
+  /** Fill of the switch knob. Follows `surface` when omitted. */
+  switchThumb?: string;
 }
 
 export const DEFAULT_GEOMETRY: Geometry = {
@@ -212,6 +221,22 @@ export const DEFAULT_GEOMETRY: Geometry = {
   buttonPaddingX: '20px',
   buttonFont: '500 16px / 1.2 var(--font-sans)',
   inputFont: '400 14px / 1.5 var(--font-sans)',
+};
+
+/** The "ERP Core — Design System" control sizes, used by the presets that follow that file. */
+export const ERP_CORE_GEOMETRY: Geometry = {
+  controlHeight: '40px',
+  controlHeightLg: '46px',
+  controlHeightSm: '32px',
+  controlHeightXs: '28px',
+  inputHeight: '40px',
+  controlRadius: '10px',
+  buttonPaddingX: '16px',
+  buttonFont: '600 14px / 22px var(--font-sans)',
+  inputFont: '400 14px / 22px var(--font-sans)',
+  controlIcon: '20px',
+  dialogActions: 'row-reverse',
+  switchThumb: '#ffffff',
 };
 
 export interface Preset {

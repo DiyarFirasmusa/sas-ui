@@ -41,12 +41,30 @@ describe('generate-css', () => {
 });
 
 describe('geometry', () => {
-  it('emits the same control geometry for every preset', () => {
-    for (const entry of PRESETS) {
+  it('emits the shared control geometry for presets that set none', () => {
+    for (const entry of PRESETS.filter((preset) => !preset.geometry)) {
       const css = presetToCss(entry, 'root');
       expect(css).toContain('--control-h: 44px;');
       expect(css).toContain('--control-h-input: 44px;');
       expect(css).toContain('--control-radius: 10px;');
+      expect(css).toContain('--control-icon: 18px;');
+      expect(css).toContain('--dialog-actions-direction: row;');
+      expect(css).toContain('--switch-thumb: initial;');
+    }
+  });
+
+  it('gives hr and accounts the ERP Core control sizes', () => {
+    const sized = PRESETS.filter((preset) => preset.geometry);
+    expect(sized.map((preset) => preset.name).toSorted()).toEqual(['accounts', 'hr']);
+    for (const entry of sized) {
+      const css = presetToCss(entry, 'root');
+      expect(css).toContain('--control-h: 40px;');
+      expect(css).toContain('--control-h-lg: 46px;');
+      expect(css).toContain('--control-h-sm: 32px;');
+      expect(css).toContain('--control-h-input: 40px;');
+      expect(css).toContain('--control-icon: 20px;');
+      expect(css).toContain('--dialog-actions-direction: row-reverse;');
+      expect(css).toContain('--switch-thumb: #ffffff;');
     }
   });
 });

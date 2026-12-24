@@ -28,7 +28,7 @@
   --spacing-section: 40px;
   --spacing-region: 48px;
 
-  /* Control geometry is the same for every preset: h-control, h-control-lg,
+  /* Control geometry, set per preset: h-control, h-control-lg,
      h-control-sm, h-control-xs and h-control-input; px-control-x is the
      button's inline padding. */
   --spacing-control: var(--control-h, 44px);

@@ -41,6 +41,10 @@ function geometryDeclarations(geometry: Geometry): string {
     `  --control-px: ${geometry.buttonPaddingX};`,
     `  --type-control: ${geometry.buttonFont};`,
     `  --type-control-input: ${geometry.inputFont};`,
+    // Always written, so a preset applied to a subtree does not inherit them from the page's.
+    `  --control-icon: ${geometry.controlIcon ?? '18px'};`,
+    `  --dialog-actions-direction: ${geometry.dialogActions ?? 'row'};`,
+    `  --switch-thumb: ${geometry.switchThumb ?? 'initial'};`,
   ].join('\n');
 }
 
