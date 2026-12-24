@@ -380,3 +380,40 @@ describe('FilterBar locale and accessibility', () => {
     await expectNoA11yViolations(container);
   });
 });
+
+describe('FilterBar drawer', () => {
+  it.each([
+    ['en', 'Filters (1)', 'Clear all', 'Show 31 results', 'Name'],
+    ['ar', 'التصفية (1)', 'مسح الكل', 'عرض 31 نتيجة', 'Name'],
+  ] as const)(
+    'reports edits before applying them, clears and submits (%s)',
+    async (locale, open, clear, submit, field) => {
+      const onChange = vi.fn();
+      const onDraftChange = vi.fn();
+      renderWithLocale(
+        <Harness
+          inlineFilters={[]}
+          panel="drawer"
+          resultCount={31}
+          initial={{ name: 'x' }}
+          onChange={onChange}
+          onDraftChange={onDraftChange}
+        />,
+        { locale },
+      );
+      expect(onDraftChange).not.toHaveBeenCalled();
+      await userEvent.click(screen.getByRole('button', { name: open }));
+      const drawer = await screen.findByRole('dialog');
+      expect(drawer).toHaveClass('w-[min(25rem,100vw)]');
+      expect(drawer).toHaveAttribute('data-side', 'end');
+      expect(onDraftChange).toHaveBeenLastCalledWith({ name: 'x' });
+      await userEvent.type(within(drawer).getByRole('textbox', { name: field }), 'y');
+      expect(onDraftChange).toHaveBeenLastCalledWith(expect.objectContaining({ name: 'xy' }));
+      await userEvent.click(within(drawer).getByRole('button', { name: clear }));
+      expect(within(drawer).getByRole('textbox', { name: field })).toHaveValue('');
+      expect(onChange).not.toHaveBeenCalled();
+      await userEvent.click(within(drawer).getByRole('button', { name: submit }));
+      expect(onChange).toHaveBeenCalledOnce();
+    },
+  );
+});

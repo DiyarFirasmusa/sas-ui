@@ -66,7 +66,10 @@ interface FilterBarProps {
   defaultPanelOpen?: boolean;
   /** Key of an inline chip whose menu starts open, for static examples and screenshots. */
   defaultOpenChip?: string;
+  /** Shows "Show {count} results" on the drawer's submit button, for the values `onDraftChange` last gave. */
   resultCount?: number;
+  /** Called when the full form opens and on every edit in it, before anything is applied: fetch `resultCount` for it. */
+  onDraftChange?: (draft: FilterValues) => void;
   /** Extra controls after the filters button (export, view switch…). */
   actions?: ReactNode;
   labels?: FilterBarLabels;
@@ -95,6 +98,7 @@ function FilterBar({
   defaultPanelOpen = false,
   defaultOpenChip,
   resultCount,
+  onDraftChange,
   actions,
   labels: labelOverrides,
   className,
@@ -104,8 +108,8 @@ function FilterBar({
   const [text, setText] = useState(external);
   const debounced = useDebouncedValue(text, searchDelay);
   const lastPushed = useRef(external);
-  const latest = useRef({ value, onChange });
-  latest.current = { value, onChange };
+  const latest = useRef({ value, onChange, onDraftChange });
+  latest.current = { value, onChange, onDraftChange };
   const [open, setOpen] = useState(defaultPanelOpen);
   const [openChip, setOpenChip] = useState(defaultOpenChip);
   const [draft, setDraft] = useState<FilterValues>(() => ({ ...value }));
@@ -130,6 +134,12 @@ function FilterBar({
       setText(external);
     }
   }, [external]);
+
+  useEffect(() => {
+    if (open) {
+      latest.current.onDraftChange?.(draft);
+    }
+  }, [open, draft]);
 
   const activeCount = countActiveFilters(filters, value);
   const chips = getFilterChips(filters, value, {
@@ -334,7 +344,7 @@ function FilterBar({
                         variant="outline"
                         onClick={() => setDraft(clearFilters(filters, draft))}
                       >
-                        {labels.reset}
+                        {labels.clearAll}
                       </Button>
                     </SheetFooter>
                   </form>
