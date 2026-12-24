@@ -26,8 +26,9 @@ function walk(directory: string): string[] {
 const sourceFiles = walk(SRC_DIR)
   .map((file) => file.replaceAll('\\', '/'))
   .filter(
-  (file) => /\.(ts|tsx)$/.test(file) && !/\.test\.(ts|tsx)$/.test(file) && !file.includes('/test/'),
-);
+    (file) =>
+      /\.(ts|tsx)$/.test(file) && !/\.test\.(ts|tsx)$/.test(file) && !file.includes('/test/'),
+  );
 
 describe('registry integrity', () => {
   const manifests = readManifests();

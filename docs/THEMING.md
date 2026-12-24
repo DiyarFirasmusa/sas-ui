@@ -15,7 +15,7 @@ groups (`packages/tokens/src/token-names.ts`):
 | tags     | 8 hues (`green red yellow orange cyan purple blue neutral`), each a text colour and a translucent container                                   |
 | neutral  | `neutral-700 … neutral-50`                                                                                                                    |
 | sidebar  | `sidebar sidebar-foreground sidebar-accent(-foreground) sidebar-selected(-foreground) sidebar-border sidebar-ring`                            |
-| accents  | `gold(-foreground) coral auth-panel-from/to brand-tile(-foreground)`                                                                                       |
+| accents  | `gold(-foreground) coral auth-panel-from/to brand-tile(-foreground)`                                                                          |
 | charts   | `chart-1 … chart-5`                                                                                                                           |
 
 The generator also emits shadcn-style aliases as `var()` references
@@ -33,11 +33,11 @@ line-height, weight and family) and the base layer (focus ring, reduced motion).
 
 ## Presets
 
-| Preset       | Character                                         | Source                                                                                     |
-| ------------ | ------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| `inventory`  | warm burgundy on charcoal                         | `erp-Inventory-frontend`                                                                   |
-| `hr`         | plum + gold, deep plum sidebar                    | `erp-hr-frontend` (text-muted and tag-yellow nudged to pass AA — noted in the file header) |
-| `dms`        | soft yellow on matte charcoal                     | `erp-DMS-frontend` (imported as is; `danger-hover` added one step off `danger`) |
+| Preset      | Character                      | Source                                                                                     |
+| ----------- | ------------------------------ | ------------------------------------------------------------------------------------------ |
+| `inventory` | warm burgundy on charcoal      | `erp-Inventory-frontend`                                                                   |
+| `hr`        | plum + gold, deep plum sidebar | `erp-hr-frontend` (text-muted and tag-yellow nudged to pass AA — noted in the file header) |
+| `dms`       | soft yellow on matte charcoal  | `erp-DMS-frontend` (imported as is; `danger-hover` added one step off `danger`)            |
 
 ### Using them
 

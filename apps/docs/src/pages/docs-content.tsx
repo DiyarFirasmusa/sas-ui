@@ -157,8 +157,8 @@ export const DOCS: Record<DocSlug, DocPage> = {
     body: (
       <>
         <P>
-          A preset is data: a light and a dark map of 85 tokens. The generator turns it into
-          CSS variables and a Tailwind <Code>@theme inline</Code> mapping, so utilities such as{' '}
+          A preset is data: a light and a dark map of 85 tokens. The generator turns it into CSS
+          variables and a Tailwind <Code>@theme inline</Code> mapping, so utilities such as{' '}
           <Code>bg-surface</Code>, <Code>text-text-muted</Code> and <Code>border-stroke</Code> read
           live variables — switching needs no rebuild.
         </P>

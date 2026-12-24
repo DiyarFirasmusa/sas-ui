@@ -227,9 +227,9 @@ function SearchSelect({
       </span>
       {canClear ? <span aria-hidden className="w-7 shrink-0" /> : null}
       {triggerIcon === 'search' ? (
-        <SearchIcon className="size-5 shrink-0 text-text-secondary" />
+        <SearchIcon className="text-text-secondary size-5 shrink-0" />
       ) : (
-        <ChevronDownIcon className="size-5 shrink-0 text-text-secondary" />
+        <ChevronDownIcon className="text-text-secondary size-5 shrink-0" />
       )}
     </PopoverTrigger>
   );
@@ -257,7 +257,7 @@ function SearchSelect({
               type="button"
               aria-label={labels.clear}
               title={labels.clear}
-              className="absolute end-10 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-md text-text-secondary outline-none hover:bg-hover-row hover:text-text-primary focus-visible:bg-hover-row [&_svg]:size-4"
+              className="text-text-secondary hover:bg-hover-row hover:text-text-primary focus-visible:bg-hover-row absolute end-10 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-md outline-none [&_svg]:size-4"
               onClick={() => {
                 clear();
                 triggerRef.current?.focus();
@@ -284,15 +284,15 @@ function SearchSelect({
         className="flex w-full min-w-48 flex-col p-0"
       >
         {showSearch ? (
-          <div className="flex items-center gap-field border-b border-stroke px-inline py-2">
-            <SearchIcon className="size-5 shrink-0 text-text-secondary" />
+          <div className="gap-field border-stroke px-inline flex items-center border-b py-2">
+            <SearchIcon className="text-text-secondary size-5 shrink-0" />
             <input
               autoFocus
               value={query}
               onChange={(event) => updateQuery(event.target.value)}
               placeholder={searchPlaceholder ?? labels.search}
               aria-label={searchPlaceholder ?? labels.search}
-              className="h-7 min-w-0 flex-1 bg-transparent text-body text-text-primary outline-none placeholder:text-text-muted"
+              className="text-body text-text-primary placeholder:text-text-muted h-7 min-w-0 flex-1 bg-transparent outline-none"
             />
           </div>
         ) : null}
@@ -320,7 +320,11 @@ function SearchSelect({
                 (isControlled && query.trim() === '' ? labels.typeToSearch : labels.noResults)}
             </p>
           ) : (
-            <div role="listbox" aria-label={ariaLabel} aria-multiselectable={isMultiple || undefined}>
+            <div
+              role="listbox"
+              aria-label={ariaLabel}
+              aria-multiselectable={isMultiple || undefined}
+            >
               {shown.map((option) => {
                 const isSelected = isMultiple
                   ? selectedValues.includes(option.value)
@@ -353,7 +357,7 @@ function SearchSelect({
                     <span className="min-w-0 flex-1">
                       <span className="block truncate">{option.label}</span>
                       {option.description ? (
-                        <span className="block truncate text-caption text-text-secondary">
+                        <span className="text-caption text-text-secondary block truncate">
                           {option.description}
                         </span>
                       ) : null}
