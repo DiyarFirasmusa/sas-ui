@@ -99,6 +99,23 @@ describe('Sidebar', () => {
     });
   });
 
+  it('hides the brand text and the status in the rail, and keeps its children', () => {
+    render(
+      <SidebarContext value={{ ...base, collapsed: true, toggleCollapsed: () => {} }}>
+        <Sidebar>
+          <SidebarBrand logo={<span>L</span>} title="SAS Suite" />
+          <SidebarFooter status="All systems operational">
+            <p>Footer</p>
+          </SidebarFooter>
+        </Sidebar>
+      </SidebarContext>,
+    );
+    expect(screen.getByText('SAS Suite').parentElement).toHaveClass('sr-only');
+    expect(screen.getByText('L')).toBeInTheDocument();
+    expect(screen.queryByText('All systems operational')).not.toBeInTheDocument();
+    expect(screen.getByText('Footer')).toBeInTheDocument();
+  });
+
   it('localises the landmark label in Arabic', () => {
     renderWithLocale(<Harness />, { locale: 'ar' });
     expect(screen.getByRole('complementary', { name: 'الشريط الجانبي' })).toBeInTheDocument();

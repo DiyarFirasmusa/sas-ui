@@ -1,7 +1,12 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { TopbarLanguageMenu, TopbarThemeSwitch } from '@/components/ui/topbar-actions';
+import {
+  TopbarLanguageMenu,
+  TopbarLanguagePicker,
+  TopbarThemeSwitch,
+  TopbarThemeToggle,
+} from '@/components/ui/topbar-actions';
 import { expectNoA11yViolations } from '@/test/a11y';
 import { renderWithLocale } from '@/test/render';
 
@@ -64,4 +69,54 @@ describe('TopbarLanguageMenu', () => {
     );
     await expectNoA11yViolations(container);
   });
+});
+
+describe('TopbarThemeToggle', () => {
+  it.each([
+    ['en', 'Dark', 'Light'],
+    ['ar', 'داكن', 'فاتح'],
+  ] as const)(
+    'is one quiet button named after the mode it turns on (%s)',
+    async (locale, dark, light) => {
+      const onModeChange = vi.fn();
+      const { rerender } = renderWithLocale(
+        <TopbarThemeToggle mode="light" onModeChange={onModeChange} />,
+        { locale },
+      );
+      const button = screen.getByRole('button', { name: dark });
+      expect(button).toHaveClass('size-10', 'rounded-control');
+      expect(button).not.toHaveClass('border');
+      await userEvent.click(button);
+      expect(onModeChange).toHaveBeenLastCalledWith('dark');
+      rerender(<TopbarThemeToggle mode="dark" onModeChange={onModeChange} />);
+      await userEvent.click(screen.getByRole('button', { name: light }));
+      expect(onModeChange).toHaveBeenLastCalledWith('light');
+      await expectNoA11yViolations();
+    },
+  );
+});
+
+describe('TopbarLanguagePicker', () => {
+  it.each([
+    ['en', 'Language', 'English', 'العربية', 'ar'],
+    ['ar', 'اللغة', 'العربية', 'English', 'en'],
+  ] as const)(
+    'lists both languages and ticks the current one (%s)',
+    async (locale, name, current, other, next) => {
+      const onLocaleChange = vi.fn();
+      renderWithLocale(<TopbarLanguagePicker locale={locale} onLocaleChange={onLocaleChange} />, {
+        locale,
+      });
+      const button = screen.getByRole('button', { name });
+      expect(button).toHaveTextContent('');
+      await userEvent.click(button);
+      expect(await screen.findByRole('menuitem', { name: current })).toHaveAttribute(
+        'aria-current',
+        'true',
+      );
+      await expectNoA11yViolations();
+      await userEvent.click(screen.getByRole('menuitem', { name: other }));
+      expect(onLocaleChange).toHaveBeenCalledExactlyOnceWith(next);
+    },
+  );
 });

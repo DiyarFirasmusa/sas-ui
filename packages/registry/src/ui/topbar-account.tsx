@@ -28,7 +28,10 @@ interface TopbarAccountProps {
   avatarSrc?: string;
   /** Menu entries: `DropdownMenuItem`s and separators. */
   children: ReactNode;
+  /** Replaces the button's name; keep the visible name and role in it. */
   label?: string;
+  /** Borderless trigger with a round avatar, beside `quiet` icon buttons. */
+  quiet?: boolean;
   className?: string;
 }
 
@@ -44,6 +47,7 @@ function TopbarAccount({
   avatarSrc,
   children,
   label,
+  quiet = false,
   className,
 }: TopbarAccountProps) {
   const labels = useLabels(messages);
@@ -51,10 +55,23 @@ function TopbarAccount({
     <DropdownMenu>
       <DropdownMenuTrigger
         data-slot="topbar-account"
-        aria-label={label ?? fillTemplate(labels.accountOf, { name })}
-        className={cn(topbarChip('account'), 'min-w-0 text-start', className)}
+        aria-label={
+          label ?? fillTemplate(labels.accountOf, { name: role ? `${name} ${role}` : name })
+        }
+        className={cn(
+          topbarChip(quiet ? 'quiet-account' : 'account'),
+          'min-w-0 text-start',
+          className,
+        )}
       >
-        <Avatar name={name} src={avatarSrc} size="sm" className="rounded-md" />
+        <span aria-hidden="true" className="contents">
+          <Avatar
+            name={name}
+            src={avatarSrc}
+            size="sm"
+            className={quiet ? 'size-9' : 'rounded-md'}
+          />
+        </span>
         <span className="flex min-w-0 flex-col leading-tight max-md:sr-only">
           <span dir="auto" className="text-button-2 truncate [text-align:match-parent]">
             {name}

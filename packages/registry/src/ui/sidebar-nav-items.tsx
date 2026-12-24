@@ -1,7 +1,16 @@
 import { Collapsible } from '@base-ui/react/collapsible';
-import type { ComponentProps, ReactNode } from 'react';
+import { isValidElement, type ComponentProps, type ReactElement, type ReactNode } from 'react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { ChevronDownIcon } from '@/components/ui/icons';
-import { formatBadge, totalBadge, type NavItem } from '@/lib/nav-utils';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { flattenNavItems, formatBadge, totalBadge, type NavItem } from '@/lib/nav-utils';
 import { cn } from '@/lib/utils';
 
 /** Props for the anchor a nav link renders; hand them to your router's `Link`. */
@@ -14,6 +23,8 @@ interface NavContext {
   activeId: string | null;
   exactActive: boolean;
   expanded: readonly string[];
+  /** The sidebar is an icon rail. */
+  collapsed?: boolean;
   renderLink: RenderNavLink;
   onToggle: (id: string) => void;
   onOpen: (id: string) => void;
@@ -158,7 +169,144 @@ function ItemGroup({
   );
 }
 
+const RAIL_ROW = 'relative w-10 justify-center gap-0 px-0';
+
+/** The icon of a rail row, with a dot when something waits behind it. */
+function RailIcon({ item }: { item: NavItem }) {
+  return (
+    <>
+      <span
+        aria-hidden="true"
+        className="flex size-5 shrink-0 items-center justify-center [&>svg]:size-5"
+      >
+        {item.icon ?? item.label.slice(0, 1)}
+      </span>
+      {totalBadge(item) > 0 ? (
+        <span
+          aria-hidden="true"
+          data-slot="sidebar-rail-dot"
+          className="bg-sidebar-ring absolute end-1.5 top-1.5 size-2 rounded-full"
+        />
+      ) : null}
+    </>
+  );
+}
+
+/** The name a rail row announces: its label, and the count when there is one. */
+function railName(item: NavItem): string {
+  const count = totalBadge(item);
+  return count > 0 ? `${item.label} (${formatBadge(count)})` : item.label;
+}
+
+function RailLink({ item, context }: { item: NavItem; context: NavContext }) {
+  const active = context.activeId === item.id;
+  const className = cn(rowClasses(active), RAIL_ROW, item.disabled && DISABLED);
+  const row =
+    item.href === undefined || item.disabled ? (
+      <span
+        role="img"
+        aria-label={railName(item)}
+        aria-disabled={item.disabled || undefined}
+        className={className}
+      >
+        <RailIcon item={item} />
+      </span>
+    ) : (
+      context.renderLink(
+        {
+          href: item.href,
+          className,
+          'aria-label': railName(item),
+          'aria-current': active ? (context.exactActive ? 'page' : 'location') : undefined,
+          onClick: () => {
+            context.onNavigate(item);
+          },
+          children: <RailIcon item={item} />,
+        },
+        item,
+      )
+    );
+  return (
+    <Tooltip>
+      <TooltipTrigger render={<span className="inline-flex" />}>{row}</TooltipTrigger>
+      <TooltipContent side="inline-end">{item.label}</TooltipContent>
+    </Tooltip>
+  );
+}
+
+/**
+ * The router's link for a menu entry. It carries its own content, because a
+ * render element's children win over the menu item's. A disabled entry is no link.
+ */
+function menuLink(entry: NavItem, context: NavContext): ReactElement | undefined {
+  if (entry.disabled) {
+    return undefined;
+  }
+  const active = entry.id === context.activeId;
+  const link = context.renderLink(
+    {
+      href: entry.href ?? '',
+      'aria-current': active ? (context.exactActive ? 'page' : 'location') : undefined,
+      onClick: () => {
+        context.onNavigate(entry);
+      },
+      children: <RowContent item={entry} count={entry.badge ?? 0} depth={1} />,
+    },
+    entry,
+  );
+  return isValidElement(link) ? link : undefined;
+}
+
+function RailMenu({ item, context }: { item: NavItem; context: NavContext }) {
+  const children = item.children ?? [];
+  const links = [
+    ...(item.href === undefined ? [] : [{ ...item, children: undefined }]),
+    ...flattenNavItems(children),
+  ].filter((entry) => entry.href !== undefined);
+  const active = links.some((entry) => entry.id === context.activeId);
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        aria-label={railName(item)}
+        title={item.label}
+        disabled={item.disabled}
+        className={cn(rowClasses(active), RAIL_ROW, item.disabled && DISABLED)}
+      >
+        <RailIcon item={item} />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent side="inline-end" align="start" className="min-w-52">
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>{item.label}</DropdownMenuLabel>
+          {links.map((entry) => (
+            <DropdownMenuItem
+              key={entry.id}
+              disabled={entry.disabled}
+              className={cn(entry.id === context.activeId && 'bg-primary-light')}
+              render={menuLink(entry, context)}
+            >
+              {entry.disabled ? (
+                <RowContent item={entry} count={entry.badge ?? 0} depth={1} />
+              ) : null}
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 function NavNode({ item, depth, context }: { item: NavItem; depth: number; context: NavContext }) {
+  if (context.collapsed) {
+    return (
+      <li>
+        {item.children && item.children.length > 0 ? (
+          <RailMenu item={item} context={context} />
+        ) : (
+          <RailLink item={item} context={context} />
+        )}
+      </li>
+    );
+  }
   return (
     <li>
       {item.children && item.children.length > 0 ? (

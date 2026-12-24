@@ -92,6 +92,63 @@ describe('AppShell', () => {
     expect(screen.getByRole('main')).toHaveClass('p-4', 'md:px-7.5', 'md:py-6.5');
   });
 
+  describe('collapsible', () => {
+    it.each([
+      ['en', 'Navigation', 'Collapse the sidebar', 'Expand the sidebar'],
+      ['ar', 'التنقل', 'طي الشريط الجانبي', 'توسيع الشريط الجانبي'],
+    ] as const)('folds to an icon rail and back (%s)', async (locale, name, collapse, expand) => {
+      const onCollapsedChange = vi.fn();
+      renderWithLocale(<Shell collapsible onCollapsedChange={onCollapsedChange} />, { locale });
+      const aside = screen.getByRole('complementary', { name });
+      const button = screen.getByRole('button', { name: collapse });
+      expect(button).toHaveAttribute('aria-expanded', 'true');
+      await userEvent.click(button);
+      expect(onCollapsedChange).toHaveBeenLastCalledWith(true);
+      expect(aside).toHaveClass('w-18');
+      expect(aside).not.toHaveClass('w-62');
+      expect(aside).toHaveAttribute('data-collapsed', 'true');
+      expect(within(aside).getByText('SAS Suite').parentElement).toHaveClass('sr-only');
+      const reopen = screen.getByRole('button', { name: expand });
+      expect(reopen).toHaveFocus();
+      expect(reopen).toHaveAttribute('aria-expanded', 'false');
+      await userEvent.click(reopen);
+      expect(onCollapsedChange).toHaveBeenLastCalledWith(false);
+      expect(aside).toHaveClass('w-62');
+    });
+
+    it('starts collapsed with `defaultCollapsed`', () => {
+      render(<Shell collapsible defaultCollapsed />);
+      expect(screen.getByRole('complementary')).toHaveClass('w-18');
+    });
+
+    it('follows a controlled value and only reports the click', async () => {
+      const onCollapsedChange = vi.fn();
+      const { rerender } = render(
+        <Shell collapsible collapsed={false} onCollapsedChange={onCollapsedChange} />,
+      );
+      await userEvent.click(screen.getByRole('button', { name: 'Collapse the sidebar' }));
+      expect(onCollapsedChange).toHaveBeenCalledWith(true);
+      expect(screen.getByRole('complementary')).toHaveClass('w-62');
+      rerender(<Shell collapsible collapsed onCollapsedChange={onCollapsedChange} />);
+      expect(screen.getByRole('complementary')).toHaveClass('w-18');
+    });
+
+    it('keeps the phone drawer full, with no collapse button', async () => {
+      render(<Shell collapsible defaultCollapsed />);
+      await userEvent.click(screen.getByRole('button', { name: 'Open navigation menu' }));
+      const drawer = await screen.findByRole('dialog', { name: 'Navigation' });
+      expect(within(drawer).getByText('Sales')).toBeInTheDocument();
+      expect(
+        within(drawer).queryByRole('button', { name: /the sidebar$/ }),
+      ).not.toBeInTheDocument();
+    });
+
+    it('has no axe violations collapsed', async () => {
+      render(<Shell collapsible defaultCollapsed />);
+      await expectNoA11yViolations();
+    });
+  });
+
   describe('phone header', () => {
     it('always shows a strip in the sidebar colours with the menu button and brand', async () => {
       render(<Shell mobileBrand={<span>SAS Suite mark</span>} />);

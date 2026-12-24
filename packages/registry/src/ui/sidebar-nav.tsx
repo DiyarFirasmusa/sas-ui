@@ -33,13 +33,14 @@ function FlatSection({ section, context }: { section: NavSection; context: NavCo
   const headingId = useId();
   return (
     <div className="gap-tight flex flex-col">
-      {section.label ? (
+      {section.label && !context.collapsed ? (
         <p id={headingId} dir="auto" className="px-field text-b3 text-sidebar-foreground/70">
           {section.label}
         </p>
       ) : null}
       <ul
-        aria-labelledby={section.label ? headingId : undefined}
+        aria-labelledby={section.label && !context.collapsed ? headingId : undefined}
+        aria-label={context.collapsed ? section.label : undefined}
         className="gap-tight flex flex-col"
       >
         {section.items.map((item) => (
@@ -71,7 +72,8 @@ interface SidebarNavProps extends Omit<ComponentProps<'nav'>, 'children'> {
 /**
  * Data-driven navigation: flat sections of links under small headings (a group
  * becomes a section), the active link highlighted, `pinned` entries at the
- * bottom under a divider.
+ * bottom under a divider. In a collapsed shell every row is an icon with its
+ * name in a tooltip, and a group opens its links in a menu beside the rail.
  */
 function SidebarNav({
   items,
@@ -124,6 +126,7 @@ function SidebarNav({
       Boolean(activeItem?.href && normalizePath(activeItem.href) === path) ||
       isActive !== undefined,
     expanded,
+    collapsed: sidebar.collapsed ?? false,
     renderLink,
     toggleLabel: labels.toggleGroup,
     onToggle: (id) => {

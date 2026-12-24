@@ -89,6 +89,8 @@ interface NotificationsMenuProps<TItem extends NotificationItem = NotificationIt
   /** Renders that link with the app's router. */
   renderLink?: (props: ViewAllLinkProps) => ReactNode;
   labels?: Partial<Record<keyof (typeof messages)['en'], string>>;
+  /** Borderless trigger, beside the other `quiet` top bar buttons. */
+  quiet?: boolean;
   className?: string;
 }
 
@@ -172,6 +174,7 @@ function NotificationsMenu<TItem extends NotificationItem = NotificationItem>({
   viewAllHref,
   renderLink = ({ children, ...props }) => <a {...props}>{children}</a>,
   labels: overrides,
+  quiet = false,
   className,
 }: NotificationsMenuProps<TItem>) {
   const labels = useLabels(messages, overrides);
@@ -190,7 +193,7 @@ function NotificationsMenu<TItem extends NotificationItem = NotificationItem>({
         aria-label={
           unread > 0 ? fillTemplate(labels.withCount, { count: shown }) : labels.notifications
         }
-        className={cn(topbarChip('icon'), className)}
+        className={cn(topbarChip(quiet ? 'quiet' : 'icon'), className)}
       >
         <BellIcon className="size-4.5" />
         {unread > 0 ? (

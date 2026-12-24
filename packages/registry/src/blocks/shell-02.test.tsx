@@ -63,7 +63,7 @@ describe('Shell02', () => {
     await userEvent.keyboard('{Control>}k{/Control}');
     expect(await screen.findByRole('combobox')).toBeInTheDocument();
     await userEvent.keyboard('{Escape}');
-    await userEvent.click(screen.getByRole('button', { name: 'Account menu for Layla Hassan' }));
+    await userEvent.click(screen.getByRole('button', { name: /^Account menu for Layla Hassan/ }));
     await userEvent.click(await screen.findByRole('menuitem', { name: 'Sign out' }));
     expect(onSignOut).toHaveBeenCalledOnce();
   });
@@ -77,7 +77,7 @@ describe('Shell02', () => {
     );
     expect(screen.getByRole('link', { name: 'العملاء' })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('button', { name: 'فتح قائمة التنقل' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'قائمة حساب ليلى حسن' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^قائمة حساب ليلى حسن/ })).toBeInTheDocument();
   });
 
   it('has no axe violations', async () => {

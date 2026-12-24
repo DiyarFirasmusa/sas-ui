@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu';
 import { SidebarContext, type SidebarContextValue } from '@/components/ui/sidebar';
-import { SidebarUser } from '@/components/ui/sidebar-user';
+import { SidebarIdentity, SidebarUser } from '@/components/ui/sidebar-user';
 import { expectNoA11yViolations } from '@/test/a11y';
 import { renderWithLocale } from '@/test/render';
 
@@ -46,6 +46,13 @@ describe('SidebarUser', () => {
     expect(onSignOut).toHaveBeenCalledOnce();
   });
 
+  it.each([false, true])('is named after its visible text only (plain: %s)', (plain) => {
+    user({}, { plain });
+    expect(screen.getByRole('button')).toHaveAccessibleName(
+      /^Layla Hassan\s*Operations manager$/,
+    );
+  });
+
   it('draws a white round avatar without a chevron when plain', () => {
     user({}, { plain: true });
     const trigger = document.querySelector('[data-slot="sidebar-user"]');
@@ -67,5 +74,30 @@ describe('SidebarUser', () => {
     await userEvent.click(screen.getByRole('button'));
     await screen.findByRole('menu');
     await expectNoA11yViolations(document.body);
+  });
+});
+
+describe('SidebarIdentity', () => {
+  it.each([
+    ['en', 'Layla Hassan', 'Operations manager'],
+    ['ar', 'ليلى حسن', 'مديرة العمليات'],
+  ] as const)(
+    'shows the person and job title as text, not a button (%s)',
+    async (locale, name, title) => {
+      renderWithLocale(<SidebarIdentity name={name} subtitle={title} />, { locale });
+      expect(screen.getByText(name)).toBeInTheDocument();
+      expect(screen.getByText(title)).toBeInTheDocument();
+      expect(screen.queryByRole('button')).not.toBeInTheDocument();
+      await expectNoA11yViolations();
+    },
+  );
+
+  it('is hidden in the rail', () => {
+    renderWithLocale(
+      <SidebarContext value={{ ...base, collapsed: true }}>
+        <SidebarIdentity name="Layla Hassan" subtitle="Operations manager" />
+      </SidebarContext>,
+    );
+    expect(document.querySelector('[data-slot="sidebar-identity"]')).toBeNull();
   });
 });
