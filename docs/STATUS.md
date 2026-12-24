@@ -64,4 +64,5 @@ Chart, RichTextEditor, PdfViewer, AppShell (Sidebar, Topbar), ThemeProvider, The
 - `DropdownMenuSub` has no content part yet.
 - Not published: no npm release, no hosted docs, no registry URL. `sas-ui add` uses the registry bundled
   with the CLI.
-- Phase 2 (applying the library to the three dashboards) has not started; see `MIGRATION.md`.
+- Phase 2: HR, Inventory, DMS and Accounting use the library on branches that are in review; the
+  tourism app has not started. See `MIGRATION.md`.
