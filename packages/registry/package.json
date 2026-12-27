@@ -4,6 +4,15 @@
   "private": true,
   "description": "SAS UI component sources (copy-in registry), their tests, and the registry JSON builder.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/simple-applicable-solutions/UGC-front.git",
+    "directory": "packages/registry"
+  },
+  "homepage": "https://github.com/simple-applicable-solutions/UGC-front#readme",
+  "bugs": {
+    "url": "https://github.com/simple-applicable-solutions/UGC-front/issues"
+  },
   "type": "module",
   "scripts": {
     "build": "node --experimental-strip-types scripts/build-registry.ts",
