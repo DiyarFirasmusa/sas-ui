@@ -1,5 +1,5 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, posix } from 'node:path';
 import type { ProjectConfig } from './config.ts';
 import type { Logger } from './logger.ts';
 import type { RegistrySource } from './registry-source.ts';
@@ -24,7 +24,7 @@ const DIRECTORY_KEY: Record<ItemType, keyof ProjectConfig['directories']> = {
 /** Project-relative destination of a registry file. */
 export function targetPath(config: ProjectConfig, file: RegistryFile): string {
   const name = file.path.split('/').pop() ?? file.path;
-  return join(config.srcDir, config.directories[DIRECTORY_KEY[file.type]], name);
+  return posix.join(config.srcDir, config.directories[DIRECTORY_KEY[file.type]], name);
 }
 
 export function renderedContent(config: ProjectConfig, file: RegistryFile): string {
@@ -43,7 +43,7 @@ export function readProjectFile(cwd: string, relativePath: string): string | und
 }
 
 export function stylesDirectory(config: ProjectConfig): string {
-  return join(config.srcDir, 'styles', 'sas-ui');
+  return posix.join(config.srcDir, 'styles', 'sas-ui');
 }
 
 export const THEME_FILE = 'theme.css';
@@ -59,10 +59,10 @@ export async function writeTokenCss(
   source: RegistrySource,
 ): Promise<string[]> {
   const directory = stylesDirectory(config);
-  writeProjectFile(cwd, join(directory, THEME_FILE), await source.getCss(THEME_FILE));
+  writeProjectFile(cwd, posix.join(directory, THEME_FILE), await source.getCss(THEME_FILE));
   const preset = await source.getCss(`preset-${config.preset}.css`);
   const content =
     config.presets === 'all' ? `${preset}\n${await source.getCss('presets.css')}` : preset;
-  writeProjectFile(cwd, join(directory, PRESET_FILE), content);
-  return [join(directory, THEME_FILE), join(directory, PRESET_FILE)];
+  writeProjectFile(cwd, posix.join(directory, PRESET_FILE), content);
+  return [posix.join(directory, THEME_FILE), posix.join(directory, PRESET_FILE)];
 }

@@ -18,7 +18,7 @@ export function ComponentsPage() {
           {renderRich(t('components.intro', { count: components.length }), {
             command: (
               <code dir="ltr" className="bg-kbd text-b2 rounded px-1 font-mono">
-                npx sas-ui add &lt;name&gt;
+                npx @sas-ui/cli add &lt;name&gt;
               </code>
             ),
           })}

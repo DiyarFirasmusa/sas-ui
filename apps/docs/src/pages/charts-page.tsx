@@ -35,7 +35,7 @@ export function ChartsPage() {
         {KINDS.map((entry) => (
           <TabsContent key={entry.id} value={entry.id} className="mt-card gap-field flex flex-col">
             <ChartAreaBlock kind={entry.id} />
-            <CodeBlock code={`npx sas-ui add ${entry.block}`} />
+            <CodeBlock code={`npx @sas-ui/cli add ${entry.block}`} />
           </TabsContent>
         ))}
       </Tabs>

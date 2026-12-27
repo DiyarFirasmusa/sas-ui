@@ -149,7 +149,7 @@ export function ComponentPage({ name }: { name: string }) {
             <TabsTrigger value="manual">{t('component.manual')}</TabsTrigger>
           </TabsList>
           <TabsContent value="cli" className="mt-field">
-            <CodeBlock code={`npx sas-ui add ${item.name}`} />
+            <CodeBlock code={`npx @sas-ui/cli add ${item.name}`} />
           </TabsContent>
           <TabsContent value="manual" className="mt-field">
             <ManualFiles files={item.files} />

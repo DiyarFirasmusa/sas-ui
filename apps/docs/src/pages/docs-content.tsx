@@ -123,11 +123,11 @@ export const DOCS: Record<DocSlug, DocPage> = {
           token CSS and a<Code> sas-ui.json</Code>, configures the <Code>@/</Code> alias in tsconfig
           and Vite, and adds <Code>cn()</Code>.
         </P>
-        <CodeBlock code={'npx sas-ui init --preset sso --all-presets'} />
+        <CodeBlock code={'npx @sas-ui/cli init --preset sso --all-presets'} />
         <H2 id="add">Add components</H2>
         <CodeBlock
           code={
-            'npx sas-ui add button input select dialog data-table\nnpx sas-ui add dashboard-01 list-page-01'
+            'npx @sas-ui/cli add button input select dialog data-table\nnpx @sas-ui/cli add dashboard-01 list-page-01'
           }
         />
         <P>
@@ -197,7 +197,7 @@ applyMode('dark');          // <html class="dark">
 applyDirection('rtl', 'ar'); // <html dir="rtl" lang="ar">`}
         />
         <H2 id="cli">By CLI</H2>
-        <CodeBlock code={'npx sas-ui theme list\nnpx sas-ui theme set hr'} />
+        <CodeBlock code={'npx @sas-ui/cli theme list\nnpx @sas-ui/cli theme set hr'} />
         <H2 id="contrast">Contrast</H2>
         <P>
           Every shipped preset is tested: all text on canvas and surfaces at 4.5:1, text on fills

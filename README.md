@@ -27,8 +27,8 @@ your project — in the spirit of shadcn/ui, extended for data-heavy admin apps.
 Requires a Vite + React 19 + TypeScript + Tailwind v4 project.
 
 ```sh
-npx sas-ui init --preset sso --all-presets
-npx sas-ui add button input select dialog data-table
+npx @sas-ui/cli init --preset sso --all-presets
+npx @sas-ui/cli add button input select dialog data-table
 ```
 
 ```tsx

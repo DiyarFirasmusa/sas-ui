@@ -90,11 +90,11 @@ export const DOCS_AR: Partial<Record<DocSlug, DocPage>> = {
           بالـ tokens وملف <Code>sas-ui.json</Code>، ويضبط الاختصار <Code>@/</Code> في tsconfig
           وVite، ويضيف الدالة <Code>cn()</Code>.
         </P>
-        <CodeBlock code={'npx sas-ui init --preset sso --all-presets'} />
+        <CodeBlock code={'npx @sas-ui/cli init --preset sso --all-presets'} />
         <H2 id="add">إضافة المكوّنات</H2>
         <CodeBlock
           code={
-            'npx sas-ui add button input select dialog data-table\nnpx sas-ui add dashboard-01 list-page-01'
+            'npx @sas-ui/cli add button input select dialog data-table\nnpx @sas-ui/cli add dashboard-01 list-page-01'
           }
         />
         <P>
@@ -164,7 +164,7 @@ applyMode('dark');          // <html class="dark">
 applyDirection('rtl', 'ar'); // <html dir="rtl" lang="ar">`}
         />
         <H2 id="cli">عبر CLI</H2>
-        <CodeBlock code={'npx sas-ui theme list\nnpx sas-ui theme set hr'} />
+        <CodeBlock code={'npx @sas-ui/cli theme list\nnpx @sas-ui/cli theme set hr'} />
         <H2 id="contrast">التباين</H2>
         <P>
           كل سمة مشحونة تُختبر: كل النصوص على الخلفية والأسطح بنسبة 4.5:1، والنص على الألوان المعبّأة

@@ -122,7 +122,7 @@ export function BlockView({
                 </Button>
               ))}
             </div>
-            <CommandChip command={`npx sas-ui add ${block.name}`} />
+            <CommandChip command={`npx @sas-ui/cli add ${block.name}`} />
             <a
               href={`#/preview/${block.name}`}
               target="_blank"

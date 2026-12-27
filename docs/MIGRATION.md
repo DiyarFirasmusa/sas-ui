@@ -33,7 +33,7 @@ the local file, `sas-ui add` the library one, fix imports_.
 ## Step 0 — Install and tokens
 
 ```sh
-npx sas-ui init --preset <sso|inventory|hr|accounts> --all-presets --css src/style/styles.css
+npx @sas-ui/cli init --preset <sso|inventory|hr|accounts> --all-presets --css src/style/styles.css
 ```
 
 - `init` writes `src/style/sas-ui/theme.css` + `preset.css`, imports them into the
