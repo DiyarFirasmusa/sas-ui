@@ -41,9 +41,9 @@ line-height, weight and family) and the base layer (focus ring, reduced motion).
 ### Using them
 
 ```sh
-npx sas-ui init --preset sso            # one preset as :root / .dark
-npx sas-ui init --preset sso --all-presets   # every preset, switch at runtime
-npx sas-ui theme set hr                        # swap later
+npx @sas-ui/cli init --preset sso            # one preset as :root / .dark
+npx @sas-ui/cli init --preset sso --all-presets   # every preset, switch at runtime
+npx @sas-ui/cli theme set hr                        # swap later
 ```
 
 Runtime switching (all-presets mode):

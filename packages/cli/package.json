@@ -3,6 +3,15 @@
   "version": "0.1.0",
   "description": "CLI for SAS UI: init a project, add components (copied as source), diff against the registry, switch theme presets.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/simple-applicable-solutions/UGC-front.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/simple-applicable-solutions/UGC-front#readme",
+  "bugs": {
+    "url": "https://github.com/simple-applicable-solutions/UGC-front/issues"
+  },
   "bin": {
     "sas-ui": "./dist/bin.js"
   },
@@ -23,5 +32,8 @@
   },
   "engines": {
     "node": ">=20.19"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -71,7 +71,7 @@ export function ThemesPage() {
                 <p className="text-b2 text-text-secondary">{presetDescription(t, entry)}</p>
               </div>
               <div className="gap-field flex flex-wrap items-center">
-                <CommandChip command={`npx sas-ui init --preset ${entry.name}`} />
+                <CommandChip command={`npx @sas-ui/cli init --preset ${entry.name}`} />
                 <Button
                   size="sm"
                   variant={preset === entry.name ? 'default' : 'outline'}

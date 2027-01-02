@@ -20,7 +20,7 @@ function walk(directory: string, depth: number): string[] {
 export function findCssEntry(cwd: string, srcDir: string): string | undefined {
   const candidates = walk(join(cwd, srcDir), 3).filter((file) => file.endsWith('.css'));
   const found = candidates.find((file) => TAILWIND_IMPORT.test(readFileSync(file, 'utf8')));
-  return found ? found.slice(cwd.length + 1) : undefined;
+  return found ? found.slice(cwd.length + 1).replaceAll('\\', '/') : undefined;
 }
 
 /**

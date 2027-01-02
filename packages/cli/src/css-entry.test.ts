@@ -1,7 +1,17 @@
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { addCssImports, cssImportPath } from './css-entry.ts';
+import { addCssImports, cssImportPath, findCssEntry } from './css-entry.ts';
 
 describe('css entry', () => {
+  it('finds the tailwind stylesheet as a forward-slash path on every platform', () => {
+    const cwd = mkdtempSync(join(tmpdir(), 'sas-css-'));
+    mkdirSync(join(cwd, 'src', 'style'), { recursive: true });
+    writeFileSync(join(cwd, 'src', 'style', 'app.css'), "@import 'tailwindcss';\n");
+    expect(findCssEntry(cwd, 'src')).toBe('src/style/app.css');
+  });
+
   it('inserts imports right after the tailwind import, once', () => {
     const css = `@import 'tailwindcss';\n\nbody { color: red; }\n`;
     const next = addCssImports(css, ['./styles/sas-ui/theme.css']);

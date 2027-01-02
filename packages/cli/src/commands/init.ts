@@ -118,7 +118,7 @@ export async function runInit(
   logger.line(
     `  1. Set the language on <html>:  <html lang="ar" dir="rtl" data-preset="${preset}">`,
   );
-  logger.line('  2. Add components:              sas-ui add button input dialog');
-  logger.line('  3. Switch the palette later:    sas-ui theme set <preset>');
+  logger.line('  2. Add components:              npx @sas-ui/cli add button input dialog');
+  logger.line('  3. Switch the palette later:    npx @sas-ui/cli theme set <preset>');
   return config;
 }

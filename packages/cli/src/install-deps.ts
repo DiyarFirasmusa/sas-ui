@@ -34,6 +34,13 @@ export function installPackages(cwd: string, specs: Record<string, string>, dev:
     return true;
   }
   const { command, args } = installCommand(detectPackageManager(cwd), packages, dev);
+  if (process.platform === 'win32') {
+    if (packages.some((spec) => /["%\r\n]/u.test(spec))) {
+      return false;
+    }
+    const line = [command, ...args.map((arg) => `"${arg}"`)].join(' ');
+    return spawnSync(line, { cwd, stdio: 'inherit', shell: true }).status === 0;
+  }
   const result = spawnSync(command, args, { cwd, stdio: 'inherit' });
   return result.status === 0;
 }

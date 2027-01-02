@@ -4,6 +4,14 @@
   "private": true,
   "description": "SAS UI — an own-the-code React component library and theme system (Base UI + Tailwind v4, RTL first).",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/simple-applicable-solutions/UGC-front.git"
+  },
+  "homepage": "https://github.com/simple-applicable-solutions/UGC-front#readme",
+  "bugs": {
+    "url": "https://github.com/simple-applicable-solutions/UGC-front/issues"
+  },
   "type": "module",
   "scripts": {
     "build:tokens": "pnpm --filter @sas-ui/tokens build",
